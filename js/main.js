@@ -145,7 +145,7 @@ if (form) {
     if (!email) return;
 
     if (!BREVO_ACTION_URL) {
-      formStatus.textContent = 'Danke! Du bist auf der Späher-Liste.';
+      formStatus.innerHTML = 'Fast geschafft! Wir haben dir eine Bestätigungsmail geschickt.<br><small>Nicht da? Schau im <strong>Spam-Ordner</strong> nach.</small>';
       form.reset();
       return;
     }
@@ -153,7 +153,7 @@ if (form) {
     try {
       const data = new FormData(form);
       const res = await fetch(BREVO_ACTION_URL, { method: 'POST', body: data, mode: 'no-cors' });
-      formStatus.textContent = 'Danke! Du bist auf der Späher-Liste.';
+      formStatus.innerHTML = 'Fast geschafft! Wir haben dir eine Bestätigungsmail geschickt.<br><small>Nicht da? Schau im <strong>Spam-Ordner</strong> nach.</small>';
       form.reset();
     } catch (err) {
       formStatus.textContent = 'Das hat nicht geklappt. Versuch es später noch einmal.';
