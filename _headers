@@ -4,4 +4,4 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://*.brevo.com https://*.sendinblue.com; form-action 'self' https://*.brevo.com https://*.sendinblue.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://*.brevo.com https://*.sendinblue.com https://*.sibforms.com; form-action 'self' https://*.brevo.com https://*.sendinblue.com https://*.sibforms.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'

@@ -3,10 +3,8 @@
    Nav, Lightbox, Scroll-Reveal, Newsletter
    ============================================================ */
 
-/* TODO: Brevo-Endpoint-URL eintragen, sobald von Arndt geliefert.
-   Solange die Konstante leer ist, simuliert das Formular den Erfolg.
-   Double-Opt-in wird in Brevo selbst konfiguriert. */
-const BREVO_ACTION_URL = '';
+/* Brevo-Formular "Hafenratten Späher" — Double-Opt-in aktiv in Brevo konfiguriert. */
+const BREVO_ACTION_URL = 'https://7e61d3b0.sibforms.com/serve/MUIFACzP8GKvJzt28IOyH12Ym_BeWZ-MrHSj2kNUgw9XTpftoc1W8kZKSoIQjBheT4_MKnrtdWARZ09LNd7bQ6R0mMcLEkyp-D9jXdhV5uAy56PoKIEnDxGIfwy_wtF7BsVvVe6mVw_eCJVfNwU6a_4r1vVgU1-5jUbbue_jjOs8o0omU2tIKjxQ-TgCwd6_9DuQ_u2mw2OEBCTyLg==';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
