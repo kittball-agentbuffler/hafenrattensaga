@@ -1,116 +1,164 @@
 /* ============================================================
-   HAFENRATTENSAGA - main.js
+   HAFENRATTEN.DE — main.js
+   Nav, Lightbox, Scroll-Reveal, Newsletter
    ============================================================ */
+
+/* TODO: Brevo-Endpoint-URL eintragen, sobald von Arndt geliefert.
+   Solange die Konstante leer ist, simuliert das Formular den Erfolg.
+   Double-Opt-in wird in Brevo selbst konfiguriert. */
+const BREVO_ACTION_URL = '';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* --- Smooth Scroll --- */
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', e => {
-    const target = document.querySelector(link.getAttribute('href'));
-    if (!target) return;
-    e.preventDefault();
-    closeMenu();
-    if (prefersReducedMotion) {
-      target.scrollIntoView();
-    } else {
-      target.scrollIntoView({ behavior: 'smooth' });
+/* --- Nav: scrolled state + Scroll-Hint ausblenden --- */
+const nav = document.querySelector('nav');
+const scrollHint = document.querySelector('.hero-scroll');
+
+function onScroll() {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+  if (scrollHint) scrollHint.classList.toggle('hidden', window.scrollY > 200);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* --- Nav: aktiver Abschnitt --- */
+const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+const sectionIds = ['figuren', 'welt', 'buch', 'newsletter'];
+const sectionMap = {};
+navLinks.forEach(link => {
+  const id = link.getAttribute('href').slice(1);
+  if (sectionIds.includes(id)) sectionMap[id] = link;
+});
+
+const activeObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    const link = sectionMap[entry.target.id];
+    if (!link) return;
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+
+sectionIds.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) activeObserver.observe(el);
+});
+
+/* --- Mobile Hamburger --- */
+const burger = document.querySelector('.nav-burger');
+const navList = document.querySelector('.nav-links');
+
+function closeMenu() {
+  if (!burger) return;
+  burger.setAttribute('aria-expanded', 'false');
+  navList.classList.remove('open');
+  document.body.classList.remove('nav-locked');
+}
+
+if (burger) {
+  burger.addEventListener('click', () => {
+    const open = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-expanded', String(!open));
+    navList.classList.toggle('open', !open);
+    document.body.classList.toggle('nav-locked', !open);
+  });
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+}
+
+/* --- Lightbox --- */
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lb-img');
+const lbClose = document.querySelector('.lb-close');
+let lbTrigger = null;
+
+function openLightbox(src, alt, trigger) {
+  lbTrigger = trigger || null;
+  lbImg.src = src;
+  lbImg.alt = alt || 'Vergrößerte Ansicht';
+  lightbox.classList.add('open');
+  document.body.classList.add('nav-locked');
+  lbClose.focus();
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.classList.remove('nav-locked');
+  if (lbTrigger && lbTrigger.focus) lbTrigger.focus();
+  lbTrigger = null;
+}
+
+document.querySelectorAll('[data-lightbox]').forEach(el => {
+  el.setAttribute('tabindex', '0');
+  el.setAttribute('role', 'button');
+
+  function activate() {
+    const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+    if (img) openLightbox(img.src, img.alt, el);
+  }
+
+  el.addEventListener('click', activate);
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      activate();
     }
   });
 });
 
-/* --- Sticky Nav --- */
-const nav = document.querySelector('.nav');
-const hero = document.querySelector('#hero');
-
-const navObserver = new IntersectionObserver(
-  ([entry]) => nav.classList.toggle('opaque', !entry.isIntersecting),
-  { threshold: 0.1 }
-);
-if (hero) navObserver.observe(hero);
-
-/* --- Scroll Indicator --- */
-const scrollIndicator = document.querySelector('.scroll-indicator');
-if (scrollIndicator && !prefersReducedMotion) {
-  window.addEventListener('scroll', () => {
-    scrollIndicator.classList.toggle('hidden', window.scrollY > 200);
-  }, { passive: true });
-}
-
-/* --- Hamburger Menu --- */
-const burger = document.querySelector('.nav-burger');
-const overlay = document.querySelector('.nav-overlay');
-
-function closeMenu() {
-  burger?.classList.remove('open');
-  overlay?.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-burger?.addEventListener('click', () => {
-  const open = overlay.classList.toggle('open');
-  burger.classList.toggle('open', open);
-  burger.setAttribute('aria-expanded', open);
-  document.body.style.overflow = open ? 'hidden' : '';
-});
-
-overlay?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-
+lightbox.addEventListener('click', closeLightbox);
+lbClose.addEventListener('click', e => { e.stopPropagation(); closeLightbox(); });
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  if (lightboxOverlay?.classList.contains('open')) return closeLightbox();
-  closeMenu();
+  if (e.key === 'Escape') {
+    closeLightbox();
+    closeMenu();
+  }
 });
 
-/* --- Lightbox --- */
-const lightboxOverlay = document.querySelector('.lightbox-overlay');
-const lightboxImg = document.querySelector('.lightbox-overlay img');
-const lightboxClose = document.querySelector('.lightbox-close');
-
-document.querySelectorAll('[data-lightbox]').forEach(el => {
-  el.addEventListener('click', () => {
-    if (!lightboxOverlay) return;
-    const src = el.dataset.lightbox;
-    const alt = el.dataset.lightboxAlt || '';
-    if (lightboxImg) { lightboxImg.src = src; lightboxImg.alt = alt; }
-    lightboxOverlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  });
-});
-
-lightboxClose?.addEventListener('click', closeLightbox);
-lightboxOverlay?.addEventListener('click', e => {
-  if (e.target === lightboxOverlay) closeLightbox();
-});
-
-function closeLightbox() {
-  lightboxOverlay?.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-/* --- Fade-in on Scroll --- */
+/* --- Scroll-Reveal --- */
 if (!prefersReducedMotion) {
-  const fadeEls = document.querySelectorAll('.fade-in');
-  const fadeObserver = new IntersectionObserver(
-    entries => entries.forEach(entry => {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        fadeObserver.unobserve(entry.target);
+        revealObserver.unobserve(entry.target);
       }
-    }),
-    { threshold: 0.12 }
-  );
-  fadeEls.forEach(el => fadeObserver.observe(el));
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 } else {
-  document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
 }
 
-/* --- Newsletter Form --- */
-const nlForm = document.querySelector('.nl-form');
-const nlSuccess = document.querySelector('.nl-success');
+/* --- Newsletter --- */
+const form = document.getElementById('spaeher-form');
+const formStatus = document.getElementById('form-status');
 
-nlForm?.addEventListener('submit', e => {
-  e.preventDefault();
-  nlForm.style.display = 'none';
-  if (nlSuccess) nlSuccess.style.display = 'block';
-});
+if (form) {
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    // Honeypot: Bots füllen das unsichtbare Feld aus
+    if (form.querySelector('#hp-field').value) return;
+
+    const email = form.querySelector('#spaeher-email').value.trim();
+    if (!email) return;
+
+    if (!BREVO_ACTION_URL) {
+      formStatus.textContent = 'Danke! Du bist auf der Späher-Liste.';
+      form.reset();
+      return;
+    }
+
+    try {
+      const data = new FormData(form);
+      const res = await fetch(BREVO_ACTION_URL, { method: 'POST', body: data, mode: 'no-cors' });
+      formStatus.textContent = 'Danke! Du bist auf der Späher-Liste.';
+      form.reset();
+    } catch (err) {
+      formStatus.textContent = 'Das hat nicht geklappt. Versuch es später noch einmal.';
+    }
+  });
+}
