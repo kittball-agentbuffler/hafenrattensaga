@@ -3,7 +3,8 @@
 ## Projekt
 - **Domain:** hafenratten.de
 - **Stack:** Reines HTML/CSS/JS, eine Datei: `index.html`
-- **Hosting:** Cloudflare Pages — auto-deploy bei `git push origin main`
+- **Hosting:** GitHub Pages (server: GitHub.com, CNAME-Datei im Repo) — auto-deploy bei `git push origin main`
+- **Achtung:** `_headers`-Datei wird von GitHub Pages IGNORIERT (Cloudflare-Format). Security-Header erst nach Umzug auf Cloudflare Pages aktiv.
 - **Repo:** https://github.com/kittball-agentbuffler/hafenrattensaga.git
 - **Lokaler Pfad:** `/Users/agentbuffler/HAFENRATTEN WEBSITE/`
 - **Domain-Registrar:** INWX (nur DNS, nie anfassen)
