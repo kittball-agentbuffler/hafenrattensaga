@@ -202,7 +202,7 @@ const STIMMEN = [
     bild: 'assets/img/yara.jpg',
     datei: 'assets/audio/stimme-yara.mp3', dauer: '2:44' },
   { titel: 'Tsu - Die Beste der Ratten',
-    satz: 'Sie liest, was andere längst vergessen wollten.',
+    satz: 'Die schnellste und stillste.',
     bild: 'assets/img/tsu.jpg',
     datei: 'assets/audio/stimme-tsu.mp3', dauer: '2:23' },
   { titel: 'Panjim Faro - Der Schmuggler',
