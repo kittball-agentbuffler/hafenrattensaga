@@ -25,13 +25,14 @@ Live in ~1 Minute. Kein SSH, kein Server, kein INWX-Login.
 
 ## Sektionen (Reihenfolge)
 1. **Hero** — Banner + Geschwister-Einleitung (Yara & Tavi)
-2. **Unsere Helden** (`#figuren`) — 8 Charakterkarten, gold-dark Rollen
-3. **Verborgene Absichten** (`#verborgene`) — 4 Karten, grauer Titel + graue Rollen
-4. **Gegner und Fieslinge** (`#antagonisten`) — 4 Karten, roter Titel + rote Tags
-5. **Die Welt** (`#welt`) — Locations + Karten
-6. **Buch** (`#buch`) — Klappentext + Release-Badge
-7. **Späher** (`#newsletter`) — "Kommt bald" Placeholder
-8. **Footer** — Social Links
+2. **Sehen & Hören** (`#hoeren`) — Trailer-Zwei-Klick-Fassade (youtube-nocookie, `TRAILER_VIDEO_ID` in main.js) + "Stimmen aus Tharvos": 4 Audio-Player (MP3s in `assets/audio/`, Daten im `STIMMEN`-Array in main.js). Brukk-Medaillon fällt auf logo-siegel.png zurück, solange brukk.jpg fehlt.
+3. **Unsere Helden** (`#figuren`) — 8 Charakterkarten, gold-dark Rollen
+4. **Verborgene Absichten** (`#verborgene`) — 4 Karten, grauer Titel + graue Rollen
+5. **Gegner und Fieslinge** (`#antagonisten`) — 4 Karten, roter Titel + rote Tags
+6. **Die Welt** (`#welt`) — Locations + Karten
+7. **Buch** (`#buch`) — Klappentext + Release-Badge
+8. **Späher** (`#newsletter`) — "Kommt bald" Placeholder
+9. **Footer** — Social Links
 
 ## Charaktere
 
@@ -64,7 +65,7 @@ Live in ~1 Minute. Kein SSH, kein Server, kein INWX-Login.
 | Kale | Der Bully der Hafenratten | kale.jpg |
 
 ## Nav
-- Links: Figuren, Welt, Buch, Späher
+- Links: Hören, Figuren, Welt, Buch, Späher
 - Rechts: Instagram/TikTok/YouTube SVG-Icons (18px)
 - Social URLs: `instagram.com/hafenrattensaga`, `tiktok.com/@hafenrattensaga`, `youtube.com/@hafenrattensaga`
 

@@ -832,6 +832,375 @@ section { padding: 6rem 2rem; }
   min-height: 1.5em;
 }
 
+/* === SEHEN & HÖREN === */
+#hoeren {
+  /* dunkler Bogen zwischen Hero (deep) und Figuren (deep) */
+  background: linear-gradient(to bottom, var(--deep), var(--ink) 30%, var(--ink) 70%, var(--deep));
+}
+
+/* Trailer-Fassade (Zwei-Klick) */
+.trailer-block {
+  max-width: 760px;
+  margin: 0 auto 3.5rem;
+}
+
+.trailer-facade {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--gold-line);
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(200, 164, 74, 0.10), transparent 65%),
+    linear-gradient(to bottom, var(--card), var(--ink));
+  overflow: hidden;
+}
+
+.trailer-facade iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.trailer-poster {
+  position: absolute;
+  inset: 0;
+}
+
+.trailer-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.75) saturate(0.9);
+}
+
+.trailer-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.trailer-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+}
+
+.trailer-sub {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--parch);
+  opacity: 0.85;
+}
+
+/* Der eigentliche Zwei-Klick-Button liegt als unsichtbare Fläche über der Fassade */
+.trailer-start {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 1.5rem;
+  color: var(--gold);
+}
+
+.trailer-start:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+}
+
+.trailer-play-ring {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: rgba(14, 11, 9, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.trailer-play-ring svg {
+  width: 26px;
+  height: 26px;
+  fill: var(--gold);
+  margin-left: 4px;
+  transition: fill 0.25s;
+}
+
+.trailer-start:hover .trailer-play-ring,
+.trailer-start:focus-visible .trailer-play-ring {
+  background: var(--gold);
+  transform: scale(1.06);
+}
+
+.trailer-start:hover .trailer-play-ring svg,
+.trailer-start:focus-visible .trailer-play-ring svg {
+  fill: var(--ink);
+}
+
+.trailer-soon-label {
+  font-family: 'Almendra', 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba(200, 164, 74, 0.85);
+  letter-spacing: 0.05em;
+}
+
+.trailer-consent {
+  margin-top: 0.9rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.trailer-consent a {
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+.trailer-consent a:hover { color: var(--gold); }
+
+/* Stimmen aus Tharvos (Wrack-Rahmen + Medaillon-Player) */
+.stimmen-block {
+  position: relative;
+  max-width: 720px;
+  margin: 3.5rem auto 0;
+  padding: 2.5rem 2.25rem 2.25rem;
+  border: 1px solid var(--gold-line);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Eck-Beschläge des Rahmens */
+.stimmen-block::before,
+.stimmen-block::after {
+  content: '\25c6';
+  position: absolute;
+  top: -0.6em;
+  color: var(--gold);
+  font-size: 0.85rem;
+  background: var(--ink);
+  padding: 0 0.4em;
+  opacity: 0.8;
+}
+.stimmen-block::before { left: 1.25rem; }
+.stimmen-block::after  { right: 1.25rem; }
+
+.stimmen-title {
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 0.6rem;
+}
+
+.stimmen-sub {
+  font-family: 'Almendra', 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--text-dim);
+  text-align: center;
+  max-width: 480px;
+  margin: 0 auto 2.25rem;
+  line-height: 1.6;
+}
+
+.stimmen-list {
+  list-style: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+/* Das "Tau": verbindende Linie durch die Medaillons (Desktop) */
+.stimmen-list::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 35px;
+  border-left: 1px dashed var(--gold-line);
+}
+
+.stimme {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.stimme-play {
+  position: relative;
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 2px solid var(--gold-dark);
+  border-radius: 50%;
+  background: var(--card);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.stimme-play img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: saturate(0.85) brightness(0.8);
+  transition: filter 0.25s;
+}
+
+.stimme-play img.stimme-siegel {
+  object-fit: contain;
+  padding: 10px;
+  filter: none;
+  opacity: 0.9;
+}
+
+.stimme-play-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 11, 9, 0.45);
+  transition: background 0.25s, opacity 0.25s;
+}
+
+.stimme-play-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--parch-hi);
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.8));
+}
+
+.stimme-play-icon .icon-play { margin-left: 3px; }
+
+.stimme-play:hover,
+.stimme-play:focus-visible {
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(200, 164, 74, 0.25);
+}
+
+.stimme-play:hover img { filter: saturate(1) brightness(0.95); }
+
+.stimme-play:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.stimme.playing .stimme-play { border-color: var(--gold); }
+.stimme.playing .stimme-play-icon { background: rgba(14, 11, 9, 0.25); }
+
+.stimme-info { flex: 1; min-width: 0; }
+
+.stimme-titel {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  margin-bottom: 0.2rem;
+}
+
+.stimme-satz {
+  font-family: 'Crimson Text', serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--parch);
+  margin-bottom: 0.55rem;
+}
+
+.stimme-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.stimme-progress {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px; /* großzügige Touch-Fläche, Balken selbst ist schmal */
+  background: transparent;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.stimme-progress:disabled { cursor: default; opacity: 0.55; }
+
+.stimme-progress::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(to right,
+    var(--gold) 0%,
+    var(--gold) var(--fortschritt, 0%),
+    rgba(200, 164, 74, 0.2) var(--fortschritt, 0%));
+}
+
+.stimme-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: none;
+  margin-top: -5px;
+}
+
+.stimme-progress::-moz-range-track {
+  height: 3px;
+  background: rgba(200, 164, 74, 0.2);
+}
+
+.stimme-progress::-moz-range-progress {
+  height: 3px;
+  background: var(--gold);
+}
+
+.stimme-progress::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: none;
+}
+
+.stimme-progress:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.stimme-zeit {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 /* === FOOTER === */
 footer {
   background: var(--ink);
@@ -918,6 +1287,16 @@ footer {
 
   .karten-row { grid-template-columns: 1fr; }
 
+  /* Sehen & Hören: Medaillons kompakter, Tau ausblenden */
+  .stimmen-block { padding: 2rem 1.25rem 1.75rem; }
+  .stimmen-list::before { display: none; }
+  .stimme { gap: 1rem; }
+  .stimme-play { width: 56px; height: 56px; }
+  .stimme-controls { gap: 0.6rem; }
+  .stimme-progress { height: 44px; } /* Touch-Ziel, Balken bleibt 3px */
+  .stimme-progress::-webkit-slider-runnable-track { margin-top: 0; }
+  .stimme-progress::-webkit-slider-thumb { margin-top: -5px; }
+
   .newsletter-form { flex-direction: column; }
   .newsletter-form input[type="email"] {
     border-right: 1px solid var(--divider);
@@ -943,6 +1322,7 @@ footer {
   .hero-scroll { animation: none; }
   .ember { display: none; }
   .char-card, .location-card img, .karte-wrap img, .buch-cover { transition: none; }
+  .stimme-play, .stimme-play img, .trailer-play-ring { transition: none; }
   .reveal {
     opacity: 1;
     transform: none;

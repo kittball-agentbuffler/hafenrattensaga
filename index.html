@@ -69,6 +69,7 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links">
+      <li><a href="#hoeren">Hören</a></li>
       <li><a href="#figuren">Figuren</a></li>
       <li><a href="#welt">Welt</a></li>
       <li><a href="#buch">Buch</a></li>
@@ -93,7 +94,35 @@
       </p>
       <a class="hero-cta" href="#figuren">&rarr; Betritt die Welt</a>
       <br>
-      <a class="hero-scroll" href="#figuren" aria-hidden="true">&#8964; Weiter</a>
+      <a class="hero-scroll" href="#hoeren" aria-hidden="true">&#8964; Weiter</a>
+    </div>
+  </section>
+
+  <!-- SEHEN & HÖREN -->
+  <section id="hoeren">
+    <div class="section-inner">
+      <span class="section-label">Aus dem Gildenarchiv</span>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <h2 class="section-title">Sehen &amp; Hören</h2>
+
+      <!-- Trailer: Zwei-Klick-Fassade (youtube-nocookie), JS baut Poster bzw. Embed -->
+      <div class="trailer-block reveal">
+        <div class="trailer-facade" id="trailer-facade"></div>
+        <p class="trailer-consent">
+          Der Trailer wird erst nach deinem Klick von YouTube geladen (erweiterter
+          Datenschutzmodus). Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.
+        </p>
+      </div>
+
+      <div class="divider-ornament" aria-hidden="true">&#9670; &#9670; &#9670;</div>
+
+      <!-- Stimmen aus Tharvos: Player werden aus dem STIMMEN-Array in main.js gerendert -->
+      <div class="stimmen-block reveal">
+        <h3 class="stimmen-title">Stimmen aus Tharvos</h3>
+        <p class="stimmen-sub">Vier Figuren, eigens für euch vertont - ein Blick ins
+        Gildenarchiv, kein Auszug aus dem Buch.</p>
+        <ul class="stimmen-list" id="stimmen-list"></ul>
+      </div>
     </div>
   </section>
 
