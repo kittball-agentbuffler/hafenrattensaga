@@ -82,4 +82,4 @@ Live in ~1 Minute. Kein SSH, kein Server, kein INWX-Login.
 Alle Bilder klickbar via `openLightbox(this.src)` — bereits implementiert.
 
 ## Impressum
-Email: julie@andoloki.de
+Email: tube@kidpol.com (seit 10.12.2026)
