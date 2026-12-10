@@ -1,49 +1,86 @@
 /* ============================================================
    HAFENRATTEN.DE — Stylesheet
-   Token-System + Sektions-Rhythmus, Vanilla CSS
+   Tharvos-Look, dunkel: Leder als Grund, Tafeln aus altem Schiffsholz
+   mit geschnitztem Tau und Messingkappen, Lederrahmen für Figuren,
+   goldgelbe Titel, helle Schrift. Texturen in assets/img/textures/.
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  /* Grund-Töne (Sektions-Rhythmus) */
-  --ink:   #0e0b09;
-  --deep:  #150f0b;
-  --warm:  #1e1511;
-  --card:  #100d0a;
+  /* Leder (Seitengrund) */
+  --leder-dunkel: #1a110b;
+  --leder:        #2b1b11;
+  --leder-bild:   url(../assets/img/textures/leder.webp);
+  --leder-abdunkeln: linear-gradient(rgba(18, 11, 6, 0.42), rgba(18, 11, 6, 0.42));
 
-  /* Gold-Akzente */
-  --gold:      #c8a44a;
-  --gold-hi:   #d4a84e;
-  --gold-dark: #8a6a1f;
-  --gold-line: rgba(200, 164, 74, 0.3);
+  /* Holztafel: Planken als Fläche, Tau-Rand mit Messingkappen als border-image */
+  --planken-bild:  url(../assets/img/textures/planken.webp);
+  --holzrand-bild: url(../assets/img/textures/holzrand.webp);
+  --tafel-abdunkeln: linear-gradient(rgba(14, 9, 5, 0.38), rgba(14, 9, 5, 0.38));
+  --tafel-rand: 40px;
 
-  /* Text */
-  --parch:    #e6d9c2;
-  --parch-hi: #f0e8d8;
-  --text-dim: #7a6a50;
+  /* Lederrahmen (Figuren, Karten, Stimmen, Trailer) */
+  --rahmen-bild: url(../assets/img/textures/lederrahmen.webp);
 
-  /* Sonstiges */
-  --rust:    #7a2e1a;
-  --muted:   #5a4a38;
-  --divider: rgba(200, 164, 74, 0.3);
-  --grey:    #a8a09a;
+  /* Schrift (alle Werte gegen die hellsten Stellen von Holz und Leder auf WCAG AA geprüft) */
+  --schrift:       #efe3c8;
+  --schrift-weich: #dccdab;
+  --schrift-blass: #c4b28e;
+  --gold:          #dcb767;   /* Titel, Namen */
+  --gold-matt:     #cfab66;   /* Etiketten, Rollen der Helden */
+  --rost:          #eb9a7d;   /* Gegner */
+  --schiefer:      #bdb5ab;   /* Verborgene Absichten */
+
+  /* Messing (Beschläge) */
+  --messing-hi:   #f0d592;
+  --messing:      #d4a955;
+  --messing-mitte:#c3933f;
+  --messing-tief: #8d6526;
+  --messing-text: #2a1906;
+  --niete: radial-gradient(circle at 40% 35%, #fbeec4 0 0.8px, #a77a2e 1.6px, #5b3f14 2.5px, rgba(91, 63, 20, 0) 3px);
+
+  /* Wachs */
+  --wachs:      #8e2418;
+  --wachs-tief: #5e130c;
+  --wachs-hi:   #b5402e;
+
+  --tafel-schatten:   0 18px 40px rgba(0, 0, 0, 0.6), 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(0, 0, 0, 0.5);
+  --rahmen-schatten:  0 8px 18px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.45);
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  background: var(--leder-dunkel);
+}
 
 body {
-  background: var(--deep);
-  color: var(--parch-hi);
-  font-family: 'Crimson Text', Georgia, serif;
-  font-size: 1.125rem;
-  line-height: 1.7;
+  position: relative;
+  color: var(--schrift);
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+  line-height: 1.65;
   overflow-x: hidden;
+  background: transparent;
+}
+
+/* Lederhintergrund als feste Ebene (kein background-attachment: fixed, das ruckelt am iPhone) */
+body::before {
+  content: '';
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--leder-abdunkeln), var(--leder-bild) center / cover no-repeat, var(--leder);
 }
 
 img { max-width: 100%; display: block; }
 a   { color: var(--gold); text-decoration: none; }
-a:hover { color: var(--parch-hi); }
+a:hover { color: var(--schrift); }
 
 /* Screen-reader only */
 .sr-only {
@@ -64,38 +101,85 @@ h1, h2, h3, .nav-logo {
 
 .section-label {
   font-family: 'Cinzel', serif;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-matt);
   display: block;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
   text-align: center;
 }
 
-/* Ornament-Trenner über Sektionstiteln */
+/* Goldener Federstrich über den Sektionstiteln */
 .ornament {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  max-width: 340px;
-  margin: 0 auto 1.2rem;
+  width: min(340px, 82%);
+  height: 26px;
+  margin: 0 auto 1rem;
+  background: url(../assets/img/textures/gold-strich.svg) center / contain no-repeat;
 }
-.ornament::before,
-.ornament::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--gold-line));
+.ornament span { display: none; }
+
+/* === HOLZTAFEL (gemeinsame Optik für Inhaltsbereiche) === */
+.section-inner,
+.hero-body,
+.page-content {
+  color: var(--schrift);
+  border: var(--tafel-rand) solid transparent;
+  border-image: var(--holzrand-bild) 110 / var(--tafel-rand) round;
+  background: var(--tafel-abdunkeln), var(--planken-bild) center top / 1214px 568px repeat, #2a1c12;
+  box-shadow: var(--tafel-schatten);
 }
-.ornament::after {
-  background: linear-gradient(to left, transparent, var(--gold-line));
+
+/* === MESSINGBESCHLAG (Knöpfe) === */
+.btn,
+.hero-cta {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--messing-text);
+  padding: 0.8rem 1.7rem;
+  border: none;
+  border-radius: 3px;
+  background:
+    var(--niete) left 6px top 6px / 6px 6px no-repeat,
+    var(--niete) right 6px top 6px / 6px 6px no-repeat,
+    var(--niete) left 6px bottom 6px / 6px 6px no-repeat,
+    var(--niete) right 6px bottom 6px / 6px 6px no-repeat,
+    linear-gradient(180deg, var(--messing-hi) 0%, var(--messing) 35%, var(--messing-mitte) 62%, #d9b263 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.75),
+    inset 0 -2px 0 rgba(70, 45, 10, 0.4),
+    inset 0 0 3px rgba(70, 45, 10, 0.55),
+    0 3px 6px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 0 rgba(255, 236, 190, 0.55);
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.15s, box-shadow 0.2s;
 }
-.ornament span {
-  width: 8px; height: 8px;
-  background: var(--gold);
-  transform: rotate(45deg);
-  opacity: 0.7;
+
+.btn:hover,
+.hero-cta:hover {
+  color: var(--messing-text);
+  filter: brightness(1.07) saturate(1.05);
+}
+
+.btn:active,
+.hero-cta:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.6),
+    inset 0 -1px 0 rgba(70, 45, 10, 0.4),
+    inset 0 0 3px rgba(70, 45, 10, 0.55),
+    0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.btn:focus-visible,
+.hero-cta:focus-visible {
+  outline: 2px solid var(--schrift);
+  outline-offset: 3px;
 }
 
 /* === NAV === */
@@ -111,17 +195,24 @@ nav {
   transition: background 0.3s, box-shadow 0.3s;
 }
 
-nav.scrolled {
-  background: rgba(14, 11, 9, 0.95);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 1px 0 var(--gold-line);
+nav.scrolled,
+nav.opaque {
+  background: linear-gradient(rgba(16, 10, 6, 0.55), rgba(16, 10, 6, 0.55)), var(--leder-bild) center / 1344px auto, var(--leder);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
 }
 
 .nav-logo img {
   height: 64px;
   width: 64px;
   object-fit: contain;
+}
+
+/* Unterseiten: Bild-Logo mit weichen Kanten statt harter Bildkante */
+.nav.opaque .nav-logo img {
+  height: auto;
+  border-radius: 4px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 80% at center, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 80% at center, #000 60%, transparent 100%);
 }
 
 .nav-links {
@@ -132,20 +223,22 @@ nav.scrolled {
 
 .nav-links a {
   font-family: 'Cinzel', serif;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--parch);
+  color: var(--schrift);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
   transition: color 0.2s;
-  padding-bottom: 0.25rem;
-  border-bottom: 1px solid transparent;
+  padding-bottom: 0.4rem;
 }
 
 .nav-links a:hover { color: var(--gold); }
 
+/* Aktiver Abschnitt: kurzer Pinselstrich in Messing statt Linie */
 .nav-links a.active {
   color: var(--gold);
-  border-bottom-color: var(--gold);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath fill='%23dcb767' d='M2 3.4C20 2.2 45 3 70 2.1C82 1.7 92 1.9 98 2.6C92 4.1 80 4.5 68 4.4C45 4.3 22 4.6 2 4.1Z'/%3E%3C/svg%3E") center bottom / 100% 6px no-repeat;
 }
 
 /* Hamburger (mobile) */
@@ -162,7 +255,8 @@ nav.scrolled {
   display: block;
   width: 24px;
   height: 2px;
-  background: var(--parch-hi);
+  background: var(--schrift);
+  border-radius: 1px;
   margin: 5px 0;
   transition: transform 0.25s, opacity 0.25s;
 }
@@ -182,28 +276,40 @@ nav.scrolled {
   text-align: center;
   padding: 8rem 2rem 4rem;
   overflow: hidden;
-  background: linear-gradient(to bottom, var(--ink), var(--deep));
+  background: radial-gradient(ellipse at 50% 30%, rgba(8, 5, 3, 0) 0%, rgba(8, 5, 3, 0.5) 100%);
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 800px;
+  max-width: 820px;
 }
 
 .hero-eyebrow {
   font-family: 'Cinzel', serif;
-  font-size: 0.7rem;
+  font-size: 0.74rem;
+  font-weight: 600;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--gold);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
   margin-bottom: 1.75rem;
 }
 
+/* Titeltafel: dunkle Kanten laufen weich ins Leder aus */
 .hero-titel {
   max-width: min(760px, 92vw);
-  margin: 0 auto 2.5rem;
-  filter: drop-shadow(0 10px 40px rgba(0, 0, 0, 0.6));
+  height: auto;
+  margin: 0 auto 2.25rem;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 3.5%, #000 96.5%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 3.5%, #000 96.5%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-composite: intersect;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.6));
 }
 
 .hero-name-drop {
@@ -213,44 +319,36 @@ nav.scrolled {
   color: var(--gold);
   letter-spacing: 0.12em;
   line-height: 1.2;
-  margin-bottom: 2.5rem;
-  text-shadow: 0 0 60px rgba(200, 164, 74, 0.25);
+  margin-bottom: 2.25rem;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55), 0 4px 18px rgba(0, 0, 0, 0.8);
 }
 
 .hero-body {
-  font-family: 'IM Fell English', serif;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  line-height: 1.9;
-  color: var(--parch-hi);
+  --tafel-rand: 32px;
+  font-size: clamp(1.08rem, 2vw, 1.22rem);
+  line-height: 1.75;
+  text-align: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  padding: 1.6rem 1.9rem 1.7rem;
   margin-bottom: 2.5rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
-.hero-cta {
-  display: inline-block;
-  font-family: 'Cinzel', serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gold);
-  border: 1px solid var(--gold);
-  padding: 0.85rem 2rem;
-  transition: background 0.25s, color 0.25s;
-}
-
-.hero-cta:hover {
-  background: var(--gold);
-  color: var(--ink);
-}
+/* 404-Seite: nur eine Zeile, darum mittig */
+.hero-content:not(:has(.hero-eyebrow)) .hero-body { text-align: center; }
 
 .hero-scroll {
   display: inline-block;
   margin-top: 2.5rem;
   font-family: 'Cinzel', serif;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold);
-  opacity: 0.7;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  opacity: 0.85;
   animation: bob 2.5s ease-in-out infinite;
   transition: opacity 0.4s;
 }
@@ -303,63 +401,85 @@ nav.scrolled {
 .char-grid .reveal:nth-child(7) { transition-delay: 360ms; }
 .char-grid .reveal:nth-child(8) { transition-delay: 420ms; }
 
-/* === GOLD DIVIDER === */
+/* === TRENNER: goldener Federzug statt Rauten-Reihe === */
 .divider-ornament {
-  text-align: center;
-  color: var(--gold);
-  font-size: 1rem;
-  letter-spacing: 0.4em;
-  margin: 0.5rem 0;
-  opacity: 0.5;
+  width: min(420px, 90%);
+  height: 40px;
+  margin: 2.25rem auto;
+  font-size: 0;
+  color: transparent;
+  background: url(../assets/img/textures/gold-schnoerkel.svg) center / contain no-repeat;
+  opacity: 0.9;
 }
 
 /* === SECTIONS === */
-section { padding: 6rem 2rem; }
+section {
+  padding: 3.5rem 2rem;
+  scroll-margin-top: 3rem;
+}
 
 .section-inner {
+  position: relative;
   max-width: 1100px;
   margin: 0 auto;
+  padding: 2.75rem 2.5rem 3rem;
 }
 
 .section-title {
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 700;
   color: var(--gold);
-  margin-bottom: 3rem;
+  margin-bottom: 2.75rem;
   text-align: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* === LEDERRAHMEN (Figuren, Karten, Stimmen) === */
+.char-card,
+.antag-card,
+.karte-wrap,
+.stimmen-block {
+  border: 18px solid transparent;
+  border-image: var(--rahmen-bild) 132 fill / 18px round;
+  box-shadow: var(--rahmen-schatten);
 }
 
 /* === FIGUREN / CHARAKTERE === */
-#figuren { background: linear-gradient(to bottom, var(--deep), var(--warm)); }
-
-.char-grid {
+.char-grid,
+.antag-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 2rem;
 }
 
-.char-card {
+.char-card,
+.antag-card {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--divider);
-  background: rgba(255,255,255,0.03);
-  transition: transform 0.25s, border-color 0.25s;
+  transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .char-card:hover,
-.char-card:focus-within {
+.char-card:focus-within,
+.antag-card:hover,
+.antag-card:focus-within {
   transform: translateY(-4px);
-  border-color: var(--gold);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.6), 0 3px 6px rgba(0, 0, 0, 0.45);
 }
 
-.char-card img {
+.char-card img,
+.antag-card img {
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: top;
-  filter: saturate(0.85) brightness(0.9);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
   transition: filter 0.3s, transform 0.3s;
   cursor: zoom-in;
 }
+
+.char-card img { filter: saturate(0.85) brightness(0.92); }
+.antag-card img { filter: saturate(0.7) brightness(0.88); }
 
 .char-card:hover img,
 .char-card img:focus-visible {
@@ -367,170 +487,123 @@ section { padding: 6rem 2rem; }
   transform: scale(1.04);
 }
 
-.char-card img:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: -2px;
-}
-
-.char-info {
-  padding: 1rem 1.1rem 1.25rem;
-  background: var(--card);
-  border-top: 1px solid var(--divider);
-}
-
-.char-name {
-  font-family: 'Cinzel', serif;
-  font-size: 1rem;
-  color: var(--gold);
-  margin-bottom: 0.4rem;
-}
-
-.char-role {
-  font-family: 'Crimson Text', serif;
-  font-size: 0.8rem;
-  color: var(--grey);
-  margin-bottom: 0.35rem;
-  letter-spacing: 0.04em;
-}
-
-#figuren .char-role { color: var(--gold-dark); }
-
-.char-quote {
-  font-family: 'Crimson Text', serif;
-  font-size: 0.95rem;
-  color: var(--parch-hi);
-  line-height: 1.55;
-}
-
-/* Verborgene Absichten */
-#verborgene { background: linear-gradient(to bottom, var(--warm), var(--deep)); }
-#verborgene .section-title { color: var(--grey); }
-
-/* Antagonisten-Sektion */
-#antagonisten { background: var(--ink); }
-#antagonisten .section-title { color: var(--rust); }
-
-.antag-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 2rem;
-}
-
-.antag-card {
-  border: 1px solid rgba(122, 46, 26, 0.5);
-  background: rgba(255,255,255,0.02);
-  overflow: hidden;
-  transition: transform 0.25s, border-color 0.25s;
-}
-
-.antag-card:hover,
-.antag-card:focus-within {
-  transform: translateY(-4px);
-  border-color: var(--rust);
-}
-
-.antag-card img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: top;
-  filter: saturate(0.7) brightness(0.85);
-  transition: filter 0.3s, transform 0.3s;
-  cursor: zoom-in;
-}
-
 .antag-card:hover img { filter: saturate(0.9) brightness(1); transform: scale(1.04); }
 
+.char-card img:focus-visible,
 .antag-card img:focus-visible {
-  outline: 2px solid var(--rust);
-  outline-offset: -2px;
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
 }
 
+.char-info,
 .antag-info {
-  padding: 1rem 1.1rem 1.25rem;
-  background: #120b09;
-  border-top: 1px solid rgba(122, 46, 26, 0.4);
+  padding: 0.95rem 0.6rem 0.7rem;
 }
 
+.char-name,
 .antag-name {
   font-family: 'Cinzel', serif;
   font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
   color: var(--gold);
-  margin-bottom: 0.2rem;
-  letter-spacing: 0.06em;
+  margin-bottom: 0.3rem;
 }
 
-.antag-tag {
-  font-family: 'Crimson Text', serif;
-  font-size: 0.82rem;
-  color: var(--rust);
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.04em;
-}
-
-.antag-desc {
-  font-family: 'Crimson Text', serif;
+.char-role {
   font-size: 0.92rem;
-  color: var(--parch);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--schiefer);
+  margin-bottom: 0.45rem;
+  letter-spacing: 0.02em;
+}
+
+#figuren .char-role { color: var(--gold-matt); }
+
+.char-quote {
+  font-size: 1rem;
+  color: var(--schrift);
   line-height: 1.5;
 }
 
-/* Teaser-Box unter den Antagonisten */
+/* Verborgene Absichten */
+#verborgene .section-title { color: var(--schiefer); }
+
+/* Antagonisten-Sektion */
+#antagonisten .section-title { color: var(--rost); }
+
+.antag-tag {
+  font-size: 0.92rem;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--rost);
+  margin-bottom: 0.45rem;
+  letter-spacing: 0.02em;
+}
+
+.antag-desc {
+  font-size: 1rem;
+  color: var(--schrift);
+  line-height: 1.5;
+}
+
+/* Hinweis unter den Antagonisten: eingelassene, dunklere Fläche */
 .antag-teaser {
   max-width: 520px;
   margin: 3rem auto 0;
-  padding: 1.75rem 2rem;
-  border: 1px solid var(--gold-line);
+  padding: 1.6rem 2rem 1.5rem;
   text-align: center;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(220, 183, 103, 0.12);
 }
 
 .antag-hint {
-  font-family: 'Almendra', 'IM Fell English', serif;
   font-style: italic;
-  font-size: 1.05rem;
-  color: rgba(200, 164, 74, 0.85);
-  letter-spacing: 0.05em;
-  margin-bottom: 0.9rem;
+  font-size: 1.15rem;
+  color: var(--schrift-weich);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.7rem;
 }
 
 .antag-teaser-release {
   font-family: 'Cinzel', serif;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
+  font-weight: 600;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: var(--text-dim);
+  color: var(--gold-matt);
 }
 
 /* === WELT === */
-#welt { background: linear-gradient(to bottom, var(--deep), var(--ink)); }
-
 .welt-intro {
   max-width: 680px;
-  margin: 0 auto 3.5rem;
+  margin: 0 auto 3rem;
   text-align: center;
-  font-family: 'IM Fell English', serif;
-  font-size: 1.15rem;
-  color: var(--parch);
-  line-height: 1.8;
+  font-size: 1.22rem;
+  color: var(--schrift);
+  line-height: 1.75;
 }
 
 .location-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 4rem;
+  gap: 2rem 1.75rem;
+  margin-bottom: 1rem;
 }
 
-.location-card {
-  border: 1px solid var(--divider);
-  background: var(--card);
-}
-
+/* Orte: Bilder liegen mit Schatten auf dem Holz */
 .location-card img {
   width: 100%;
   height: auto;
   display: block;
-  filter: brightness(0.85) saturate(0.85);
+  border-radius: 2px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6), 0 1px 3px rgba(0, 0, 0, 0.6);
+  filter: brightness(0.9) saturate(0.85);
   transition: filter 0.3s, transform 0.3s;
   cursor: zoom-in;
 }
@@ -541,28 +614,27 @@ section { padding: 6rem 2rem; }
 }
 
 .location-card img:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: -2px;
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
 }
 
 .location-info {
-  padding: 1rem 1.1rem 1.25rem;
-  border-top: 1px solid var(--divider);
+  padding: 0.95rem 0.15rem 0;
 }
 
 .location-name {
   font-family: 'Cinzel', serif;
-  font-size: 0.88rem;
-  letter-spacing: 0.12em;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   color: var(--gold);
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.3rem;
 }
 
 .location-desc {
-  font-family: 'Crimson Text', serif;
-  font-size: 0.98rem;
-  color: var(--parch-hi);
+  font-size: 1.02rem;
+  color: var(--schrift);
   line-height: 1.55;
 }
 
@@ -581,19 +653,20 @@ section { padding: 6rem 2rem; }
 
 .karte-heading {
   font-family: 'Cinzel', serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold);
   text-align: center;
-  opacity: 0.8;
 }
 
 .karte-wrap {
   position: relative;
-  border: 1px solid var(--divider);
   overflow: hidden;
   cursor: zoom-in;
+  border-width: 22px;
+  border-image-width: 22px;
 }
 
 .karte-wrap img {
@@ -606,10 +679,11 @@ section { padding: 6rem 2rem; }
 .karte-wrap:hover img { transform: scale(1.04); }
 
 .karte-wrap:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: -2px;
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
 
+/* Kleines Messingschild auf der Karte */
 .karte-label {
   position: absolute;
   bottom: 0.75rem;
@@ -617,11 +691,15 @@ section { padding: 6rem 2rem; }
   transform: translateX(-50%);
   font-family: 'Cinzel', serif;
   font-size: 0.7rem;
+  font-weight: 700;
   letter-spacing: 0.2em;
-  color: var(--gold);
-  background: rgba(14, 11, 9, 0.8);
-  padding: 0.3rem 0.9rem;
+  color: var(--messing-text);
+  padding: 0.3rem 0.95rem;
   white-space: nowrap;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--messing-hi) 0%, var(--messing) 45%, var(--messing-mitte) 70%, #d9b263 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 210, 0.7), inset 0 0 3px rgba(70, 45, 10, 0.5), 0 2px 5px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 0 rgba(255, 236, 190, 0.5);
 }
 
 /* === LIGHTBOX === */
@@ -648,7 +726,7 @@ section { padding: 6rem 2rem; }
   position: fixed;
   top: 1.5rem; right: 1.75rem;
   font-size: 1.8rem;
-  color: var(--parch);
+  color: var(--schrift);
   cursor: pointer;
   z-index: 201;
   line-height: 1;
@@ -663,8 +741,6 @@ section { padding: 6rem 2rem; }
 }
 
 /* === BUCH === */
-#buch { background: var(--warm); }
-
 .buch-inner {
   display: grid;
   grid-template-columns: 1fr 1.6fr;
@@ -682,127 +758,115 @@ section { padding: 6rem 2rem; }
 
 .buch-cover img {
   width: 100%;
-  box-shadow: 8px 12px 40px rgba(0, 0, 0, 0.7);
-  border: 1px solid var(--divider);
+  border-radius: 2px;
+  box-shadow: 8px 12px 30px rgba(0, 0, 0, 0.7), 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .buch-text h2 {
-  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  font-weight: 700;
   color: var(--gold);
   margin-bottom: 0.3rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
 .buch-subtitle {
   font-family: 'Cinzel', serif;
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  color: var(--muted);
-  margin-bottom: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold-matt);
+  margin-bottom: 0.4rem;
 }
 
 .buch-not-cover {
-  font-family: 'Crimson Text', serif;
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin-bottom: 1.75rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--schrift-blass);
+  margin-bottom: 1.6rem;
 }
 
 .buch-klappentext {
-  font-family: 'IM Fell English', serif;
-  font-size: 1.15rem;
-  line-height: 1.8;
-  color: var(--parch);
+  font-size: 1.22rem;
+  line-height: 1.75;
+  color: var(--schrift);
   margin-bottom: 2rem;
 }
 
+/* Erscheinungsdatum als rotes Wachsschild */
 .release-badge {
   display: inline-block;
   font-family: 'Cinzel', serif;
   font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold);
-  border: 1px solid var(--divider);
-  padding: 0.5rem 1.2rem;
-  margin-right: 1rem;
+  color: #f6e6c8;
+  padding: 0.75rem 1.3rem;
+  margin: 0 1rem 0.75rem 0;
+  vertical-align: middle;
+  background: radial-gradient(ellipse at 35% 30%, var(--wachs-hi) 0%, var(--wachs) 55%, var(--wachs-tief) 100%);
+  border-radius: 14px 9px 13px 10px / 10px 14px 9px 13px;
+  box-shadow: inset 0 1px 2px rgba(255, 190, 160, 0.35), inset 0 -2px 3px rgba(40, 5, 2, 0.5), 0 2px 5px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 -1px 0 rgba(40, 5, 2, 0.6);
 }
 
-.btn {
-  display: inline-block;
-  font-family: 'Cinzel', serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  border: 1px solid var(--gold);
-  padding: 0.5rem 1.2rem;
-  color: var(--gold);
-  background: transparent;
-  cursor: pointer;
-  transition: background 0.25s, color 0.25s;
-}
-
-.btn:hover { background: var(--gold); color: var(--ink); }
-
-.btn-solid {
-  background: var(--gold-dark);
-  color: var(--parch-hi);
-}
-
-.btn-solid:hover { background: var(--gold); color: var(--ink); }
+.buch-text .btn { vertical-align: middle; margin-bottom: 0.75rem; }
 
 /* === NEWSLETTER === */
-#newsletter {
-  background: linear-gradient(to bottom, var(--warm), var(--deep));
-  text-align: center;
-}
+#newsletter { text-align: center; }
 
 .spaher-eyebrow {
   font-family: 'Cinzel', serif;
-  font-size: 0.7rem;
+  font-size: 0.74rem;
+  font-weight: 700;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: var(--rust);
+  color: var(--rost);
   margin-bottom: 1rem;
 }
 
 .spaher-title {
-  font-family: 'IM Fell English', serif;
-  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
-  color: var(--parch-hi);
-  line-height: 1.6;
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  color: var(--schrift);
+  line-height: 1.55;
   max-width: 580px;
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 2.25rem;
 }
 
 .newsletter-form {
   display: flex;
-  gap: 0;
-  max-width: 460px;
+  gap: 0.75rem;
+  max-width: 500px;
   margin: 0 auto 1rem;
   position: relative;
 }
 
+/* Eingabefeld: ins Holz eingelassen */
 .newsletter-form input[type="email"] {
   flex: 1;
-  background: rgba(240, 232, 216, 0.07);
-  border: 1px solid var(--divider);
-  border-right: none;
-  color: var(--parch-hi);
-  font-family: 'Crimson Text', serif;
-  font-size: 1rem;
+  min-width: 0;
+  background: rgba(0, 0, 0, 0.38);
+  border: none;
+  border-radius: 3px;
+  color: var(--schrift);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.1rem;
   padding: 0.8rem 1.1rem;
   outline: none;
-  transition: background 0.2s;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(220, 183, 103, 0.15);
+  transition: background 0.2s, box-shadow 0.2s;
 }
 
-.newsletter-form input[type="email"]::placeholder { color: var(--muted); }
-.newsletter-form input[type="email"]:focus { background: rgba(240, 232, 216, 0.11); }
+.newsletter-form input[type="email"]::placeholder { color: var(--schrift-blass); opacity: 1; }
+
+.newsletter-form input[type="email"]:focus {
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), 0 0 0 2px var(--gold);
+}
 
 .newsletter-form .btn-solid {
-  border: 1px solid var(--gold);
-  padding: 0.8rem 1.4rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.15em;
+  padding: 0.85rem 1.6rem;
   white-space: nowrap;
 }
 
@@ -818,39 +882,37 @@ section { padding: 6rem 2rem; }
 }
 
 .newsletter-small {
-  font-size: 0.78rem;
-  color: var(--muted);
+  font-size: 0.95rem;
+  color: var(--schrift-blass);
   margin-top: 1rem;
 }
 
 #form-status {
-  font-family: 'Almendra', 'IM Fell English', serif;
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   color: var(--gold);
   margin-top: 1.25rem;
   min-height: 1.5em;
 }
 
 /* === SEHEN & HÖREN === */
-#hoeren {
-  /* dunkler Bogen zwischen Hero (deep) und Figuren (deep) */
-  background: linear-gradient(to bottom, var(--deep), var(--ink) 30%, var(--ink) 70%, var(--deep));
-}
 
-/* Trailer-Fassade (Zwei-Klick) */
+/* Trailer-Fassade (Zwei-Klick) im Lederrahmen */
 .trailer-block {
   max-width: 760px;
-  margin: 0 auto 3.5rem;
+  margin: 0 auto 1rem;
 }
 
 .trailer-facade {
   position: relative;
+  box-sizing: content-box;   /* damit innen genau 16:9 bleibt */
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--gold-line);
+  border: 22px solid transparent;
+  border-image: var(--rahmen-bild) 132 / 22px round;
   background:
-    radial-gradient(ellipse at 50% 40%, rgba(200, 164, 74, 0.10), transparent 65%),
-    linear-gradient(to bottom, var(--card), var(--ink));
+    radial-gradient(ellipse at 50% 40%, rgba(200, 164, 74, 0.12), transparent 65%) padding-box,
+    linear-gradient(to bottom, #120d09, #0b0806) padding-box;
+  box-shadow: var(--rahmen-schatten);
   overflow: hidden;
 }
 
@@ -897,11 +959,11 @@ section { padding: 6rem 2rem; }
 
 .trailer-sub {
   font-family: 'Cinzel', serif;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--parch);
-  opacity: 0.85;
+  color: var(--schrift);
 }
 
 /* Der eigentliche Zwei-Klick-Button liegt als unsichtbare Fläche über der Fassade */
@@ -923,104 +985,100 @@ section { padding: 6rem 2rem; }
 }
 
 .trailer-start:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: -4px;
+  outline: 3px solid var(--gold);
+  outline-offset: -6px;
 }
 
+/* Startknopf als rotes Wachssiegel */
 .trailer-play-ring {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  border: 2px solid var(--gold);
-  background: rgba(14, 11, 9, 0.65);
+  position: relative;
+  width: 82px;
+  height: 82px;
+  border-radius: 50% 46% 52% 48% / 48% 52% 47% 51%;
+  background: radial-gradient(circle at 38% 32%, var(--wachs-hi) 0%, var(--wachs) 48%, var(--wachs-tief) 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 170, 140, 0.35),
+    inset 0 -3px 5px rgba(30, 4, 2, 0.55),
+    0 4px 10px rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.25s, transform 0.25s;
+  transition: transform 0.25s, filter 0.25s;
+}
+
+/* eingeprägter Ring im Wachs */
+.trailer-play-ring::before {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 2px rgba(30, 4, 2, 0.5), 0 1px 1px rgba(255, 170, 140, 0.3);
 }
 
 .trailer-play-ring svg {
-  width: 26px;
-  height: 26px;
-  fill: var(--gold);
+  position: relative;
+  width: 28px;
+  height: 28px;
+  fill: #f3dcc0;
   margin-left: 4px;
-  transition: fill 0.25s;
+  filter: drop-shadow(0 -1px 0 rgba(30, 4, 2, 0.6));
 }
 
 .trailer-start:hover .trailer-play-ring,
 .trailer-start:focus-visible .trailer-play-ring {
-  background: var(--gold);
-  transform: scale(1.06);
-}
-
-.trailer-start:hover .trailer-play-ring svg,
-.trailer-start:focus-visible .trailer-play-ring svg {
-  fill: var(--ink);
+  transform: scale(1.06) rotate(-4deg);
+  filter: brightness(1.1);
 }
 
 .trailer-soon-label {
-  font-family: 'Almendra', 'IM Fell English', serif;
   font-style: italic;
-  font-size: 1.05rem;
-  color: rgba(200, 164, 74, 0.85);
-  letter-spacing: 0.05em;
+  font-size: 1.1rem;
+  color: var(--schrift);
+  letter-spacing: 0.03em;
 }
 
 .trailer-consent {
   margin-top: 0.9rem;
   text-align: center;
-  font-size: 0.78rem;
-  color: var(--muted);
+  font-size: 0.95rem;
+  color: var(--schrift-blass);
 }
 
 .trailer-consent a {
-  color: var(--muted);
+  color: var(--gold);
   text-decoration: underline;
+  text-decoration-color: rgba(220, 183, 103, 0.5);
+  text-underline-offset: 3px;
 }
 
-.trailer-consent a:hover { color: var(--gold); }
+.trailer-consent a:hover { color: var(--schrift); }
 
-/* Stimmen aus Tharvos (Wrack-Rahmen + Medaillon-Player) */
+/* Stimmen aus Tharvos im Lederrahmen */
 .stimmen-block {
   position: relative;
   max-width: 720px;
-  margin: 3.5rem auto 0;
-  padding: 2.5rem 2.25rem 2.25rem;
-  border: 1px solid var(--gold-line);
-  background: rgba(255, 255, 255, 0.02);
+  margin: 0 auto;
+  padding: 1.75rem 1.75rem 1.9rem;
+  border-width: 26px;
+  border-image-width: 26px;
 }
-
-/* Eck-Beschläge des Rahmens */
-.stimmen-block::before,
-.stimmen-block::after {
-  content: '\25c6';
-  position: absolute;
-  top: -0.6em;
-  color: var(--gold);
-  font-size: 0.85rem;
-  background: var(--ink);
-  padding: 0 0.4em;
-  opacity: 0.8;
-}
-.stimmen-block::before { left: 1.25rem; }
-.stimmen-block::after  { right: 1.25rem; }
 
 .stimmen-title {
-  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 700;
   color: var(--gold);
   text-align: center;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
 }
 
 .stimmen-sub {
-  font-family: 'Almendra', 'IM Fell English', serif;
   font-style: italic;
-  font-size: 1.02rem;
-  color: var(--text-dim);
+  font-size: 1.08rem;
+  color: var(--schrift-weich);
   text-align: center;
   max-width: 480px;
-  margin: 0 auto 2.25rem;
-  line-height: 1.6;
+  margin: 0 auto 2rem;
+  line-height: 1.55;
 }
 
 .stimmen-list {
@@ -1031,16 +1089,6 @@ section { padding: 6rem 2rem; }
   gap: 1.6rem;
 }
 
-/* Das "Tau": verbindende Linie durch die Medaillons (Desktop) */
-.stimmen-list::before {
-  content: '';
-  position: absolute;
-  top: 20px;
-  bottom: 20px;
-  left: 35px;
-  border-left: 1px dashed var(--gold-line);
-}
-
 .stimme {
   position: relative;
   display: flex;
@@ -1048,18 +1096,22 @@ section { padding: 6rem 2rem; }
   gap: 1.25rem;
 }
 
+/* Medaillon mit Messingring */
 .stimme-play {
   position: relative;
   flex: 0 0 auto;
-  width: 72px;
-  height: 72px;
+  width: 74px;
+  height: 74px;
   padding: 0;
-  border: 2px solid var(--gold-dark);
+  border: 4px solid transparent;
   border-radius: 50%;
-  background: var(--card);
+  background:
+    linear-gradient(var(--leder), var(--leder)) padding-box,
+    conic-gradient(from 210deg, var(--messing-hi), var(--messing-tief), var(--messing), #5b3f14, var(--messing-hi)) border-box;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
   cursor: pointer;
   overflow: hidden;
-  transition: border-color 0.25s, box-shadow 0.25s;
+  transition: filter 0.25s, box-shadow 0.25s;
 }
 
 .stimme-play img {
@@ -1069,15 +1121,15 @@ section { padding: 6rem 2rem; }
   height: 100%;
   object-fit: cover;
   object-position: top;
-  filter: saturate(0.85) brightness(0.8);
+  filter: saturate(0.85) brightness(0.85);
   transition: filter 0.25s;
 }
 
 .stimme-play img.stimme-siegel {
   object-fit: contain;
-  padding: 10px;
+  padding: 8px;
   filter: none;
-  opacity: 0.9;
+  opacity: 0.95;
 }
 
 .stimme-play-icon {
@@ -1086,14 +1138,14 @@ section { padding: 6rem 2rem; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(14, 11, 9, 0.45);
+  background: rgba(14, 11, 9, 0.42);
   transition: background 0.25s, opacity 0.25s;
 }
 
 .stimme-play-icon svg {
   width: 22px;
   height: 22px;
-  fill: var(--parch-hi);
+  fill: var(--schrift);
   filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.8));
 }
 
@@ -1101,36 +1153,36 @@ section { padding: 6rem 2rem; }
 
 .stimme-play:hover,
 .stimme-play:focus-visible {
-  border-color: var(--gold);
-  box-shadow: 0 0 18px rgba(200, 164, 74, 0.25);
+  filter: brightness(1.1);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.6);
 }
 
 .stimme-play:hover img { filter: saturate(1) brightness(0.95); }
 
 .stimme-play:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 
-.stimme.playing .stimme-play { border-color: var(--gold); }
 .stimme.playing .stimme-play-icon { background: rgba(14, 11, 9, 0.25); }
+.stimme.playing .stimme-titel { color: var(--rost); }
 
 .stimme-info { flex: 1; min-width: 0; }
 
 .stimme-titel {
   font-family: 'Cinzel', serif;
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   color: var(--gold);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.15rem;
 }
 
 .stimme-satz {
-  font-family: 'Crimson Text', serif;
   font-style: italic;
-  font-size: 0.92rem;
-  color: var(--parch);
-  margin-bottom: 0.55rem;
+  font-size: 1.02rem;
+  color: var(--schrift-weich);
+  margin-bottom: 0.4rem;
 }
 
 .stimme-controls {
@@ -1149,41 +1201,46 @@ section { padding: 6rem 2rem; }
   min-width: 0;
 }
 
-.stimme-progress:disabled { cursor: default; opacity: 0.55; }
+.stimme-progress:disabled { cursor: default; opacity: 0.6; }
 
 .stimme-progress::-webkit-slider-runnable-track {
-  height: 3px;
+  height: 4px;
+  border-radius: 2px;
   background: linear-gradient(to right,
     var(--gold) 0%,
     var(--gold) var(--fortschritt, 0%),
-    rgba(200, 164, 74, 0.2) var(--fortschritt, 0%));
+    rgba(239, 227, 200, 0.2) var(--fortschritt, 0%));
 }
 
 .stimme-progress::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: var(--gold);
+  background: radial-gradient(circle at 40% 35%, var(--messing-hi), var(--messing-tief));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
   border: none;
   margin-top: -5px;
 }
 
 .stimme-progress::-moz-range-track {
-  height: 3px;
-  background: rgba(200, 164, 74, 0.2);
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(239, 227, 200, 0.2);
 }
 
 .stimme-progress::-moz-range-progress {
-  height: 3px;
+  height: 4px;
+  border-radius: 2px;
   background: var(--gold);
 }
 
 .stimme-progress::-moz-range-thumb {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: var(--gold);
+  background: radial-gradient(circle at 40% 35%, var(--messing-hi), var(--messing-tief));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
   border: none;
 }
 
@@ -1194,34 +1251,80 @@ section { padding: 6rem 2rem; }
 
 .stimme-zeit {
   font-family: 'Cinzel', serif;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  color: var(--text-dim);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--schrift-blass);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
+/* === UNTERSEITEN (Impressum, Datenschutz) === */
+.page-content {
+  max-width: 800px;
+  margin: 8rem auto 3rem;
+  padding: 2.5rem 2.75rem 2.75rem;
+  font-size: 1.12rem;
+  line-height: 1.7;
+}
+
+.page-content h1 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 700;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 1.75rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.page-content h1::after {
+  content: '';
+  display: block;
+  width: min(340px, 82%);
+  height: 26px;
+  margin: 0.8rem auto 0;
+  background: url(../assets/img/textures/gold-strich.svg) center / contain no-repeat;
+}
+
+.page-content h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold-matt);
+  margin: 2rem 0 0.5rem;
+}
+
+.page-content p { color: var(--schrift); margin-bottom: 0.75rem; overflow-wrap: anywhere; }
+
+.page-content a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: rgba(220, 183, 103, 0.5);
+  text-underline-offset: 3px;
+}
+
+.page-content a:hover { color: var(--schrift); }
+
 /* === FOOTER === */
 footer {
-  background: var(--ink);
-  padding: 2.5rem 2rem;
+  background: transparent;
+  padding: 2.5rem 2rem 3rem;
   text-align: center;
-  border-top: 1px solid var(--divider);
 }
 
 .footer-logo img {
-  height: 48px;
-  width: 48px;
+  height: 56px;
+  width: 56px;
   object-fit: contain;
   margin: 0 auto 1.25rem;
-  opacity: 0.7;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
 }
 
 .footer-social {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
   margin-bottom: 1.25rem;
 }
 
@@ -1230,10 +1333,12 @@ footer {
   align-items: center;
   gap: 0.45rem;
   font-family: 'Cinzel', serif;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--schrift-weich);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
   transition: color 0.2s;
 }
 
@@ -1245,25 +1350,33 @@ footer {
   fill: currentColor;
 }
 
-.footer-legal {
-  font-size: 0.78rem;
-  color: var(--muted);
+.footer-legal,
+.footer-links {
+  font-size: 0.95rem;
+  color: var(--schrift-weich);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
-.footer-legal a { color: var(--muted); }
-.footer-legal a:hover { color: var(--parch); }
+.footer-legal a,
+.footer-links a { color: var(--schrift-weich); text-decoration: underline; text-decoration-color: rgba(220, 205, 171, 0.4); text-underline-offset: 3px; }
+.footer-legal a:hover,
+.footer-links a:hover { color: var(--gold); }
+.footer-links .dot { margin: 0 0.4rem; }
 
-/* === MOBILE NAV OVERLAY === */
+/* === MOBIL === */
 @media (max-width: 768px) {
+  :root { --tafel-rand: 28px; }
+
   nav { padding: 0.75rem 1.25rem; }
   .nav-logo img { height: 48px; width: 48px; }
+  .nav.opaque .nav-logo img { width: 120px !important; height: auto; }
 
   .nav-burger { display: block; }
 
   .nav-links {
     position: fixed;
     inset: 0;
-    background: rgba(14, 11, 9, 0.98);
+    background: linear-gradient(rgba(16, 10, 6, 0.7), rgba(16, 10, 6, 0.7)), var(--leder-bild) center / cover, var(--leder);
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -1280,40 +1393,66 @@ footer {
     letter-spacing: 0.2em;
   }
 
+  /* Unterseiten haben kein Menü-Symbol: Links dort ausblenden, unten steht "Zurück zur Startseite" */
+  .nav.opaque .nav-links { display: none; }
+
   body.nav-locked { overflow: hidden; }
+
+  section { padding: 2.5rem 1rem; }
+  .section-inner { padding: 2rem 1.25rem 2.25rem; }
+  .hero-body { --tafel-rand: 24px; }
 
   .buch-inner { grid-template-columns: 1fr; gap: 2.5rem; }
   .buch-cover { max-width: 280px; margin: 0 auto; }
 
   .karten-row { grid-template-columns: 1fr; }
 
-  /* Sehen & Hören: Medaillons kompakter, Tau ausblenden */
-  .stimmen-block { padding: 2rem 1.25rem 1.75rem; }
-  .stimmen-list::before { display: none; }
-  .stimme { gap: 1rem; }
-  .stimme-play { width: 56px; height: 56px; }
+  /* Sehen & Hören: Medaillons kompakter */
+  .trailer-facade { border-width: 16px; border-image-width: 16px; }
+  .stimmen-block { padding: 1.25rem 0.9rem 1.4rem; border-width: 18px; border-image-width: 18px; }
+  .stimme { gap: 0.9rem; }
+  .stimme-play { width: 58px; height: 58px; border-width: 3px; }
   .stimme-controls { gap: 0.6rem; }
-  .stimme-progress { height: 44px; } /* Touch-Ziel, Balken bleibt 3px */
+  .stimme-progress { height: 44px; } /* Touch-Ziel, Balken bleibt schmal */
   .stimme-progress::-webkit-slider-runnable-track { margin-top: 0; }
   .stimme-progress::-webkit-slider-thumb { margin-top: -5px; }
 
   .newsletter-form { flex-direction: column; }
-  .newsletter-form input[type="email"] {
-    border-right: 1px solid var(--divider);
-    border-bottom: none;
-  }
-  .newsletter-form .btn-solid { border-left: 1px solid var(--gold); }
+
+  .page-content { margin: 6rem 0.5rem 2rem; padding: 1.75rem 1.1rem 2rem; }
 }
 
 @media (max-width: 480px) {
+  :root { --tafel-rand: 22px; }
+
   nav { padding: 0.6rem 1rem; }
   .nav-logo img { height: 40px; width: 40px; }
 
-  .char-grid { grid-template-columns: 1fr 1fr; }
-  .antag-grid { grid-template-columns: 1fr 1fr; }
+  #hero { padding: 6.5rem 0.75rem 3rem; }
+  .hero-body { --tafel-rand: 20px; padding: 1.2rem 1.1rem 1.3rem; }
+
+  section { padding: 1.75rem 0.4rem; }
+  .section-inner { padding: 1.75rem 0.45rem 2rem; }
+  .section-title { margin-bottom: 2rem; }
+
+  .char-grid,
+  .antag-grid { grid-template-columns: 1fr 1fr; gap: 1rem 0.6rem; }
   .location-grid { grid-template-columns: 1fr; }
 
-  section { padding: 4rem 1.25rem; }
+  .char-card,
+  .antag-card { border-width: 12px; border-image-width: 12px; }
+  .karte-wrap { border-width: 16px; border-image-width: 16px; }
+
+  .char-info,
+  .antag-info { padding: 0.7rem 0.15rem 0.35rem; }
+  .char-name,
+  .antag-name { font-size: 0.88rem; }
+  .char-role,
+  .antag-tag { font-size: 0.86rem; }
+  .char-quote,
+  .antag-desc { font-size: 0.95rem; line-height: 1.45; }
+
+  .antag-teaser { padding: 1.3rem 1.1rem; }
 }
 
 /* === REDUCED MOTION === */
@@ -1321,8 +1460,8 @@ footer {
   html { scroll-behavior: auto; }
   .hero-scroll { animation: none; }
   .ember { display: none; }
-  .char-card, .location-card img, .karte-wrap img, .buch-cover { transition: none; }
-  .stimme-play, .stimme-play img, .trailer-play-ring { transition: none; }
+  .char-card, .antag-card, .location-card img, .karte-wrap img, .buch-cover { transition: none; }
+  .stimme-play, .stimme-play img, .trailer-play-ring, .btn, .hero-cta { transition: none; }
   .reveal {
     opacity: 1;
     transform: none;
