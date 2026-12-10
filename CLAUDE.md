@@ -82,4 +82,4 @@ Live in ~1 Minute. Kein SSH, kein Server, kein INWX-Login.
 Alle Bilder klickbar via `openLightbox(this.src)` — bereits implementiert.
 
 ## Impressum
-Email: tube@kidpol.com (seit 10.12.2026)
+Email: tube@kittball.com (seit 10.12.2026)
