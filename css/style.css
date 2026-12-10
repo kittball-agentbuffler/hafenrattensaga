@@ -273,6 +273,20 @@ nav.opaque {
 .hafen-ton.an .welle-2 { animation-delay: 0.3s; }
 @keyframes welle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 
+/* Sprachumschalter DE / EN */
+.sprache {
+  margin-left: 1.1rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  padding: 0.3rem 0.2rem;
+}
+.sprache:hover { color: var(--schrift); }
+.sprache:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
 /* Hamburger (mobile) */
 .nav-burger {
   display: none;
@@ -812,6 +826,59 @@ section {
   background: linear-gradient(180deg, var(--messing-hi) 0%, var(--messing) 45%, var(--messing-mitte) 70%, #d9b263 100%);
   box-shadow: inset 0 1px 0 rgba(255, 244, 210, 0.7), inset 0 0 3px rgba(70, 45, 10, 0.5), 0 2px 5px rgba(0, 0, 0, 0.5);
   text-shadow: 0 1px 0 rgba(255, 236, 190, 0.5);
+}
+
+/* === DAS SPIEL === */
+.spiel-intro {
+  max-width: 680px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  font-size: 1.2rem;
+  line-height: 1.75;
+  color: var(--schrift);
+}
+
+.spiel-bilder {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.spiel-bilder img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65), 0 2px 4px rgba(0, 0, 0, 0.5);
+  cursor: zoom-in;
+  transition: transform 0.3s, filter 0.3s;
+  filter: brightness(0.92);
+}
+.spiel-bilder img:first-child { grid-row: span 2; }
+.spiel-bilder img:hover { transform: scale(1.015); filter: brightness(1); }
+.spiel-bilder img:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.spiel-aktion { text-align: center; }
+.spiel-aktion .btn { font-size: 0.82rem; padding: 0.95rem 2.2rem; }
+.spiel-aktion .btn.bald { cursor: default; filter: saturate(0.6) brightness(0.85); }
+.spiel-aktion .btn.bald:hover { filter: saturate(0.6) brightness(0.85); }
+.spiel-hinweis {
+  margin-top: 0.9rem;
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--schrift-blass);
+}
+
+/* Hinweis unter den Stimmen */
+.stimmen-hinweis {
+  margin-top: 1.6rem;
+  text-align: center;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--schrift-blass);
 }
 
 /* === LIGHTBOX === */
@@ -1486,6 +1553,7 @@ footer {
   .nav-burger { display: block; order: 3; }
   .hafen-ton { order: 2; margin-left: auto; margin-right: 0.6rem; padding: 0.45rem 0.55rem; }
   .hafen-ton-text { display: none; }
+  .sprache { order: 2; margin-left: 0; margin-right: 0.7rem; }
 
   .nav-links {
     position: fixed;
@@ -1520,6 +1588,8 @@ footer {
   .buch-cover { max-width: 280px; margin: 0 auto; }
 
   .karten-row { grid-template-columns: 1fr; }
+  .spiel-bilder { grid-template-columns: 1fr; }
+  .spiel-bilder img:first-child { grid-row: auto; }
 
   /* Sehen & Hören: Medaillons kompakter */
   .trailer-facade { border-width: 16px; border-image-width: 16px; }

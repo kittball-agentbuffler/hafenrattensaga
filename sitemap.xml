@@ -6,6 +6,9 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://hafenratten.de/en/</loc>
+  </url>
+  <url>
     <loc>https://hafenratten.de/impressum.html</loc>
     <priority>0.1</priority>
   </url>

@@ -8,6 +8,39 @@ const BREVO_ACTION_URL = 'https://7e61d3b0.sibforms.com/serve/MUIFACzP8GKvJzt28I
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Zweisprachig: /en/index.html setzt lang="en" und data-pfad="../" */
+const EN = document.documentElement.lang === 'en';
+const PFAD = document.documentElement.getAttribute('data-pfad') || '';
+const T = EN ? {
+  buchtitel: 'The Harbour Rats of Tharvos',
+  trailerBald: 'Trailer coming soon',
+  trailerStart: 'Play trailer. This connects to YouTube.',
+  trailerAnsehen: 'Watch the trailer',
+  trailerTitel: 'Trailer: The Harbour Rats of Tharvos',
+  abspielen: ' – play', pausieren: ' – pause', position: 'Playback position: ',
+  stimmenAlbum: 'Voices from Tharvos',
+  gross: 'Enlarged view',
+  fastGeschafft: 'Almost done! We have sent you a confirmation email.<br><small>Not there? Check your <strong>spam folder</strong>.</small>',
+  fehler: 'That did not work. Please try again later.',
+  hafenAn: 'Turn on harbour sounds', hafenAus: 'Turn off harbour sounds',
+  schliessen: 'Close',
+  spielBald: 'Coming soon to your browser',
+} : {
+  buchtitel: 'Die Hafenratten von Tharvos',
+  trailerBald: 'Trailer folgt in Kürze',
+  trailerStart: 'Trailer abspielen. Es wird eine Verbindung zu YouTube hergestellt.',
+  trailerAnsehen: 'Trailer ansehen',
+  trailerTitel: 'Trailer: Die Hafenratten von Tharvos',
+  abspielen: ' abspielen', pausieren: ' pausieren', position: 'Abspielposition: ',
+  stimmenAlbum: 'Stimmen aus Tharvos',
+  gross: 'Vergrößerte Ansicht',
+  fastGeschafft: 'Fast geschafft! Wir haben dir eine Bestätigungsmail geschickt.<br><small>Nicht da? Schau im <strong>Spam-Ordner</strong> nach.</small>',
+  fehler: 'Das hat nicht geklappt. Versuch es später noch einmal.',
+  hafenAn: 'Hafengeräusche einschalten', hafenAus: 'Hafengeräusche ausschalten',
+  schliessen: 'Schließen',
+  spielBald: 'Bald im Browser spielbar',
+};
+
 /* --- Nav: scrolled state + Scroll-Hint ausblenden --- */
 const nav = document.querySelector('nav');
 const scrollHint = document.querySelector('.hero-scroll');
@@ -21,7 +54,7 @@ onScroll();
 
 /* --- Nav: aktiver Abschnitt --- */
 const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-const sectionIds = ['hoeren', 'figuren', 'welt', 'buch', 'newsletter'];
+const sectionIds = ['hoeren', 'figuren', 'welt', 'spiel', 'buch', 'newsletter'];
 const sectionMap = {};
 navLinks.forEach(link => {
   const id = link.getAttribute('href').slice(1);
@@ -74,7 +107,7 @@ let lbTrigger = null;
 function openLightbox(src, alt, trigger) {
   lbTrigger = trigger || null;
   lbImg.src = src;
-  lbImg.alt = alt || 'Vergrößerte Ansicht';
+  lbImg.alt = alt || T.gross;
   lightbox.classList.add('open');
   document.body.classList.add('nav-locked');
   lbClose.focus();
@@ -165,28 +198,28 @@ if (trailerFacade) {
   posterImg.alt = '';
   posterImg.loading = 'lazy';
   posterImg.addEventListener('error', () => poster.removeChild(posterImg));
-  posterImg.src = 'assets/img/trailer-poster.jpg';
+  posterImg.src = PFAD + 'assets/img/trailer-poster.jpg';
   poster.appendChild(posterImg);
   trailerFacade.appendChild(poster);
 
   if (!TRAILER_VIDEO_ID) {
     const overlay = el('div', 'trailer-overlay');
-    overlay.appendChild(el('span', 'trailer-name', 'Die Hafenratten von Tharvos'));
-    overlay.appendChild(el('span', 'trailer-soon-label', 'Trailer folgt in Kürze'));
+    overlay.appendChild(el('span', 'trailer-name', T.buchtitel));
+    overlay.appendChild(el('span', 'trailer-soon-label', T.trailerBald));
     trailerFacade.appendChild(overlay);
   } else {
     const startBtn = el('button', 'trailer-start');
     startBtn.type = 'button';
-    startBtn.setAttribute('aria-label', 'Trailer abspielen. Es wird eine Verbindung zu YouTube hergestellt.');
-    startBtn.appendChild(el('span', 'trailer-name', 'Die Hafenratten von Tharvos'));
+    startBtn.setAttribute('aria-label', T.trailerStart);
+    startBtn.appendChild(el('span', 'trailer-name', T.buchtitel));
     const ring = el('span', 'trailer-play-ring');
     ring.appendChild(svgIcon(ICON_PLAY));
     startBtn.appendChild(ring);
-    startBtn.appendChild(el('span', 'trailer-sub', 'Trailer ansehen'));
+    startBtn.appendChild(el('span', 'trailer-sub', T.trailerAnsehen));
     startBtn.addEventListener('click', () => {
       const iframe = document.createElement('iframe');
       iframe.src = 'https://www.youtube-nocookie.com/embed/' + TRAILER_VIDEO_ID + '?autoplay=1&rel=0';
-      iframe.title = 'Trailer: Die Hafenratten von Tharvos';
+      iframe.title = T.trailerTitel;
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
       iframe.allowFullscreen = true;
       trailerFacade.replaceChildren(iframe);
@@ -197,23 +230,23 @@ if (trailerFacade) {
 
 /* --- Sehen & Hören: Stimmen aus Tharvos --- */
 const STIMMEN = [
-  { titel: 'Yara - Über den Dächern',
-    satz: 'Wer Yara sucht, schaut besser nach oben.',
+  { titel: EN ? 'Yara - Above the Rooftops' : 'Yara - Über den Dächern',
+    satz: EN ? "If you're looking for Yara, better look up." : 'Wer Yara sucht, schaut besser nach oben.',
     bild: 'assets/img/yara.jpg',
     datei: 'assets/audio/stimme-yara.mp3', dauer: '2:44' },
-  { titel: 'Tsu - Die Beste der Ratten',
-    satz: 'Die schnellste und stillste.',
+  { titel: EN ? 'Tsu - The Best of the Rats' : 'Tsu - Die Beste der Ratten',
+    satz: EN ? 'The fastest and the quietest.' : 'Die schnellste und stillste.',
     bild: 'assets/img/tsu.jpg',
     datei: 'assets/audio/stimme-tsu.mp3', dauer: '2:23' },
-  { titel: 'Panjim Faro - Der Schmuggler',
-    satz: 'Jeder Hafen kennt seinen Namen. Keiner kennt seine Ladung.',
+  { titel: EN ? 'Panjim Faro - The Smuggler' : 'Panjim Faro - Der Schmuggler',
+    satz: EN ? 'Every harbour knows his name. None knows his cargo.' : 'Jeder Hafen kennt seinen Namen. Keiner kennt seine Ladung.',
     bild: 'assets/img/panjim.jpg',
     datei: 'assets/audio/stimme-panjim.mp3', dauer: '2:02' },
-  { titel: 'Brukk - Der Wächter der Klippen',
-    satz: 'Man hört ihn, lange bevor man ihn sieht.',
-    bild: 'assets/img/brukk.jpg', // liegt noch nicht im Repo -> Siegel-Fallback via error-Handler
+  { titel: EN ? 'Brukk - Guardian of the Cliffs' : 'Brukk - Der Wächter der Klippen',
+    satz: EN ? 'You hear him long before you see him.' : 'Man hört ihn, lange bevor man ihn sieht.',
+    bild: 'assets/img/brukk.jpg',
     datei: 'assets/audio/stimme-brukk.mp3', dauer: '2:21' }
-];
+].map(s => ({ ...s, bild: PFAD + s.bild, datei: PFAD + s.datei }));
 
 const stimmenList = document.getElementById('stimmen-list');
 
@@ -234,13 +267,13 @@ if (stimmenList) {
 
     const btn = el('button', 'stimme-play');
     btn.type = 'button';
-    btn.setAttribute('aria-label', stimme.titel + ' abspielen');
+    btn.setAttribute('aria-label', stimme.titel + T.abspielen);
 
     const bild = el('img');
     bild.alt = ''; // dekorativ, Titel steht daneben als Text
     bild.loading = 'lazy';
     bild.addEventListener('error', () => {
-      bild.src = 'assets/img/logo-siegel.png';
+      bild.src = PFAD + 'assets/img/logo-siegel.png';
       bild.classList.add('stimme-siegel');
     }, { once: true });
     bild.src = stimme.bild;
@@ -253,7 +286,7 @@ if (stimmenList) {
 
     const info = el('div', 'stimme-info');
     info.appendChild(el('div', 'stimme-titel', stimme.titel));
-    info.appendChild(el('div', 'stimme-satz', '„' + stimme.satz + '“'));
+    info.appendChild(el('div', 'stimme-satz', (EN ? '\u201c' : '\u201e') + stimme.satz + '\u201c'));
 
     const controls = el('div', 'stimme-controls');
     const progress = el('input', 'stimme-progress');
@@ -263,7 +296,7 @@ if (stimmenList) {
     progress.value = '0';
     progress.step = '0.1';
     progress.disabled = true;
-    progress.setAttribute('aria-label', 'Abspielposition: ' + stimme.titel);
+    progress.setAttribute('aria-label', T.position + stimme.titel);
     controls.appendChild(progress);
 
     const zeit = el('span', 'stimme-zeit', '0:00 / ' + stimme.dauer);
@@ -294,7 +327,7 @@ if (stimmenList) {
   function setzeIcon(row, spielt) {
     row.icon.replaceChildren(svgIcon(spielt ? ICON_PAUSE : ICON_PLAY, spielt ? 'icon-pause' : 'icon-play'));
     const stimme = STIMMEN[rows.indexOf(row)];
-    row.btn.setAttribute('aria-label', stimme.titel + (spielt ? ' pausieren' : ' abspielen'));
+    row.btn.setAttribute('aria-label', stimme.titel + (spielt ? T.pausieren : T.abspielen));
   }
 
   function starteStimme(i) {
@@ -316,8 +349,8 @@ if (stimmenList) {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: STIMMEN[i].titel,
-        artist: 'Stimmen aus Tharvos',
-        album: 'Die Hafenratten von Tharvos',
+        artist: T.stimmenAlbum,
+        album: T.buchtitel,
         artwork: [{ src: new URL(STIMMEN[i].bild, location.href).href, sizes: '512x512', type: 'image/jpeg' }]
       });
       navigator.mediaSession.setActionHandler('play', () => audio.play());
@@ -373,7 +406,7 @@ if (form) {
     if (!email) return;
 
     if (!BREVO_ACTION_URL) {
-      formStatus.innerHTML = 'Fast geschafft! Wir haben dir eine Bestätigungsmail geschickt.<br><small>Nicht da? Schau im <strong>Spam-Ordner</strong> nach.</small>';
+      formStatus.innerHTML = T.fastGeschafft;
       form.reset();
       return;
     }
@@ -381,10 +414,10 @@ if (form) {
     try {
       const data = new FormData(form);
       const res = await fetch(BREVO_ACTION_URL, { method: 'POST', body: data, mode: 'no-cors' });
-      formStatus.innerHTML = 'Fast geschafft! Wir haben dir eine Bestätigungsmail geschickt.<br><small>Nicht da? Schau im <strong>Spam-Ordner</strong> nach.</small>';
+      formStatus.innerHTML = T.fastGeschafft;
       form.reset();
     } catch (err) {
-      formStatus.textContent = 'Das hat nicht geklappt. Versuch es später noch einmal.';
+      formStatus.textContent = T.fehler;
     }
   });
 }
@@ -486,7 +519,7 @@ if (feineMaus && !prefersReducedMotion) {
 /* --- Hafen hören: leise Hafenschleife (Möwen, Wellen, knarrendes Holz), erst auf Klick geladen --- */
 const hafenKnopf = document.querySelector('.hafen-ton');
 if (hafenKnopf) {
-  const HAFEN_DATEI = 'assets/audio/hafen-atmo.mp3';
+  const HAFEN_DATEI = PFAD + 'assets/audio/hafen-atmo.mp3';
   const ZIEL = 0.55, GEDUCKT = 0.12;
   let ctx = null, gain = null, quelle = null, puffer = null, an = false, geduckt = false;
 
@@ -523,7 +556,7 @@ if (hafenKnopf) {
   function setzeZustand(neu) {
     an = neu;
     hafenKnopf.setAttribute('aria-pressed', String(an));
-    hafenKnopf.setAttribute('aria-label', an ? 'Hafengeräusche ausschalten' : 'Hafengeräusche einschalten');
+    hafenKnopf.setAttribute('aria-label', an ? T.hafenAus : T.hafenAn);
     hafenKnopf.classList.toggle('an', an);
   }
 
@@ -587,7 +620,7 @@ if (stadtkarteImg && ortKarten.length) {
       zettel.replaceChildren();
       const zu = el('button', 'ort-zettel-zu', '\u00d7');
       zu.type = 'button';
-      zu.setAttribute('aria-label', 'Schließen');
+      zu.setAttribute('aria-label', T.schliessen);
       zu.addEventListener('click', ev => { ev.stopPropagation(); schliesse(); nadel.focus(); });
       const img = el('img');
       img.src = bild.src;
@@ -606,4 +639,18 @@ if (stadtkarteImg && ortKarten.length) {
 
   zettel.addEventListener('click', e => e.stopPropagation());
   zettel.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') schliesse(); });
+}
+
+/* --- Spiel-Knopf: wird erst zum Link, wenn das Spiel unter spiel/ liegt --- */
+const spielKnopf = document.querySelector('.spiel-aktion .btn');
+if (spielKnopf) {
+  const ziel = spielKnopf.getAttribute('href');
+  fetch(ziel + 'index.html', { method: 'HEAD', cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('fehlt'); })
+    .catch(() => {
+      spielKnopf.removeAttribute('href');
+      spielKnopf.setAttribute('aria-disabled', 'true');
+      spielKnopf.classList.add('bald');
+      spielKnopf.textContent = T.spielBald;
+    });
 }

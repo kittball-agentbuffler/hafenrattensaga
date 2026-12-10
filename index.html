@@ -15,6 +15,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="de_DE" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" hreflang="de" href="https://hafenratten.de/" />
+  <link rel="alternate" hreflang="en" href="https://hafenratten.de/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://hafenratten.de/" />
 
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -24,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/style.css?v=9" />
 
   <script type="application/ld+json">
   {
@@ -72,6 +75,7 @@
       <li><a href="#hoeren">Hören</a></li>
       <li><a href="#figuren">Figuren</a></li>
       <li><a href="#welt">Welt</a></li>
+      <li><a href="#spiel">Spiel</a></li>
       <li><a href="#buch">Buch</a></li>
       <li><a href="#newsletter">Späher</a></li>
     </ul>
@@ -79,6 +83,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path class="welle welle-1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="welle welle-2" d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
       <span class="hafen-ton-text">Hafen hören</span>
     </button>
+    <a class="sprache" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
   </nav>
 
   <!-- HERO -->
@@ -126,6 +131,7 @@
         <p class="stimmen-sub">Vier Figuren, eigens für euch vertont - ein Blick ins
         Gildenarchiv, kein Auszug aus dem Buch.</p>
         <ul class="stimmen-list" id="stimmen-list"></ul>
+        <p class="stimmen-hinweis">Stimmen und Hafenklang sind mit ElevenLabs entstanden.</p>
       </div>
     </div>
   </section>
@@ -389,6 +395,31 @@
     </div>
   </section>
 
+  <!-- DAS SPIEL -->
+  <section id="spiel">
+    <div class="section-inner">
+      <span class="section-label">Das Spiel zur Saga</span>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <h2 class="section-title">Das Kartenspiel</h2>
+
+      <p class="spiel-intro">
+        Tharvos gibt es auch zum Spielen: ein Kartenspiel mit über 170 Karten, sieben Lagern und mehreren Kampagnen.
+        Wer spielt, zieht mit den Hafenratten durch Gassen, Hafen und Rostklippen und schaltet die Figuren aus dem Buch nach und nach frei.
+      </p>
+
+      <div class="spiel-bilder">
+        <img class="reveal" src="assets/img/spiel-start.webp" width="1200" height="675" alt="Startbild des Kartenspiels mit Kampagne, Lendos Reise, freiem Spiel und Kronen und Klingen" loading="lazy" data-lightbox />
+        <img class="reveal" src="assets/img/spiel-kampagne.webp" width="1200" height="675" alt="Kampagnenkarte von Tharvos mit den Kapiteln der Geschichte" loading="lazy" data-lightbox />
+        <img class="reveal" src="assets/img/spiel-brett.webp" width="1200" height="675" alt="Spielbrett: Grymm gegen Sorath am Holztisch" loading="lazy" data-lightbox />
+      </div>
+
+      <div class="spiel-aktion">
+        <a class="btn" href="spiel/">Im Browser spielen</a>
+        <p class="spiel-hinweis">Läuft direkt im Browser, ohne Anmeldung.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- BUCH -->
   <section id="buch">
     <div class="section-inner">
@@ -483,7 +514,7 @@
     <img id="lb-img" src="" alt="" />
   </div>
 
-  <script src="js/main.js?v=6" defer></script>
+  <script src="js/main.js?v=9" defer></script>
 
 </body>
 </html>
