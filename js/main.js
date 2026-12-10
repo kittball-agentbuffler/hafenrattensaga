@@ -286,7 +286,7 @@ if (stimmenList) {
 
     const info = el('div', 'stimme-info');
     info.appendChild(el('div', 'stimme-titel', stimme.titel));
-    info.appendChild(el('div', 'stimme-satz', (EN ? '\u201c' : '\u201e') + stimme.satz + '\u201c'));
+    info.appendChild(el('div', 'stimme-satz', (EN ? '\u201c' : '\u201e') + stimme.satz + (EN ? '\u201d' : '\u201c')));
 
     const controls = el('div', 'stimme-controls');
     const progress = el('input', 'stimme-progress');
