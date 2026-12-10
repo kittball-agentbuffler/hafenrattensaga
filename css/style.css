@@ -241,6 +241,38 @@ nav.opaque {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath fill='%23dcb767' d='M2 3.4C20 2.2 45 3 70 2.1C82 1.7 92 1.9 98 2.6C92 4.1 80 4.5 68 4.4C45 4.3 22 4.6 2 4.1Z'/%3E%3C/svg%3E") center bottom / 100% 6px no-repeat;
 }
 
+/* Hafen hören: kleiner Messingschalter in der Leiste */
+.nav-links { margin-left: auto; }
+.hafen-ton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 1.75rem;
+  padding: 0.42rem 0.85rem 0.42rem 0.65rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--messing-text);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--messing-hi) 0%, var(--messing) 40%, var(--messing-mitte) 65%, #d9b263 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 210, 0.7), inset 0 0 3px rgba(70, 45, 10, 0.55), 0 2px 5px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 0 rgba(255, 236, 190, 0.5);
+  opacity: 0.88;
+  transition: opacity 0.2s, filter 0.2s;
+}
+.hafen-ton:hover { opacity: 1; filter: brightness(1.06); }
+.hafen-ton:focus-visible { outline: 2px solid var(--schrift); outline-offset: 3px; }
+.hafen-ton svg { width: 16px; height: 16px; fill: var(--messing-text); }
+.hafen-ton .welle { fill: none; stroke: var(--messing-text); stroke-width: 1.8; stroke-linecap: round; opacity: 0.25; transition: opacity 0.3s; }
+.hafen-ton.an { opacity: 1; }
+.hafen-ton.an .welle { opacity: 1; animation: welle 1.8s ease-in-out infinite; }
+.hafen-ton.an .welle-2 { animation-delay: 0.3s; }
+@keyframes welle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
 /* Hamburger (mobile) */
 .nav-burger {
   display: none;
@@ -684,17 +716,84 @@ section {
 
 .karte-wrap img {
   width: 100%;
-  aspect-ratio: 4 / 3;
   object-fit: cover;
   transition: transform 0.4s;
 }
 
 .karte-wrap:hover img { transform: scale(1.04); }
+.karte-wrap.mit-nadeln:hover img { transform: none; }  /* Nadeln bleiben genau auf ihrem Ort */
 
 .karte-wrap:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
+
+/* Karten ganz zeigen (beide sind Hochformat), damit Palast und Wracks sichtbar sind */
+.karte-wrap img { aspect-ratio: 669 / 1200; }
+
+/* Messing-Nadeln auf der Stadtkarte */
+.karten-nadel {
+  position: absolute;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: radial-gradient(circle at 36% 30%, #fff1c2 0%, var(--messing-hi) 18%, var(--messing) 45%, var(--messing-tief) 80%, #4a3210 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.65), 0 0 0 3px rgba(26, 17, 11, 0.35);
+  transition: transform 0.2s;
+}
+.karten-nadel::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 90%;
+  width: 2px;
+  height: 10px;
+  margin-left: -1px;
+  background: linear-gradient(#8d6526, #3a2a12);
+  border-radius: 1px;
+}
+.karten-nadel:hover,
+.karten-nadel[aria-expanded="true"] { transform: translateY(-3px) scale(1.12); }
+.karten-nadel:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Zettel mit Ort-Bild, der an der Nadel aufgeht */
+.ort-zettel {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 3.2rem;
+  transform: translateX(-50%);
+  width: min(88%, 300px);
+  padding: 0.75rem 0.85rem 0.9rem;
+  text-align: left;
+  cursor: default;
+  background: linear-gradient(rgba(14, 9, 5, 0.55), rgba(14, 9, 5, 0.55)), var(--planken-bild) center / 600px auto, #2a1c12;
+  border-radius: 4px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), inset 0 0 18px rgba(0, 0, 0, 0.6);
+}
+.ort-zettel.oben { bottom: auto; top: 1rem; }
+.ort-zettel[hidden] { display: none; }
+.ort-zettel img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 2px; margin-bottom: 0.6rem; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6); }
+.ort-zettel .location-desc { font-size: 0.95rem; }
+.ort-zettel-zu {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.45rem;
+  z-index: 1;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--schrift);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+.ort-zettel-zu:focus-visible { outline: 2px solid var(--gold); }
 
 /* Kleines Messingschild auf der Karte */
 .karte-label {
@@ -1384,7 +1483,9 @@ footer {
   .nav-logo img { height: 48px; width: 48px; }
   .nav.opaque .nav-logo img { width: 120px !important; height: auto; }
 
-  .nav-burger { display: block; }
+  .nav-burger { display: block; order: 3; }
+  .hafen-ton { order: 2; margin-left: auto; margin-right: 0.6rem; padding: 0.45rem 0.55rem; }
+  .hafen-ton-text { display: none; }
 
   .nav-links {
     position: fixed;
@@ -1475,6 +1576,103 @@ footer {
   .antag-teaser { padding: 1.3rem 1.1rem; }
 }
 
+/* === ATMOSPHÄRE === */
+
+/* Lagerfeuer im Header: Glut flackert, Funken steigen auf (Lage setzt main.js) */
+.lagerfeuer {
+  position: absolute;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.glut {
+  position: absolute;
+  left: calc(-110px * var(--massstab, 1));
+  top: calc(-90px * var(--massstab, 1));
+  width: calc(220px * var(--massstab, 1));
+  height: calc(150px * var(--massstab, 1));
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(255, 170, 80, 0.55) 0%, rgba(255, 120, 40, 0.22) 40%, rgba(255, 100, 30, 0) 72%);
+  mix-blend-mode: screen;
+  animation: flackern 3.1s infinite steps(1, end);
+}
+
+@keyframes flackern {
+  0%   { opacity: 0.85; transform: scale(1); }
+  11%  { opacity: 0.6;  transform: scale(0.96); }
+  19%  { opacity: 0.95; transform: scale(1.04); }
+  33%  { opacity: 0.7;  transform: scale(0.98); }
+  47%  { opacity: 1;    transform: scale(1.06); }
+  58%  { opacity: 0.65; transform: scale(0.97); }
+  71%  { opacity: 0.9;  transform: scale(1.02); }
+  86%  { opacity: 0.75; transform: scale(1); }
+}
+
+.funke {
+  position: absolute;
+  left: var(--x0, 0);
+  top: 0;
+  width: var(--groesse, 2px);
+  height: var(--groesse, 2px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0%, #ffb347 45%, rgba(255, 110, 30, 0) 100%);
+  box-shadow: 0 0 4px rgba(255, 160, 60, 0.9);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: funke 4s linear infinite;
+}
+
+@keyframes funke {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+  8%   { opacity: 1; }
+  60%  { opacity: 0.8; }
+  100% { transform: translate(var(--dx, 20px), var(--dy, -200px)) scale(0.3); opacity: 0; }
+}
+
+/* Schriftzug und Buchtitel blenden beim Laden langsam ein */
+#hero:has(.hero-eyebrow) .hero-titel { animation: einblenden 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+#hero:has(.hero-eyebrow) .hero-name-drop { animation: einblenden 1.6s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes einblenden {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Karten kippen (Klasse setzt main.js), mit Lichtreflex */
+.char-card.kippt,
+.antag-card.kippt { transition: transform 0.08s linear, box-shadow 0.25s; }
+
+.char-card::after,
+.antag-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--glanz-x, 50%) var(--glanz-y, 30%), rgba(255, 228, 170, 0.22) 0%, rgba(255, 228, 170, 0) 55%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.char-card.kippt::after,
+.antag-card.kippt::after { opacity: 1; }
+
+/* Laternenschein: warmer Lichtkegel folgt der Maus */
+.laterne {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: radial-gradient(circle 300px at var(--lx, -500px) var(--ly, -500px), rgba(255, 196, 120, 0.13) 0%, rgba(255, 170, 90, 0.05) 45%, rgba(255, 170, 90, 0) 72%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.laterne.an { opacity: 1; }
+
 /* === REDUCED MOTION === */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1487,4 +1685,8 @@ footer {
     transform: none;
     transition: none;
   }
+  #hero:has(.hero-eyebrow) .hero-titel,
+  #hero:has(.hero-eyebrow) .hero-name-drop { animation: none; }
+  .glut { animation: none; opacity: 0.8; }
+  .hafen-ton.an .welle { animation: none; }
 }

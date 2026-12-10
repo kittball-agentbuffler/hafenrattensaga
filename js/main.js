@@ -326,12 +326,14 @@ if (stimmenList) {
   }
 
   audio.addEventListener('play', () => {
+    window.dispatchEvent(new CustomEvent('stimme-spielt', { detail: true }));
     if (aktuelleStimme < 0) return;
     rows[aktuelleStimme].li.classList.add('playing');
     setzeIcon(rows[aktuelleStimme], true);
   });
 
   audio.addEventListener('pause', () => {
+    window.dispatchEvent(new CustomEvent('stimme-spielt', { detail: false }));
     if (aktuelleStimme < 0) return;
     rows[aktuelleStimme].li.classList.remove('playing');
     setzeIcon(rows[aktuelleStimme], false);
@@ -385,4 +387,223 @@ if (form) {
       formStatus.textContent = 'Das hat nicht geklappt. Versuch es später noch einmal.';
     }
   });
+}
+
+/* ============================================================
+   Atmosphäre: Lagerfeuer im Header, kippende Karten, Laternenschein
+   Alles aus bei prefers-reduced-motion. Kippen und Laterne nur mit Maus.
+   ============================================================ */
+
+/* --- Lagerfeuer: Funken steigen aus der Glut im Header-Bild --- */
+/* Lage der Glut im Bild header-wrackstadt(-klein).webp, als Anteil von Breite und Höhe */
+const GLUT = { x: 0.644, y: 0.845 };
+const BILD_SEITENVERHAELTNIS = 1920 / 1086;
+
+const heroEl = document.getElementById('hero');
+if (heroEl && heroEl.querySelector('.hero-eyebrow')) {
+  const feuer = el('div', 'lagerfeuer');
+  feuer.setAttribute('aria-hidden', 'true');
+  const glut = el('div', 'glut');
+  feuer.appendChild(glut);
+  if (!prefersReducedMotion) {
+    for (let i = 0; i < 26; i++) {
+      const f = el('span', 'funke');
+      const dauer = 2.6 + Math.random() * 3.2;
+      f.style.setProperty('--x0', (Math.random() * 34 - 17).toFixed(1) + 'px');
+      f.style.setProperty('--dx', (Math.random() * 90 - 35).toFixed(1) + 'px');
+      f.style.setProperty('--dy', (-140 - Math.random() * 200).toFixed(1) + 'px');
+      f.style.setProperty('--groesse', (1.5 + Math.random() * 2.2).toFixed(1) + 'px');
+      f.style.animationDuration = dauer.toFixed(2) + 's';
+      f.style.animationDelay = (-Math.random() * dauer).toFixed(2) + 's';
+      feuer.appendChild(f);
+    }
+  }
+  heroEl.appendChild(feuer);
+
+  // Position der Glut aus der Geometrie des Hintergrunds (cover + background-position) berechnen
+  function setzeFeuer() {
+    const st = getComputedStyle(heroEl, '::before');
+    const W = heroEl.clientWidth;
+    const H = parseFloat(st.height) || window.innerHeight;
+    const pos = (st.backgroundPosition.split(',').pop() || '60% 70%').trim().split(/\s+/);
+    const px = parseFloat(pos[0]) / 100 || 0.6;
+    const py = parseFloat(pos[1]) / 100 || 0.7;
+    let bw = W, bh = W / BILD_SEITENVERHAELTNIS;
+    if (bh < H) { bh = H; bw = H * BILD_SEITENVERHAELTNIS; }
+    const x = (W - bw) * px + GLUT.x * bw;
+    const y = (H - bh) * py + GLUT.y * bh;
+    feuer.style.left = x.toFixed(1) + 'px';
+    feuer.style.top = y.toFixed(1) + 'px';
+    feuer.style.setProperty('--massstab', (bw / 1920).toFixed(3));
+  }
+  setzeFeuer();
+  window.addEventListener('resize', setzeFeuer, { passive: true });
+}
+
+/* --- Karten kippen leicht wie echte Spielkarten (nur mit Maus) --- */
+const feineMaus = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+if (feineMaus && !prefersReducedMotion) {
+  document.querySelectorAll('.char-card, .antag-card').forEach(karte => {
+    let rahmen = null;
+    karte.addEventListener('pointermove', e => {
+      const r = karte.getBoundingClientRect();
+      const fx = (e.clientX - r.left) / r.width;
+      const fy = (e.clientY - r.top) / r.height;
+      if (rahmen) cancelAnimationFrame(rahmen);
+      rahmen = requestAnimationFrame(() => {
+        karte.classList.add('kippt');
+        karte.style.transform = `perspective(900px) rotateX(${((0.5 - fy) * 9).toFixed(2)}deg) rotateY(${((fx - 0.5) * 11).toFixed(2)}deg) translateY(-4px)`;
+        karte.style.setProperty('--glanz-x', (fx * 100).toFixed(1) + '%');
+        karte.style.setProperty('--glanz-y', (fy * 100).toFixed(1) + '%');
+      });
+    });
+    karte.addEventListener('pointerleave', () => {
+      if (rahmen) cancelAnimationFrame(rahmen);
+      karte.classList.remove('kippt');
+      karte.style.transform = '';
+    });
+  });
+
+  /* --- Laternenschein folgt der Maus --- */
+  const laterne = el('div', 'laterne');
+  laterne.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(laterne);
+  let lRahmen = null;
+  window.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    if (lRahmen) return;
+    lRahmen = requestAnimationFrame(() => {
+      laterne.style.setProperty('--lx', e.clientX + 'px');
+      laterne.style.setProperty('--ly', e.clientY + 'px');
+      laterne.classList.add('an');
+      lRahmen = null;
+    });
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => laterne.classList.remove('an'));
+}
+
+/* --- Hafen hören: leise Hafenschleife (Möwen, Wellen, knarrendes Holz), erst auf Klick geladen --- */
+const hafenKnopf = document.querySelector('.hafen-ton');
+if (hafenKnopf) {
+  const HAFEN_DATEI = 'assets/audio/hafen-atmo.mp3';
+  const ZIEL = 0.55, GEDUCKT = 0.12;
+  let ctx = null, gain = null, quelle = null, puffer = null, an = false, geduckt = false;
+
+  async function starteHafen() {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      gain = ctx.createGain();
+      gain.gain.value = 0;
+      gain.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') await ctx.resume();
+    if (!puffer) {
+      const antwort = await fetch(HAFEN_DATEI);
+      puffer = await ctx.decodeAudioData(await antwort.arrayBuffer());
+    }
+    if (!quelle) {
+      quelle = ctx.createBufferSource();
+      quelle.buffer = puffer;
+      quelle.loop = true;
+      quelle.connect(gain);
+      quelle.start();
+    }
+    blende(geduckt ? GEDUCKT : ZIEL, 1.5);
+  }
+
+  function blende(ziel, sekunden) {
+    if (!ctx) return;
+    const jetzt = ctx.currentTime;
+    gain.gain.cancelScheduledValues(jetzt);
+    gain.gain.setValueAtTime(gain.gain.value, jetzt);
+    gain.gain.linearRampToValueAtTime(ziel, jetzt + sekunden);
+  }
+
+  function setzeZustand(neu) {
+    an = neu;
+    hafenKnopf.setAttribute('aria-pressed', String(an));
+    hafenKnopf.setAttribute('aria-label', an ? 'Hafengeräusche ausschalten' : 'Hafengeräusche einschalten');
+    hafenKnopf.classList.toggle('an', an);
+  }
+
+  hafenKnopf.addEventListener('click', async () => {
+    if (!an) {
+      setzeZustand(true);
+      try { await starteHafen(); } catch (e) { setzeZustand(false); }
+    } else {
+      setzeZustand(false);
+      blende(0, 0.8);
+    }
+  });
+
+  window.addEventListener('stimme-spielt', e => {
+    geduckt = e.detail;
+    if (an) blende(geduckt ? GEDUCKT : ZIEL, 0.6);
+  });
+}
+
+/* --- Stadtkarte zum Erkunden: Messing-Nadeln öffnen das passende Ort-Bild --- */
+/* Lage als Anteil der ganzen Karte (stadtkarte.jpg, 669 x 1200), Reihenfolge wie die Ort-Karten */
+const KARTEN_NADELN = [
+  { ort: 0, x: 0.47, y: 0.60 },  // Der Hafen: Docks und Piers
+  { ort: 1, x: 0.44, y: 0.47 },  // Die Gassen: Unterstadt unterhalb der Mauer
+  { ort: 2, x: 0.59, y: 0.13 },  // Der Palast: oben auf dem Stadthügel
+  { ort: 3, x: 0.56, y: 0.80 },  // Die Rostklippen: Wracks im Wasser am Hafen
+];
+
+const stadtkarteImg = document.querySelector('.karte-wrap img[src*="stadtkarte"]');
+const ortKarten = document.querySelectorAll('.location-card');
+if (stadtkarteImg && ortKarten.length) {
+  const wrap = stadtkarteImg.closest('.karte-wrap');
+  wrap.classList.add('mit-nadeln');
+  const zettel = el('div', 'ort-zettel');
+  zettel.setAttribute('role', 'dialog');
+  zettel.hidden = true;
+  wrap.appendChild(zettel);
+  let offen = -1;
+
+  function schliesse() {
+    zettel.hidden = true;
+    offen = -1;
+    wrap.querySelectorAll('.karten-nadel').forEach(n => n.setAttribute('aria-expanded', 'false'));
+  }
+
+  KARTEN_NADELN.forEach((n, i) => {
+    const karte = ortKarten[n.ort];
+    if (!karte) return;
+    const name = karte.querySelector('.location-name').textContent;
+    const nadel = el('button', 'karten-nadel');
+    nadel.type = 'button';
+    nadel.style.left = (n.x * 100) + '%';
+    nadel.style.top = (n.y * 100) + '%';
+    nadel.setAttribute('aria-label', name);
+    nadel.setAttribute('aria-expanded', 'false');
+    nadel.title = name;
+    nadel.addEventListener('click', e => {
+      e.stopPropagation();
+      if (offen === i) { schliesse(); return; }
+      const bild = karte.querySelector('img');
+      zettel.replaceChildren();
+      const zu = el('button', 'ort-zettel-zu', '\u00d7');
+      zu.type = 'button';
+      zu.setAttribute('aria-label', 'Schließen');
+      zu.addEventListener('click', ev => { ev.stopPropagation(); schliesse(); nadel.focus(); });
+      const img = el('img');
+      img.src = bild.src;
+      img.alt = bild.alt;
+      zettel.append(zu, img, el('span', 'location-name', name), el('p', 'location-desc', karte.querySelector('.location-desc').textContent));
+      zettel.setAttribute('aria-label', name);
+      zettel.classList.toggle('oben', n.y > 0.5);
+      zettel.hidden = false;
+      offen = i;
+      wrap.querySelectorAll('.karten-nadel').forEach(x => x.setAttribute('aria-expanded', 'false'));
+      nadel.setAttribute('aria-expanded', 'true');
+    });
+    nadel.addEventListener('keydown', e => e.stopPropagation());
+    wrap.appendChild(nadel);
+  });
+
+  zettel.addEventListener('click', e => e.stopPropagation());
+  zettel.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') schliesse(); });
 }

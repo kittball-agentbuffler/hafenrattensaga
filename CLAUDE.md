@@ -34,7 +34,7 @@ Live in ~1 Minute. Kein SSH, kein Server, kein INWX-Login.
 
 ## Sektionen (Reihenfolge)
 1. **Hero** — Banner + Geschwister-Einleitung (Yara & Tovi)
-2. **Sehen & Hören** (`#hoeren`) — Trailer-Zwei-Klick-Fassade (youtube-nocookie, `TRAILER_VIDEO_ID` in main.js) + "Stimmen aus Tharvos": 4 Audio-Player (MP3s in `assets/audio/`, Daten im `STIMMEN`-Array in main.js). Brukk-Medaillon fällt auf logo-siegel.png zurück, solange brukk.jpg fehlt.
+2. **Sehen & Hören** (`#hoeren`) — Trailer-Zwei-Klick-Fassade (youtube-nocookie, `TRAILER_VIDEO_ID` in main.js) + "Stimmen aus Tharvos": 4 Audio-Player (MP3s in `assets/audio/`, Daten im `STIMMEN`-Array in main.js). Alle vier Medaillons haben Bilder (brukk.jpg seit Juli 2026); logo-siegel.png ist nur Rückfall, falls ein Bild fehlt.
 3. **Unsere Helden** (`#figuren`) — 8 Charakterkarten, gold-dark Rollen
 4. **Verborgene Absichten** (`#verborgene`) — 4 Karten, grauer Titel + graue Rollen
 5. **Gegner und Fieslinge** (`#antagonisten`) — 4 Karten, roter Titel + rote Tags
