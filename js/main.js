@@ -24,6 +24,7 @@ const T = EN ? {
   fehler: 'That did not work. Please try again later.',
   hafenAn: 'Turn on harbour sounds', hafenAus: 'Turn off harbour sounds',
   schliessen: 'Close',
+  hoerprobeAn: 'Play audio sample: two minutes from Book 1, in German', hoerprobeAus: 'Pause audio sample',
   spielBald: 'Coming soon to your browser',
 } : {
   buchtitel: 'Die Hafenratten von Tharvos',
@@ -38,6 +39,7 @@ const T = EN ? {
   fehler: 'Das hat nicht geklappt. Versuch es später noch einmal.',
   hafenAn: 'Hafengeräusche einschalten', hafenAus: 'Hafengeräusche ausschalten',
   schliessen: 'Schließen',
+  hoerprobeAn: 'Hörprobe abspielen: zwei Minuten aus Band 1', hoerprobeAus: 'Hörprobe pausieren',
   spielBald: 'Bald im Browser spielbar',
 };
 
@@ -358,7 +360,10 @@ if (stimmenList) {
     }
   }
 
+  window.addEventListener('hoerprobe-spielt', e => { if (e.detail) audio.pause(); });
+
   audio.addEventListener('play', () => {
+    window.dispatchEvent(new CustomEvent('stimme-startet'));
     window.dispatchEvent(new CustomEvent('stimme-spielt', { detail: true }));
     if (aktuelleStimme < 0) return;
     rows[aktuelleStimme].li.classList.add('playing');
@@ -653,4 +658,44 @@ if (spielKnopf) {
       spielKnopf.classList.add('bald');
       spielKnopf.textContent = T.spielBald;
     });
+}
+
+/* --- Hörprobe im Header: zwei Minuten aus Band 1, erst beim Klick geladen --- */
+const hpKnopf = document.querySelector('.hoerprobe-knopf');
+if (hpKnopf) {
+  const hp = new Audio();
+  hp.preload = 'none';
+  const ring = hpKnopf.querySelector('.hoerprobe-ring circle');
+  const symbol = hpKnopf.querySelector('.hoerprobe-symbol path');
+  const UMFANG = 2 * Math.PI * 46;
+  ring.style.strokeDasharray = UMFANG;
+  ring.style.strokeDashoffset = UMFANG;
+
+  function zeige(spielt) {
+    hpKnopf.setAttribute('aria-pressed', String(spielt));
+    hpKnopf.setAttribute('aria-label', spielt ? T.hoerprobeAus : T.hoerprobeAn);
+    hpKnopf.classList.toggle('spielt', spielt);
+    symbol.setAttribute('d', spielt ? ICON_PAUSE : ICON_PLAY);
+  }
+
+  hpKnopf.addEventListener('click', () => {
+    if (!hp.src) hp.src = PFAD + 'assets/audio/hoerprobe-band1.mp3';
+    if (hp.paused) hp.play(); else hp.pause();
+  });
+  hp.addEventListener('play', () => {
+    zeige(true);
+    window.dispatchEvent(new CustomEvent('hoerprobe-spielt', { detail: true }));
+    window.dispatchEvent(new CustomEvent('stimme-spielt', { detail: true }));
+  });
+  hp.addEventListener('pause', () => {
+    zeige(false);
+    window.dispatchEvent(new CustomEvent('stimme-spielt', { detail: false }));
+  });
+  hp.addEventListener('ended', () => { ring.style.strokeDashoffset = UMFANG; });
+  hp.addEventListener('timeupdate', () => {
+    if (!isFinite(hp.duration)) return;
+    ring.style.strokeDashoffset = UMFANG * (1 - hp.currentTime / hp.duration);
+  });
+  // Startet eine der Stimmen, macht die Hörprobe Pause
+  window.addEventListener('stimme-startet', () => hp.pause());
 }

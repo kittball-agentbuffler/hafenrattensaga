@@ -1646,6 +1646,71 @@ footer {
   .antag-teaser { padding: 1.3rem 1.1rem; }
 }
 
+/* === HÖRPROBE IM HEADER === */
+#hero:has(.hoerprobe) .hero-name-drop { margin-bottom: 1.4rem; }
+#hero:has(.hoerprobe) .hoerprobe { margin-bottom: clamp(7rem, 30vh, 19rem); }
+
+.hoerprobe { animation: einblenden 1.6s 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+.hoerprobe-knopf {
+  font-family: 'EB Garamond', Georgia, serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.35rem 1.2rem 0.35rem 0.35rem;
+  background: rgba(10, 6, 3, 0.55);
+  border: none;
+  border-radius: 40px 12px 12px 40px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(0, 0, 0, 0.5);
+  transition: background 0.25s;
+}
+.hoerprobe-knopf:hover { background: rgba(10, 6, 3, 0.75); }
+.hoerprobe-knopf:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+/* Wachssiegel mit Fortschrittsring */
+.hoerprobe-siegel {
+  position: relative;
+  flex: 0 0 auto;
+  width: 58px;
+  height: 58px;
+  border-radius: 50% 46% 52% 48% / 48% 52% 47% 51%;
+  background: radial-gradient(circle at 38% 32%, var(--wachs-hi) 0%, var(--wachs) 48%, var(--wachs-tief) 100%);
+  box-shadow: inset 0 2px 3px rgba(255, 170, 140, 0.35), inset 0 -3px 5px rgba(30, 4, 2, 0.55), 0 3px 8px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s, filter 0.25s;
+}
+.hoerprobe-knopf:hover .hoerprobe-siegel { transform: rotate(-4deg) scale(1.05); filter: brightness(1.08); }
+.hoerprobe-ring {
+  position: absolute;
+  inset: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  transform: rotate(-90deg);
+}
+.hoerprobe-ring circle {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s linear;
+}
+.hoerprobe-symbol { position: relative; width: 22px; height: 22px; fill: #f3dcc0; margin-left: 2px; }
+.hoerprobe-knopf.spielt .hoerprobe-symbol { margin-left: 0; }
+
+.hoerprobe-text { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.hoerprobe-titel {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hoerprobe-sub { font-size: 0.98rem; font-style: italic; color: var(--schrift-weich); }
+
 /* === ATMOSPHÄRE === */
 
 /* Lagerfeuer im Header: Glut flackert, Funken steigen auf (Lage setzt main.js) */
@@ -1756,7 +1821,8 @@ footer {
     transition: none;
   }
   #hero:has(.hero-eyebrow) .hero-titel,
-  #hero:has(.hero-eyebrow) .hero-name-drop { animation: none; }
+  #hero:has(.hero-eyebrow) .hero-name-drop,
+  .hoerprobe { animation: none; }
   .glut { animation: none; opacity: 0.8; }
   .hafen-ton.an .welle { animation: none; }
 }
