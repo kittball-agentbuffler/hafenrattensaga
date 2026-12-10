@@ -276,8 +276,29 @@ nav.opaque {
   text-align: center;
   padding: 8rem 2rem 4rem;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 30%, rgba(8, 5, 3, 0) 0%, rgba(8, 5, 3, 0.5) 100%);
 }
+
+/* Header-Bild: die Wrackstadt bei Nacht (Titelbild des Pitch-Decks), läuft unten ins Leder aus */
+#hero::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: max(100vh, 640px);
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(8, 5, 3, 0) 35%, rgba(8, 5, 3, 0.55) 100%),
+    linear-gradient(to bottom, rgba(8, 5, 3, 0.62) 0%, rgba(8, 5, 3, 0.3) 38%, rgba(8, 5, 3, 0.12) 62%, rgba(8, 5, 3, 0.35) 100%),
+    url(../assets/img/header-wrackstadt.webp) 60% 70% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+}
+
+/* Startseite: Schriftzug oben, darunter Luft für die Szene, die Texttafel schaut unten herein */
+#hero:has(.hero-eyebrow) { justify-content: flex-start; padding-top: 7rem; }
+#hero:has(.hero-eyebrow) .hero-name-drop { margin-bottom: clamp(9rem, 36vh, 22rem); }
 
 .hero-content {
   position: relative;
@@ -296,20 +317,12 @@ nav.opaque {
   margin-bottom: 1.75rem;
 }
 
-/* Titeltafel: dunkle Kanten laufen weich ins Leder aus */
+/* Goldener Schriftzug „Die Hafenratten Saga“ (freigestellt, aus dem Spiel) */
 .hero-titel {
-  max-width: min(760px, 92vw);
+  max-width: min(880px, 94vw);
   height: auto;
-  margin: 0 auto 2.25rem;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0, #000 3.5%, #000 96.5%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0, #000 3.5%, #000 96.5%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%);
-  mask-composite: intersect;
-  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.6));
+  margin: 0 auto 1.25rem;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.85)) drop-shadow(0 14px 30px rgba(0, 0, 0, 0.7));
 }
 
 .hero-name-drop {
@@ -1429,6 +1442,13 @@ footer {
   .nav-logo img { height: 40px; width: 40px; }
 
   #hero { padding: 6.5rem 0.75rem 3rem; }
+  #hero:has(.hero-eyebrow) { padding-top: 6rem; }
+  #hero::before {
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(8, 5, 3, 0) 35%, rgba(8, 5, 3, 0.55) 100%),
+      linear-gradient(to bottom, rgba(8, 5, 3, 0.62) 0%, rgba(8, 5, 3, 0.3) 38%, rgba(8, 5, 3, 0.12) 62%, rgba(8, 5, 3, 0.35) 100%),
+      url(../assets/img/header-wrackstadt-klein.webp) 66% 70% / cover no-repeat;
+  }
   .hero-body { --tafel-rand: 20px; padding: 1.2rem 1.1rem 1.3rem; }
 
   section { padding: 1.75rem 0.4rem; }
