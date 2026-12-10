@@ -855,7 +855,7 @@ section {
 
 .spiel-bilder {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: 1.75fr 1fr; /* breit genug, dass alle vier Karten des Startbilds ganz zu sehen sind */
   grid-template-rows: auto auto;
   gap: 1.25rem;
   margin-bottom: 2.25rem;
