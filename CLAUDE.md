@@ -55,7 +55,7 @@ Live in ~1 Minute. Kein SSH, kein Server, kein INWX-Login.
 | Cian Al Taki | Küchenjunge aus Asharu | cian.jpg |
 | Prinzessin Nimara | Prinzessin von Velmaris | nimara.png |
 | Vynn | Dunkelelf Meisterdieb | vynn.jpg |
-| Kip | Ein Gobbo aus den Rostklippen | kip-gobbo.jpg |
+| Bruppo | Ein Gobbo aus den Rostklippen | bruppo-gobbo.jpg |
 
 ### Verborgene Absichten (grau, zwischen Fronten)
 | Name | Rolle | Bild |

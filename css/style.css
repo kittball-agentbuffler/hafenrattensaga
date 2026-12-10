@@ -350,7 +350,12 @@ nav.opaque {
   flex-direction: column;
   align-items: center;
   min-height: calc(max(100svh, 640px) - 7rem);
-  transition: opacity 0.8s;
+}
+/* Auf niedrigen Bildschirmen wird der Schriftzug kleiner, damit das Siegel darunter über den Köpfen
+   der Runde am Feuer bleibt (Köpfe liegen bei mindestens 72 % der Bildschirmhöhe) */
+.hero-buehne .hero-titel {
+  max-width: clamp(260px, calc((72vh - 350px) * 3.013), min(880px, 94vw));
+  max-width: clamp(260px, calc((72svh - 350px) * 3.013), min(880px, 94vw));
 }
 .hero-buehne .hero-name-drop { margin-bottom: 0; }
 .hero-buehne .hero-scroll { margin-top: auto; margin-bottom: 1.25rem; }
@@ -1661,21 +1666,13 @@ footer {
   .antag-teaser { padding: 1.3rem 1.1rem; }
 }
 
-/* === HÖRPROBE AM LAGERFEUER === */
-/* Das Siegel schwebt über der Glut (Lage setzt main.js über --feuer-x/--feuer-y) */
+/* === HÖRPROBE === */
+/* Das Siegel sitzt mittig unter dem Schriftzug, Feuer und Runde bleiben frei */
 .hoerprobe {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  left: var(--feuer-x, 50%);
-  top: calc(var(--feuer-y, 80%) - var(--hp-abstand, 88px));
-  transform: translate(-34px, -50%);
-  opacity: 0;
-  transition: opacity 0.8s 1.2s;
+  margin-top: 1.75rem;
 }
-.hoerprobe.bereit { opacity: 1; }
-.hoerprobe.links { transform: translate(calc(-100% + 34px), -50%); }
-.hoerprobe.links .hoerprobe-knopf { flex-direction: row-reverse; padding: 0.35rem 0.35rem 0.35rem 1.1rem; border-radius: 12px 40px 40px 12px; }
-.hoerprobe.links .hoerprobe-text { align-items: flex-end; text-align: right; }
 
 .hoerprobe-knopf {
   font-family: 'EB Garamond', Georgia, serif;
@@ -1740,8 +1737,9 @@ footer {
 }
 .untertitel.an { opacity: 1; }
 
-/* Während der Hörprobe tritt der Schriftzug zurück, die Szene erzählt */
-#hero.hoert .hero-buehne { opacity: 0.16; }
+/* Während der Hörprobe tritt der Schriftzug zurück, die Szene erzählt (das Siegel bleibt) */
+.hero-buehne > * { transition: opacity 0.8s; }
+#hero.hoert .hero-buehne > :not(.hoerprobe) { opacity: 0.16; }
 
 /* Feuerschein: wird mit der Stimme heller (Stärke setzt main.js als --stimme) */
 .feuerschein {
@@ -1840,8 +1838,9 @@ footer {
 }
 
 /* Schriftzug und Buchtitel blenden beim Laden langsam ein */
-#hero:has(.hero-eyebrow) .hero-titel { animation: einblenden 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-#hero:has(.hero-eyebrow) .hero-name-drop { animation: einblenden 1.6s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+#hero:has(.hero-eyebrow) .hero-titel { animation: einblenden 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+#hero:has(.hero-eyebrow) .hero-name-drop { animation: einblenden 1.6s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+#hero:has(.hero-eyebrow) .hoerprobe { animation: einblenden 1.6s 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 
 @keyframes einblenden {
   from { opacity: 0; transform: translateY(10px) scale(0.985); }
@@ -1899,5 +1898,5 @@ footer {
   .glut { animation: none; opacity: 0.8; }
   .hafen-ton.an .welle { animation: none; }
   .hoerprobe:not(.gehoert) .hoerprobe-siegel { animation: none; }
-  .hero-buehne { transition: none; }
+  .hero-buehne > * { transition: none; }
 }

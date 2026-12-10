@@ -476,24 +476,15 @@ if (heroEl && heroEl.querySelector('.hero-eyebrow')) {
     const massstab = bw / 1920;
     feuer.style.setProperty('--massstab', massstab.toFixed(3));
 
-    // Hörprobe schwebt über der Glut, Untertitel mittig zwischen Schriftzug und Feuer
-    heroEl.style.setProperty('--feuer-x', x.toFixed(1) + 'px');
-    heroEl.style.setProperty('--feuer-y', y.toFixed(1) + 'px');
-    heroEl.style.setProperty('--hp-abstand', Math.round(Math.max(90, 150 * massstab)) + 'px');
+    // Untertitel über dem (dann blassen) Schriftzug: zwischen seiner Oberkante und dem Siegel,
+    // damit weder das Siegel noch Feuer und Runde verdeckt werden
     const titel = heroEl.querySelector('.hero-titel');
-    if (titel) {
-      const oben = titel.getBoundingClientRect().top - heroEl.getBoundingClientRect().top;
-      heroEl.style.setProperty('--untertitel-y', ((oben + y) / 2).toFixed(1) + 'px');
-    }
-    const hpBox = heroEl.querySelector('.hoerprobe');
-    if (hpBox) {
-      hpBox.style.marginLeft = '0px';
-      hpBox.classList.toggle('links', x + 250 > W - 8);
-      // Ragt das Siegel samt Beschriftung über den Rand, ein Stück zur Seite schieben
-      const r = hpBox.getBoundingClientRect();
-      if (r.left < 8) hpBox.style.marginLeft = (8 - r.left).toFixed(0) + 'px';
-      else if (r.right > W - 8) hpBox.style.marginLeft = (W - 8 - r.right).toFixed(0) + 'px';
-      hpBox.classList.add('bereit');
+    const siegel = heroEl.querySelector('.hoerprobe');
+    if (titel && siegel) {
+      const o = heroEl.getBoundingClientRect().top;
+      const oben = titel.getBoundingClientRect().top - o;
+      const unten = siegel.getBoundingClientRect().top - o;
+      heroEl.style.setProperty('--untertitel-y', ((oben + unten) / 2).toFixed(1) + 'px');
     }
   }
   setzeFeuer();
