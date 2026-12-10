@@ -443,6 +443,7 @@ if (heroEl && heroEl.querySelector('.hero-eyebrow')) {
   feuer.setAttribute('aria-hidden', 'true');
   const glut = el('div', 'glut');
   feuer.appendChild(glut);
+  feuer.appendChild(el('div', 'feuerschein'));
   if (!prefersReducedMotion) {
     for (let i = 0; i < 26; i++) {
       const f = el('span', 'funke');
@@ -472,10 +473,32 @@ if (heroEl && heroEl.querySelector('.hero-eyebrow')) {
     const y = (H - bh) * py + GLUT.y * bh;
     feuer.style.left = x.toFixed(1) + 'px';
     feuer.style.top = y.toFixed(1) + 'px';
-    feuer.style.setProperty('--massstab', (bw / 1920).toFixed(3));
+    const massstab = bw / 1920;
+    feuer.style.setProperty('--massstab', massstab.toFixed(3));
+
+    // Hörprobe schwebt über der Glut, Untertitel mittig zwischen Schriftzug und Feuer
+    heroEl.style.setProperty('--feuer-x', x.toFixed(1) + 'px');
+    heroEl.style.setProperty('--feuer-y', y.toFixed(1) + 'px');
+    heroEl.style.setProperty('--hp-abstand', Math.round(Math.max(90, 150 * massstab)) + 'px');
+    const titel = heroEl.querySelector('.hero-titel');
+    if (titel) {
+      const oben = titel.getBoundingClientRect().top - heroEl.getBoundingClientRect().top;
+      heroEl.style.setProperty('--untertitel-y', ((oben + y) / 2).toFixed(1) + 'px');
+    }
+    const hpBox = heroEl.querySelector('.hoerprobe');
+    if (hpBox) {
+      hpBox.style.marginLeft = '0px';
+      hpBox.classList.toggle('links', x + 250 > W - 8);
+      // Ragt das Siegel samt Beschriftung über den Rand, ein Stück zur Seite schieben
+      const r = hpBox.getBoundingClientRect();
+      if (r.left < 8) hpBox.style.marginLeft = (8 - r.left).toFixed(0) + 'px';
+      else if (r.right > W - 8) hpBox.style.marginLeft = (W - 8 - r.right).toFixed(0) + 'px';
+      hpBox.classList.add('bereit');
+    }
   }
   setzeFeuer();
   window.addEventListener('resize', setzeFeuer, { passive: true });
+  window.addEventListener('load', setzeFeuer);
 }
 
 /* --- Karten kippen leicht wie echte Spielkarten (nur mit Maus) --- */
@@ -660,42 +683,131 @@ if (spielKnopf) {
     });
 }
 
-/* --- Hörprobe im Header: zwei Minuten aus Band 1, erst beim Klick geladen --- */
+/* --- Hörprobe am Lagerfeuer: Prolog „Der Riss am Himmel“, 0:00 bis 2:21 aus Band 1 --- */
+/* Untertitel wörtlich aus dem Manuskript (V66), Zeitmarken aus der Hörfassung */
+const UNTERTITEL = [
+  [0.00, 1.95, 'Die Hafenratten von Tharvos', 'The Harbour Rats of Tharvos'],
+  [1.98, 6.30, 'Prolog – Der Riss am Himmel', 'Prologue – The Rift in the Sky'],
+  [6.40, 11.30, 'Die Vögel verstummten zuerst.', 'The birds fell silent first.'],
+  [11.48, 17.10, 'Das Mädchen begriff es mitten im Laufen, denn im Nordwald war Stille eine Warnung.', 'The girl understood it mid-stride, for in the North Wood, silence was a warning.'],
+  [17.26, 22.00, 'Vor ihr brachen die elf Alten ihres Dorfes durchs Unterholz, die Meisterin voran,', 'Ahead of her, the eleven elders of her village crashed through the undergrowth, the Mistress in the lead,'],
+  [22.16, 26.40, 'und das Mädchen rannte hinterher, die Opferschale gegen die Brust gepresst,', 'and the girl ran after them, the offering bowl pressed to her chest,'],
+  [26.48, 28.70, 'weil man ihr nichts Wichtigeres zugetraut hatte.', 'because no one had trusted her with anything more important.'],
+  [28.72, 35.00, 'Sie war seit einem Jahr in der Lehre und beherrschte einen einzigen Ton, den Grundton.', 'She had been an apprentice for a year and had mastered a single tone, the ground tone.'],
+  [35.20, 39.70, '„Was ist das da oben?“, rief sie über das Knacken der Zweige hinweg.', '“What is that up there?” she called over the cracking of the branches.'],
+  [39.84, 42.20, '„Was hat den Himmel kaputt gemacht?“', '“What broke the sky?”'],
+  [42.42, 45.10, '„Nicht kaputt“, keuchte die Meisterin.', '“Not broken,” the Mistress panted.'],
+  [45.28, 50.40, '„Noch nicht. Es steht im Lied, Kind. Zweite Strophe. Sag sie auf.“', '“Not yet. It is in the song, child. Second verse. Recite it.”'],
+  [50.58, 55.40, 'Man lernte die Strophe im ersten Jahr, zwischen Wurzelnamen und Knoten,', 'You learned the verse in your first year, between root names and knots,'],
+  [55.48, 57.40, 'und niemand sagte einem, wozu:', 'and nobody told you what for:'],
+  [57.44, 63.40, 'Haltet Ton und haltet Stand\nvon hier bis an den Weltenrand.', 'Hold the note and hold your stand\nfrom here to the world’s far strand.'],
+  [63.56, 68.60, 'Wer verstummt, den holt die Nacht,\ndie ohne Laut den Hunger bracht.', 'Who falls silent, night shall claim,\nthe soundless night where hunger came.'],
+  [68.72, 73.00, 'Dann öffnete sich der Wald, und das Mädchen sah es.', 'Then the forest opened, and the girl saw it.'],
+  [73.20, 75.70, 'Über der Lichtung hing ein Riss im Himmel.', 'Above the clearing hung a rift in the sky.'],
+  [75.82, 83.10, 'Er begann als haarfeiner Strich hoch über den Baumkronen und glomm an den Rändern dunkelrot.', 'It began as a hair-thin line high above the treetops and glowed dark red at its edges.'],
+  [83.26, 86.00, 'Er hing an nichts und gehörte zu nichts,', 'It hung from nothing and belonged to nothing,'],
+  [86.14, 90.70, 'ein Schnitt, den jemand von der anderen Seite her durch die Welt gezogen hatte.', 'a cut someone had drawn through the world from the other side.'],
+  [90.86, 96.40, 'Während das Mädchen hinaufstarrte, wuchs er mit einem feinen Knistern um eine Handbreit,', 'As the girl stared up, it grew a hand’s breadth with a faint crackle,'],
+  [96.50, 102.00, 'so wie der Sprung im Eis eines Sees weiterläuft, wenn man zu weit hinausgegangen ist.', 'the way a crack in the ice of a lake runs on when you have gone out too far.'],
+  [102.12, 107.00, 'Und dahinter war es dunkler als jede Nacht, die Sterne und Wolken kennt.', 'And behind it, it was darker than any night that knows stars and clouds.'],
+  [107.14, 111.30, 'Dahinter lag eine Schwärze ohne Boden und ohne Ende,', 'Behind it lay a blackness without bottom and without end,'],
+  [111.42, 116.80, 'und wer zu lange hineinsah, war sich auf einmal sicher, dass sie zurücksah.', 'and whoever looked into it too long was suddenly certain that it looked back.'],
+  [116.98, 120.70, 'Die Elf traten in den Kreis, ohne ein Wort.', 'The Eleven stepped into the circle without a word.'],
+  [120.82, 125.20, 'Die Meisterin nahm dem Mädchen die Schale ab und packte sie bei den Schultern.', 'The Mistress took the bowl from the girl and gripped her by the shoulders.'],
+  [125.34, 126.80, '„Du bleibst draußen.', '“You stay outside.'],
+  [126.98, 130.20, 'Was auch geschieht: Du hältst den Grundton.', 'Whatever happens: you hold the ground tone.'],
+  [130.36, 133.00, 'Er ist der Boden, auf dem unser Lied steht.', 'It is the floor our song stands on.'],
+  [133.14, 135.90, 'Bricht dein Ton, bricht alles.“', 'If your tone breaks, everything breaks.”'],
+  [136.06, 139.40, 'Sie sah das Mädchen an, streng und müde.', 'She looked at the girl, stern and tired.'],
+  [139.56, 141.60, '„Und du siehst nicht hin.“', '“And you do not look.”'],
+];
+
+const hpBox = document.querySelector('.hoerprobe');
 const hpKnopf = document.querySelector('.hoerprobe-knopf');
+const untertitelEl = document.querySelector('.untertitel');
 if (hpKnopf) {
   const hp = new Audio();
   hp.preload = 'none';
   const ring = hpKnopf.querySelector('.hoerprobe-ring circle');
   const symbol = hpKnopf.querySelector('.hoerprobe-symbol path');
+  const feuerEl = document.querySelector('.lagerfeuer');
   const UMFANG = 2 * Math.PI * 46;
   ring.style.strokeDasharray = UMFANG;
   ring.style.strokeDashoffset = UMFANG;
+  let zeile = -1, actx = null, analyser = null, daten = null, schleife = null, pegel = 0;
 
   function zeige(spielt) {
     hpKnopf.setAttribute('aria-pressed', String(spielt));
     hpKnopf.setAttribute('aria-label', spielt ? T.hoerprobeAus : T.hoerprobeAn);
     hpKnopf.classList.toggle('spielt', spielt);
     symbol.setAttribute('d', spielt ? ICON_PAUSE : ICON_PLAY);
+    if (heroEl) heroEl.classList.toggle('hoert', spielt);
   }
 
-  hpKnopf.addEventListener('click', () => {
+  function setzeZeile(t) {
+    if (!untertitelEl) return;
+    const i = UNTERTITEL.findIndex(z => t >= z[0] && t < z[1]);
+    if (i === zeile) return;
+    zeile = i;
+    if (i < 0) { untertitelEl.classList.remove('an'); return; }
+    untertitelEl.textContent = UNTERTITEL[i][EN ? 3 : 2];
+    untertitelEl.classList.add('an');
+  }
+
+  // Glut zur Stimme: Lautstärke der Erzählung steuert den Feuerschein
+  function starteAnalyse() {
+    if (actx || prefersReducedMotion || !feuerEl) return;
+    try {
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      const quelle = actx.createMediaElementSource(hp);
+      analyser = actx.createAnalyser();
+      analyser.fftSize = 512;
+      daten = new Uint8Array(analyser.fftSize);
+      quelle.connect(analyser);
+      analyser.connect(actx.destination);
+    } catch (e) { actx = null; }
+  }
+  function flackere() {
+    if (analyser) {
+      analyser.getByteTimeDomainData(daten);
+      let summe = 0;
+      for (let k = 0; k < daten.length; k++) { const v = (daten[k] - 128) / 128; summe += v * v; }
+      const rms = Math.sqrt(summe / daten.length);
+      pegel = pegel * 0.75 + Math.min(1, rms * 5) * 0.25;
+      feuerEl.style.setProperty('--stimme', pegel.toFixed(3));
+    }
+    schleife = requestAnimationFrame(flackere);
+  }
+
+  hpKnopf.addEventListener('click', async () => {
     if (!hp.src) hp.src = PFAD + 'assets/audio/hoerprobe-band1.mp3';
+    starteAnalyse();
+    if (actx && actx.state === 'suspended') await actx.resume();
     if (hp.paused) hp.play(); else hp.pause();
   });
   hp.addEventListener('play', () => {
     zeige(true);
+    if (hpBox) hpBox.classList.add('gehoert');
     window.dispatchEvent(new CustomEvent('hoerprobe-spielt', { detail: true }));
     window.dispatchEvent(new CustomEvent('stimme-spielt', { detail: true }));
+    if (!schleife) flackere();
   });
   hp.addEventListener('pause', () => {
     zeige(false);
     window.dispatchEvent(new CustomEvent('stimme-spielt', { detail: false }));
+    if (schleife) { cancelAnimationFrame(schleife); schleife = null; }
+    if (feuerEl) feuerEl.style.setProperty('--stimme', '0');
   });
-  hp.addEventListener('ended', () => { ring.style.strokeDashoffset = UMFANG; });
+  hp.addEventListener('ended', () => {
+    ring.style.strokeDashoffset = UMFANG;
+    setzeZeile(-1);
+  });
   hp.addEventListener('timeupdate', () => {
+    setzeZeile(hp.currentTime);
     if (!isFinite(hp.duration)) return;
     ring.style.strokeDashoffset = UMFANG * (1 - hp.currentTime / hp.duration);
   });
   // Startet eine der Stimmen, macht die Hörprobe Pause
   window.addEventListener('stimme-startet', () => hp.pause());
 }
+

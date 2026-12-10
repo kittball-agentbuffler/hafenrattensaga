@@ -338,13 +338,23 @@ nav.opaque {
     radial-gradient(ellipse at 50% 45%, rgba(8, 5, 3, 0) 35%, rgba(8, 5, 3, 0.55) 100%),
     linear-gradient(to bottom, rgba(8, 5, 3, 0.62) 0%, rgba(8, 5, 3, 0.3) 38%, rgba(8, 5, 3, 0.12) 62%, rgba(8, 5, 3, 0.35) 100%),
     url(../assets/img/header-wrackstadt.webp) 60% 70% / cover no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
 }
 
-/* Startseite: Schriftzug oben, darunter Luft für die Szene, die Texttafel schaut unten herein */
+/* Startseite: der erste Bildschirm ist die Bühne (Schriftzug oben, Lagerfeuer unten frei),
+   die Holztafel mit dem Einleitungstext beginnt erst darunter */
 #hero:has(.hero-eyebrow) { justify-content: flex-start; padding-top: 7rem; }
-#hero:has(.hero-eyebrow) .hero-name-drop { margin-bottom: clamp(9rem, 36vh, 22rem); }
+.hero-buehne {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: calc(max(100svh, 640px) - 7rem);
+  transition: opacity 0.8s;
+}
+.hero-buehne .hero-name-drop { margin-bottom: 0; }
+.hero-buehne .hero-scroll { margin-top: auto; margin-bottom: 1.25rem; }
+.hero-buehne + .hero-body { margin-top: 2.5rem; }
 
 .hero-content {
   position: relative;
@@ -1614,6 +1624,11 @@ footer {
 
   #hero { padding: 6.5rem 0.75rem 3rem; }
   #hero:has(.hero-eyebrow) { padding-top: 6rem; }
+  .hero-buehne { min-height: calc(max(100svh, 560px) - 6rem); }
+  .hoerprobe-siegel { width: 50px; height: 50px; }
+  .hoerprobe-titel { font-size: 0.8rem; }
+  .hoerprobe-sub { font-size: 0.9rem; white-space: normal; max-width: 11rem; line-height: 1.25; }
+  .untertitel { padding: 1rem 1.1rem; }
   #hero::before {
     background:
       radial-gradient(ellipse at 50% 45%, rgba(8, 5, 3, 0) 35%, rgba(8, 5, 3, 0.55) 100%),
@@ -1646,26 +1661,38 @@ footer {
   .antag-teaser { padding: 1.3rem 1.1rem; }
 }
 
-/* === HÖRPROBE IM HEADER === */
-#hero:has(.hoerprobe) .hero-name-drop { margin-bottom: 1.4rem; }
-#hero:has(.hoerprobe) .hoerprobe { margin-bottom: clamp(7rem, 30vh, 19rem); }
-
-.hoerprobe { animation: einblenden 1.6s 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+/* === HÖRPROBE AM LAGERFEUER === */
+/* Das Siegel schwebt über der Glut (Lage setzt main.js über --feuer-x/--feuer-y) */
+.hoerprobe {
+  position: absolute;
+  z-index: 3;
+  left: var(--feuer-x, 50%);
+  top: calc(var(--feuer-y, 80%) - var(--hp-abstand, 88px));
+  transform: translate(-34px, -50%);
+  opacity: 0;
+  transition: opacity 0.8s 1.2s;
+}
+.hoerprobe.bereit { opacity: 1; }
+.hoerprobe.links { transform: translate(calc(-100% + 34px), -50%); }
+.hoerprobe.links .hoerprobe-knopf { flex-direction: row-reverse; padding: 0.35rem 0.35rem 0.35rem 1.1rem; border-radius: 12px 40px 40px 12px; }
+.hoerprobe.links .hoerprobe-text { align-items: flex-end; text-align: right; }
 
 .hoerprobe-knopf {
   font-family: 'EB Garamond', Georgia, serif;
   display: inline-flex;
   align-items: center;
-  gap: 0.9rem;
-  padding: 0.35rem 1.2rem 0.35rem 0.35rem;
-  background: rgba(10, 6, 3, 0.55);
+  gap: 0.8rem;
+  padding: 0.35rem 1.1rem 0.35rem 0.35rem;
+  white-space: nowrap;
+  color: inherit;
+  background: rgba(10, 6, 3, 0.5);
   border: none;
   border-radius: 40px 12px 12px 40px;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(0, 0, 0, 0.5);
   transition: background 0.25s;
 }
-.hoerprobe-knopf:hover { background: rgba(10, 6, 3, 0.75); }
+.hoerprobe-knopf:hover { background: rgba(10, 6, 3, 0.72); }
 .hoerprobe-knopf:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 
 /* Wachssiegel mit Fortschrittsring */
@@ -1683,6 +1710,52 @@ footer {
   transition: transform 0.25s, filter 0.25s;
 }
 .hoerprobe-knopf:hover .hoerprobe-siegel { transform: rotate(-4deg) scale(1.05); filter: brightness(1.08); }
+.hoerprobe:not(.gehoert) .hoerprobe-siegel { animation: ruf 2.8s ease-in-out 2.5s infinite; }
+@keyframes ruf {
+  0%, 100% { box-shadow: inset 0 2px 3px rgba(255, 170, 140, 0.35), inset 0 -3px 5px rgba(30, 4, 2, 0.55), 0 3px 8px rgba(0, 0, 0, 0.6), 0 0 0 0 rgba(255, 170, 90, 0); }
+  50%      { box-shadow: inset 0 2px 3px rgba(255, 170, 140, 0.35), inset 0 -3px 5px rgba(30, 4, 2, 0.55), 0 3px 8px rgba(0, 0, 0, 0.6), 0 0 22px 6px rgba(255, 170, 90, 0.35); }
+}
+
+/* Untertitel: Zeile für Zeile aus dem Prolog, mittig zwischen Schriftzug und Feuer */
+.untertitel {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: var(--untertitel-y, 45%);
+  transform: translate(-50%, -50%);
+  width: min(820px, 92vw);
+  margin: 0;
+  padding: 1.2rem 2rem;
+  text-align: center;
+  white-space: pre-line;
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--schrift);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95), 0 0 18px rgba(0, 0, 0, 0.85);
+  background: radial-gradient(ellipse at center, rgba(8, 5, 3, 0.62) 0%, rgba(8, 5, 3, 0.35) 55%, rgba(8, 5, 3, 0) 75%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.untertitel.an { opacity: 1; }
+
+/* Während der Hörprobe tritt der Schriftzug zurück, die Szene erzählt */
+#hero.hoert .hero-buehne { opacity: 0.16; }
+
+/* Feuerschein: wird mit der Stimme heller (Stärke setzt main.js als --stimme) */
+.feuerschein {
+  position: absolute;
+  left: calc(-360px * var(--massstab, 1));
+  top: calc(-300px * var(--massstab, 1));
+  width: calc(720px * var(--massstab, 1));
+  height: calc(520px * var(--massstab, 1));
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 58%, rgba(255, 165, 75, 0.5) 0%, rgba(255, 125, 45, 0.18) 38%, rgba(255, 110, 30, 0) 70%);
+  mix-blend-mode: screen;
+  opacity: var(--stimme, 0);
+  pointer-events: none;
+}
 .hoerprobe-ring {
   position: absolute;
   inset: -5px;
@@ -1825,4 +1898,6 @@ footer {
   .hoerprobe { animation: none; }
   .glut { animation: none; opacity: 0.8; }
   .hafen-ton.an .welle { animation: none; }
+  .hoerprobe:not(.gehoert) .hoerprobe-siegel { animation: none; }
+  .hero-buehne { transition: none; }
 }

@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../css/style.css?v=12" />
+  <link rel="stylesheet" href="../css/style.css?v=15" />
 
   <script type="application/ld+json">
   {
@@ -92,30 +92,32 @@
     <div class="ember ember-1" aria-hidden="true"></div>
     <div class="ember ember-2" aria-hidden="true"></div>
     <div class="ember ember-3" aria-hidden="true"></div>
+    <div class="hoerprobe">
+      <button class="hoerprobe-knopf" type="button" aria-pressed="false" aria-label="Play audio sample: two minutes from Book 1, in German">
+        <span class="hoerprobe-siegel">
+          <svg class="hoerprobe-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg>
+          <svg class="hoerprobe-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+        <span class="hoerprobe-text">
+          <span class="hoerprobe-titel">Listen</span>
+          <span class="hoerprobe-sub">2 minutes from Book 1 · in German</span>
+        </span>
+      </button>
+    </div>
+    <p class="untertitel" aria-hidden="true"></p>
     <div class="hero-content">
+      <div class="hero-buehne">
       <p class="hero-eyebrow">Dark Fantasy &middot; Ages 12+</p>
       <img class="hero-titel" src="../assets/img/logo-hafenrattensaga.webp" width="1600" height="531" alt="Die Hafenratten Saga – The Harbour Rats Saga" fetchpriority="high" />
       <p class="hero-name-drop">The Harbour Rats of Tharvos.</p>
-      <div class="hoerprobe">
-        <button class="hoerprobe-knopf" type="button" aria-pressed="false" aria-label="Play audio sample: two minutes from Book 1, in German">
-          <span class="hoerprobe-siegel">
-            <svg class="hoerprobe-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg>
-            <svg class="hoerprobe-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          </span>
-          <span class="hoerprobe-text">
-            <span class="hoerprobe-titel">Listen</span>
-            <span class="hoerprobe-sub">2 minutes from Book 1 · in German</span>
-          </span>
-        </button>
+      <a class="hero-scroll" href="#einleitung" aria-hidden="true">&#8964; Onward</a>
       </div>
-      <p class="hero-body">
+      <p class="hero-body" id="einleitung">
         The siblings Yara and Tovi are orphans who have only ever been able to rely on each other. When they arrive in Tharvos, barefoot and empty-handed, Yara is the first back on her feet, thinking for two and keeping her brother moving. Tovi follows her, slower, quieter, with hands that sometimes tremble even though it isn't cold.<br><br>
         In the alleys of the Lower Town they learn fast: whoever stands still gets noticed. Whoever gets noticed disappears. Together they fight their way through the trials of the Harbour Rats, through hunger, betrayal and a city that has no place for children like them.<br><br>
         What they don't suspect: Tharvos didn't wash them ashore by chance.
       </p>
       <a class="hero-cta" href="#hoeren">&rarr; Enter the world</a>
-      <br>
-      <a class="hero-scroll" href="#hoeren" aria-hidden="true">&#8964; Onward</a>
     </div>
   </section>
 
@@ -526,7 +528,7 @@
     <img id="lb-img" src="" alt="" />
   </div>
 
-  <script src="../js/main.js?v=12" defer></script>
+  <script src="../js/main.js?v=15" defer></script>
 
 </body>
 </html>
