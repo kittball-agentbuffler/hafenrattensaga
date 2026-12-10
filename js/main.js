@@ -428,8 +428,8 @@ if (form) {
 }
 
 /* ============================================================
-   Atmosphäre: Lagerfeuer im Header, kippende Karten, Laternenschein
-   Alles aus bei prefers-reduced-motion. Kippen und Laterne nur mit Maus.
+   Atmosphäre: Lagerfeuer im Header, kippende Karten, glimmender Mauszeiger
+   Alles aus bei prefers-reduced-motion. Kippen und Glimmen nur mit Maus.
    ============================================================ */
 
 /* --- Lagerfeuer: Funken steigen aus der Glut im Header-Bild --- */
@@ -517,22 +517,22 @@ if (feineMaus && !prefersReducedMotion) {
     });
   });
 
-  /* --- Laternenschein folgt der Maus --- */
-  const laterne = el('div', 'laterne');
-  laterne.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(laterne);
-  let lRahmen = null;
+  /* --- Mauszeiger glimmt ganz leicht --- */
+  const glanz = el('div', 'zeiger-glanz');
+  glanz.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(glanz);
+  let gRahmen = null, gx = 0, gy = 0;
   window.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
-    if (lRahmen) return;
-    lRahmen = requestAnimationFrame(() => {
-      laterne.style.setProperty('--lx', e.clientX + 'px');
-      laterne.style.setProperty('--ly', e.clientY + 'px');
-      laterne.classList.add('an');
-      lRahmen = null;
+    gx = e.clientX; gy = e.clientY;
+    if (gRahmen) return;
+    gRahmen = requestAnimationFrame(() => {
+      glanz.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+      glanz.classList.add('an');
+      gRahmen = null;
     });
   }, { passive: true });
-  document.addEventListener('pointerleave', () => laterne.classList.remove('an'));
+  document.documentElement.addEventListener('mouseleave', () => glanz.classList.remove('an'));
 }
 
 /* --- Hafen hören: leise Hafenschleife (Möwen, Wellen, knarrendes Holz), erst auf Klick geladen --- */
@@ -764,7 +764,7 @@ if (hpKnopf) {
       let summe = 0;
       for (let k = 0; k < daten.length; k++) { const v = (daten[k] - 128) / 128; summe += v * v; }
       const rms = Math.sqrt(summe / daten.length);
-      pegel = pegel * 0.75 + Math.min(1, rms * 5) * 0.25;
+      pegel = pegel * 0.95 + Math.min(1, rms * 5) * 0.05; // langsam: Schein schwillt mit der Stimme, ohne zu flackern
       feuerEl.style.setProperty('--stimme', pegel.toFixed(3));
     }
     schleife = requestAnimationFrame(flackere);
