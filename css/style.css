@@ -1916,3 +1916,59 @@ footer {
   .hoerprobe:not(.gehoert) .hoerprobe-siegel { animation: none; }
   .hero-buehne > * { transition: none; }
 }
+
+/* === WERKSTATT: Kryks Werkstatt oben in der Tafel, nach unten in die Planken ausgeblendet.
+   Fehlt assets/img/werkstatt.webp, bleiben einfach die Planken. === */
+#werkstatt .section-inner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  aspect-ratio: 16 / 9;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(14, 9, 5, 0.3), rgba(14, 9, 5, 0.6)),
+    url(../assets/img/werkstatt.webp) 50% 40% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+}
+#werkstatt .section-inner > * { position: relative; }
+#werkstatt .section-title { margin-bottom: 2rem; }
+@media (max-width: 768px) {
+  #werkstatt .section-inner::before { aspect-ratio: 3 / 4; }
+}
+.autoren {
+  display: flex;
+  justify-content: center;
+  gap: 2.25rem;
+  margin: 0 auto 2.75rem;
+}
+.autor {
+  width: 220px;
+  border: 18px solid transparent;
+  border-image: var(--rahmen-bild) 132 fill / 18px round;
+  box-shadow: var(--rahmen-schatten);
+  text-align: center;
+}
+.autor:nth-child(1) { transform: rotate(-1.5deg); }
+.autor:nth-child(2) { transform: rotate(1.2deg); }
+.autor img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  filter: saturate(0.85) brightness(0.95);
+}
+.autor figcaption {
+  margin-top: 0.55rem;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+@media (max-width: 768px) {
+  .autoren { gap: 1rem; }
+  .autor { width: 44%; max-width: 200px; border-width: 12px; }
+}

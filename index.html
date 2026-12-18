@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20" />
+  <link rel="stylesheet" href="css/style.css?v=21" />
 
   <script type="application/ld+json">
   {
@@ -440,7 +440,13 @@
       <span class="section-label">Die Werkstatt</span>
       <div class="ornament" aria-hidden="true"><span></span></div>
       <h2 class="section-title">Wer hinter Tharvos steckt</h2>
-      <!-- Platz für ein Foto von Julia und Arndt: assets/img/autoren.webp -->
+      <!-- Hintergrund: assets/img/werkstatt.webp (Kryks Werkstatt, 1920 px breit, WebP).
+           Porträts: assets/img/autor-julia.webp und autor-arndt.webp (4:5, ca. 600 x 750 px).
+           Fehlt eine Datei, bleibt ihre Karte unsichtbar. -->
+      <div class="autoren">
+        <figure class="autor" hidden><img src="assets/img/autor-julia.webp" alt="Julia" width="600" height="750" decoding="async"><figcaption>Julia</figcaption></figure>
+        <figure class="autor" hidden><img src="assets/img/autor-arndt.webp" alt="Arndt" width="600" height="750" decoding="async"><figcaption>Arndt</figcaption></figure>
+      </div>
       <p class="welt-intro reveal">
         Wir sind Julia und Arndt. Seit 2024 bauen wir an Tharvos. Tovi und Yara, die Stadt,
         ihre Gilden und Geheimnisse haben wir uns ausgedacht, und den größten Teil der Sätze
@@ -553,7 +559,7 @@
     <img id="lb-img" src="" alt="" />
   </div>
 
-  <script src="js/main.js?v=19" defer></script>
+  <script src="js/main.js?v=20" defer></script>
 
 </body>
 </html>

@@ -817,3 +817,9 @@ if (hpKnopf) {
   window.addEventListener('stimme-startet', () => hp.pause());
 }
 
+
+// Werkstatt: Porträts erst zeigen, wenn die Datei wirklich geladen ist
+document.querySelectorAll('.autor img').forEach((img) => {
+  const zeigen = () => { if (img.naturalWidth) img.closest('.autor').hidden = false; };
+  if (img.complete) zeigen(); else img.addEventListener('load', zeigen);
+});
