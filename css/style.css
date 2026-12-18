@@ -1876,6 +1876,9 @@ footer {
 .zeiger-glanz.an { opacity: 1; }
 
 /* === REDUCED MOTION === */
+/* Relaunch 27.12.: "Hafen hören" nur als Symbol, damit im Hero ein einziger Ton-Knopf auffällt */
+.hafen-ton-text { display: none; }
+
 /* Figuren auf dem Handy als Wischreihe statt langer Spalte (Relaunch 27.12.) */
 @media (max-width: 768px) {
   .char-grid,

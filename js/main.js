@@ -6,6 +6,10 @@
 /* Brevo-Formular "Hafenratten Späher" — Double-Opt-in aktiv in Brevo konfiguriert. */
 const BREVO_ACTION_URL = 'https://7e61d3b0.sibforms.com/serve/MUIFACzP8GKvJzt28IOyH12Ym_BeWZ-MrHSj2kNUgw9XTpftoc1W8kZKSoIQjBheT4_MKnrtdWARZ09LNd7bQ6R0mMcLEkyp-D9jXdhV5uAy56PoKIEnDxGIfwy_wtF7BsVvVe6mVw_eCJVfNwU6a_4r1vVgU1-5jUbbue_jjOs8o0omU2tIKjxQ-TgCwd6_9DuQ_u2mw2OEBCTyLg==';
 
+/* Relaunch 27.12.: Im Hero läuft Folge 1 des Hörspiels statt der Hörprobe aus dem Hörbuch.
+   Auf an: true stellen, sobald Arndt die Folge abgenommen hat und die Datei unter `datei` liegt. */
+const FOLGE1 = { an: false, datei: 'assets/audio/folge-01-der-riss-am-himmel.mp3' };
+
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Zweisprachig: /en/index.html setzt lang="en" und data-pfad="../" */
@@ -713,6 +717,10 @@ const UNTERTITEL = [
   [139.56, 141.60, '„Und du siehst nicht hin.“', '“And you do not look.”'],
 ];
 
+if (FOLGE1.an) Object.assign(T, EN
+  ? { hoerprobeAn: 'Play episode 1 of the audio drama, in German', hoerprobeAus: 'Pause episode 1' }
+  : { hoerprobeAn: 'Folge 1 des Hörspiels abspielen', hoerprobeAus: 'Folge 1 pausieren' });
+
 const hpBox = document.querySelector('.hoerprobe');
 const hpKnopf = document.querySelector('.hoerprobe-knopf');
 const untertitelEl = document.querySelector('.untertitel');
@@ -725,6 +733,13 @@ if (hpKnopf) {
   const UMFANG = 2 * Math.PI * 46;
   ring.style.strokeDasharray = UMFANG;
   ring.style.strokeDashoffset = UMFANG;
+  if (FOLGE1.an) {
+    const titel = hpKnopf.querySelector('.hoerprobe-titel');
+    const sub = hpKnopf.querySelector('.hoerprobe-sub');
+    if (titel) titel.textContent = EN ? 'Episode 1' : 'Folge 1 hören';
+    if (sub) sub.textContent = EN ? 'The Tear in the Sky · audio drama in German' : 'Der Riss am Himmel · Hörspiel';
+    hpKnopf.setAttribute('aria-label', T.hoerprobeAn);
+  }
   let zeile = -1, actx = null, analyser = null, daten = null, schleife = null, pegel = 0;
 
   function zeige(spielt) {
@@ -736,7 +751,7 @@ if (hpKnopf) {
   }
 
   function setzeZeile(t) {
-    if (!untertitelEl) return;
+    if (!untertitelEl || FOLGE1.an) return;
     const i = UNTERTITEL.findIndex(z => t >= z[0] && t < z[1]);
     if (i === zeile) return;
     zeile = i;
@@ -771,7 +786,7 @@ if (hpKnopf) {
   }
 
   hpKnopf.addEventListener('click', async () => {
-    if (!hp.src) hp.src = PFAD + 'assets/audio/hoerprobe-band1.mp3';
+    if (!hp.src) hp.src = PFAD + (FOLGE1.an ? FOLGE1.datei : 'assets/audio/hoerprobe-band1.mp3');
     starteAnalyse();
     if (actx && actx.state === 'suspended') await actx.resume();
     if (hp.paused) hp.play(); else hp.pause();
