@@ -502,6 +502,7 @@ if (feineMaus && !prefersReducedMotion) {
   document.querySelectorAll('.char-card, .antag-card').forEach(karte => {
     let rahmen = null;
     karte.addEventListener('pointermove', e => {
+      if (karte.closest('.faecher-spur') && !karte.classList.contains('vorne')) return;
       const r = karte.getBoundingClientRect();
       const fx = (e.clientX - r.left) / r.width;
       const fy = (e.clientY - r.top) / r.height;
@@ -929,3 +930,90 @@ document.querySelectorAll('.autor img').forEach((img) => {
   const zeigen = () => { if (img.naturalWidth) img.closest('.autor').hidden = false; };
   if (img.complete) zeigen(); else img.addEventListener('load', zeigen);
 });
+
+/* --- Figuren als Kartenfächer: vorn die aktuelle Karte, links und rechts abgedunkelt die Nachbarn.
+       Wischen, Pfeile, Punkte, Pfeiltasten; ein Klick auf eine Nachbarkarte holt sie nach vorn --- */
+const FAECHER_T = EN
+  ? { zurueck: 'Previous character', weiter: 'Next character', karte: 'Show card' }
+  : { zurueck: 'Vorige Figur', weiter: 'Nächste Figur', karte: 'Karte zeigen' };
+document.querySelectorAll('.char-grid, .antag-grid').forEach(spur => {
+  const karten = [...spur.children];
+  if (karten.length < 2) return;
+  karten.forEach(k => k.classList.remove('reveal'));
+  spur.classList.add('faecher-spur');
+  const faecher = el('div', 'faecher');
+  spur.parentNode.insertBefore(faecher, spur);
+  faecher.appendChild(spur);
+
+  const pfeil = (klasse, text, icon) => {
+    const b = el('button', 'faecher-pfeil ' + klasse);
+    b.type = 'button';
+    b.setAttribute('aria-label', text);
+    b.appendChild(svgIcon(icon));
+    faecher.appendChild(b);
+    return b;
+  };
+  const zurueck = pfeil('faecher-zurueck', FAECHER_T.zurueck, 'M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z');
+  const weiter = pfeil('faecher-weiter', FAECHER_T.weiter, 'M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z');
+  const punkte = el('div', 'faecher-punkte');
+  const punktKnoepfe = karten.map((k, i) => {
+    const b = el('button', 'faecher-punkt');
+    b.type = 'button';
+    const name = k.querySelector('.char-name, .antag-name');
+    b.setAttribute('aria-label', FAECHER_T.karte + ': ' + (name ? name.textContent.trim() : i + 1));
+    b.addEventListener('click', () => zeige(i));
+    punkte.appendChild(b);
+    return b;
+  });
+  faecher.appendChild(punkte);
+
+  let aktiv = -1;
+  const mitte = k => k.offsetLeft + k.offsetWidth / 2;
+  function zeige(i, sanft = true) {
+    i = (i + karten.length) % karten.length;
+    spur.scrollTo({ left: mitte(karten[i]) - spur.clientWidth / 2, behavior: sanft && !prefersReducedMotion ? 'smooth' : 'auto' });
+    markiere(i);
+  }
+  function markiere(i) {
+    if (i === aktiv) return;
+    aktiv = i;
+    karten.forEach((k, j) => {
+      const abstand = Math.abs(j - i);
+      k.classList.toggle('vorne', abstand === 0);
+      k.classList.toggle('nachbar', abstand === 1);
+      k.setAttribute('aria-hidden', abstand === 0 ? 'false' : 'true');
+      k.querySelectorAll('[data-lightbox]').forEach(b => b.setAttribute('tabindex', abstand === 0 ? '0' : '-1'));
+    });
+    punktKnoepfe.forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
+  }
+  // welche Karte steht gerade in der Mitte?
+  let rahmen = null;
+  spur.addEventListener('scroll', () => {
+    if (rahmen) return;
+    rahmen = requestAnimationFrame(() => {
+      rahmen = null;
+      const m = spur.scrollLeft + spur.clientWidth / 2;
+      let best = 0;
+      karten.forEach((k, j) => { if (Math.abs(mitte(k) - m) < Math.abs(mitte(karten[best]) - m)) best = j; });
+      markiere(best);
+    });
+  }, { passive: true });
+
+  zurueck.addEventListener('click', () => zeige(aktiv - 1));
+  weiter.addEventListener('click', () => zeige(aktiv + 1));
+  // Nachbarkarte anklicken holt sie nach vorn (statt das Bild groß zu öffnen)
+  spur.addEventListener('click', e => {
+    const k = e.target.closest('.char-card, .antag-card');
+    if (!k || k.classList.contains('vorne')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    zeige(karten.indexOf(k));
+  }, true);
+  faecher.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); zeige(aktiv - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); zeige(aktiv + 1); }
+  });
+  window.addEventListener('resize', () => zeige(aktiv, false), { passive: true });
+  zeige(0, false);
+});
+
