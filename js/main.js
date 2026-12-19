@@ -6,9 +6,8 @@
 /* Brevo-Formular "Hafenratten Späher" — Double-Opt-in aktiv in Brevo konfiguriert. */
 const BREVO_ACTION_URL = 'https://7e61d3b0.sibforms.com/serve/MUIFACzP8GKvJzt28IOyH12Ym_BeWZ-MrHSj2kNUgw9XTpftoc1W8kZKSoIQjBheT4_MKnrtdWARZ09LNd7bQ6R0mMcLEkyp-D9jXdhV5uAy56PoKIEnDxGIfwy_wtF7BsVvVe6mVw_eCJVfNwU6a_4r1vVgU1-5jUbbue_jjOs8o0omU2tIKjxQ-TgCwd6_9DuQ_u2mw2OEBCTyLg==';
 
-/* Relaunch 27.12.: Im Hero läuft Folge 1 des Hörspiels statt der Hörprobe aus dem Hörbuch.
-   Auf an: true stellen, sobald Arndt die Folge abgenommen hat und die Datei unter `datei` liegt. */
-const FOLGE1 = { an: false, datei: 'assets/audio/folge-01-der-riss-am-himmel.mp3' };
+/* Im Hero läuft Folge 1 des Hörspiels. Mit an: false spielt das Siegel wieder die alte Hörprobe aus dem Hörbuch. */
+const FOLGE1 = { an: true, datei: 'assets/audio/folge-01-der-riss-am-himmel.mp3' };
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -737,7 +736,7 @@ if (hpKnopf) {
     const titel = hpKnopf.querySelector('.hoerprobe-titel');
     const sub = hpKnopf.querySelector('.hoerprobe-sub');
     if (titel) titel.textContent = EN ? 'Episode 1' : 'Folge 1 hören';
-    if (sub) sub.textContent = EN ? 'The Tear in the Sky · audio drama in German' : 'Der Riss am Himmel · Hörspiel';
+    if (sub) sub.textContent = EN ? 'The Tear in the Sky · audio drama in German, 33 min' : 'Der Riss am Himmel · Hörspiel, 33 Min.';
     hpKnopf.setAttribute('aria-label', T.hoerprobeAn);
   }
   let zeile = -1, actx = null, analyser = null, daten = null, schleife = null, pegel = 0;
@@ -763,6 +762,8 @@ if (hpKnopf) {
   // Glut zur Stimme: Lautstärke der Erzählung steuert den Feuerschein
   function starteAnalyse() {
     if (actx || prefersReducedMotion || !feuerEl) return;
+    // Am Handy nicht: über Web Audio verstummt die lange Folge, sobald der Bildschirm ausgeht
+    if (FOLGE1.an && !feineMaus) return;
     try {
       actx = new (window.AudioContext || window.webkitAudioContext)();
       const quelle = actx.createMediaElementSource(hp);
@@ -815,6 +816,82 @@ if (hpKnopf) {
   });
   // Startet eine der Stimmen, macht die Hörprobe Pause
   window.addEventListener('stimme-startet', () => hp.pause());
+
+  /* --- Leiste für die lange Folge: Pause und Springen, auch wenn das Siegel aus dem Bild ist --- */
+  if (FOLGE1.an) {
+    const zeit = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    const leiste = el('div', 'hoer-leiste');
+    leiste.hidden = true;
+    const lKnopf = el('button', 'hoer-leiste-knopf');
+    lKnopf.type = 'button';
+    lKnopf.appendChild(svgIcon(ICON_PLAY));
+    const lTitel = el('span', 'hoer-leiste-titel', EN ? 'Episode 1 · The Tear in the Sky' : 'Folge 1 · Der Riss am Himmel');
+    const lLauf = el('input', 'stimme-progress hoer-leiste-lauf');
+    lLauf.type = 'range'; lLauf.min = 0; lLauf.max = 1000; lLauf.value = 0;
+    lLauf.setAttribute('aria-label', EN ? 'Playback position' : 'Abspielposition');
+    const lZeit = el('span', 'hoer-leiste-zeit', '0:00');
+    leiste.append(lKnopf, lTitel, lLauf, lZeit);
+    document.body.appendChild(leiste);
+    const lSymbol = lKnopf.querySelector('path');
+
+    let siegelSichtbar = true, begonnen = false, ziehen = false;
+    const pruefe = () => { leiste.hidden = !(begonnen && !siegelSichtbar); };
+    new IntersectionObserver(e => { siegelSichtbar = e[0].isIntersecting; pruefe(); }).observe(hpKnopf);
+
+    const zeigeLeiste = () => {
+      const spielt = !hp.paused;
+      lSymbol.setAttribute('d', spielt ? ICON_PAUSE : ICON_PLAY);
+      lKnopf.setAttribute('aria-label', spielt ? T.hoerprobeAus : T.hoerprobeAn);
+    };
+    hp.addEventListener('play', () => { begonnen = true; pruefe(); zeigeLeiste(); });
+    hp.addEventListener('pause', zeigeLeiste);
+    hp.addEventListener('ended', () => { begonnen = false; pruefe(); });
+    hp.addEventListener('timeupdate', () => {
+      if (!isFinite(hp.duration) || ziehen) return;
+      const anteil = hp.currentTime / hp.duration;
+      lLauf.value = Math.round(anteil * 1000);
+      lLauf.style.setProperty('--fortschritt', (anteil * 100).toFixed(2) + '%');
+      lZeit.textContent = zeit(hp.currentTime) + ' / ' + zeit(hp.duration);
+    });
+    lKnopf.addEventListener('click', () => hpKnopf.click());
+    lLauf.addEventListener('input', () => {
+      ziehen = true;
+      lLauf.style.setProperty('--fortschritt', (lLauf.value / 10) + '%');
+      if (isFinite(hp.duration)) lZeit.textContent = zeit(lLauf.value / 1000 * hp.duration) + ' / ' + zeit(hp.duration);
+    });
+    lLauf.addEventListener('change', () => {
+      if (isFinite(hp.duration)) hp.currentTime = lLauf.value / 1000 * hp.duration;
+      ziehen = false;
+    });
+
+    // Sperrbildschirm und Kopfhörertasten am Handy
+    if ('mediaSession' in navigator) {
+      hp.addEventListener('play', () => {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: EN ? 'Episode 1: The Tear in the Sky' : 'Folge 1: Der Riss am Himmel',
+          artist: EN ? 'The Harbour Rats of Tharvos · audio drama' : 'Die Hafenratten von Tharvos · Hörspiel',
+          artwork: [{ src: PFAD + 'assets/img/logo-siegel.png', sizes: '324x432', type: 'image/png' }],
+        });
+      }, { once: true });
+      navigator.mediaSession.setActionHandler('play', () => hp.play());
+      navigator.mediaSession.setActionHandler('pause', () => hp.pause());
+      navigator.mediaSession.setActionHandler('seekbackward', d => { hp.currentTime = Math.max(0, hp.currentTime - (d.seekOffset || 15)); });
+      navigator.mediaSession.setActionHandler('seekforward', d => { hp.currentTime = Math.min(hp.duration || 0, hp.currentTime + (d.seekOffset || 15)); });
+    }
+  }
+}
+
+/* --- Flug über Tharvos: stumme Schleife spielt nur, solange sie zu sehen ist --- */
+const flugVideo = document.querySelector('.flug-video');
+if (flugVideo) {
+  if (prefersReducedMotion) {
+    flugVideo.controls = true;
+  } else {
+    new IntersectionObserver(e => {
+      if (e[0].isIntersecting) { flugVideo.preload = 'auto'; flugVideo.play().catch(() => {}); }
+      else flugVideo.pause();
+    }, { threshold: 0.25 }).observe(flugVideo);
+  }
 }
 
 

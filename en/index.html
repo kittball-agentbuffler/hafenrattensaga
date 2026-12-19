@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../css/style.css?v=21" />
+  <link rel="stylesheet" href="../css/style.css?v=22" />
 
   <script type="application/ld+json">
   {
@@ -99,14 +99,14 @@
       <img class="hero-titel" src="../assets/img/logo-hafenrattensaga.webp" width="1600" height="531" alt="Die Hafenratten Saga – The Harbour Rats Saga" fetchpriority="high" />
       <p class="hero-name-drop">The Harbour Rats of Tharvos.</p>
       <div class="hoerprobe">
-        <button class="hoerprobe-knopf" type="button" aria-pressed="false" aria-label="Play audio sample: two minutes from Book 1, in German">
+        <button class="hoerprobe-knopf" type="button" aria-pressed="false" aria-label="Play episode 1 of the audio drama, in German">
           <span class="hoerprobe-siegel">
             <svg class="hoerprobe-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg>
             <svg class="hoerprobe-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           </span>
           <span class="hoerprobe-text">
-            <span class="hoerprobe-titel">Listen</span>
-            <span class="hoerprobe-sub">2 minutes from Book 1 · in German</span>
+            <span class="hoerprobe-titel">Episode 1</span>
+            <span class="hoerprobe-sub">The Tear in the Sky · audio drama in German, 33 min</span>
           </span>
         </button>
       </div>
@@ -128,14 +128,15 @@
       <div class="ornament" aria-hidden="true"><span></span></div>
       <h2 class="section-title">Watch &amp; Listen</h2>
 
-      <!-- Trailer: Zwei-Klick-Fassade (youtube-nocookie), JS baut Poster bzw. Embed -->
-      <div class="trailer-block reveal">
-        <div class="trailer-facade" id="trailer-facade"></div>
-        <p class="trailer-consent">
-          The trailer only loads from YouTube once you click it (privacy-enhanced mode).
-          More in our <a href="../datenschutz.html" hreflang="de">privacy policy</a> (in German).
-        </p>
-      </div>
+      <!-- Flug über Tharvos: stumme Schleife, lädt erst, wenn der Abschnitt in Sicht kommt -->
+      <figure class="flug-block reveal">
+        <div class="flug-rahmen">
+          <video class="flug-video" muted loop playsinline preload="none" poster="../assets/img/flug-poster.jpg" aria-label="Flight over Tharvos: from the harbour across the rooftops to the cathedral and the palace">
+            <source src="../assets/video/flug-ueber-tharvos.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption class="flug-text">A flight over Tharvos · <a href="https://www.youtube.com/watch?v=CMFE63MIDLk" target="_blank" rel="noopener">Watch the book trailer on YouTube</a></figcaption>
+      </figure>
 
       <div class="divider-ornament" aria-hidden="true">&#9670; &#9670; &#9670;</div>
 
@@ -549,7 +550,7 @@
     <img id="lb-img" src="" alt="" />
   </div>
 
-  <script src="../js/main.js?v=20" defer></script>
+  <script src="../js/main.js?v=21" defer></script>
 
 </body>
 </html>
