@@ -2110,3 +2110,22 @@ footer {
   .hoerprobe-steuer .hoer-lauf { flex: 1; width: auto; min-width: 0; }
 }
 
+
+/* Werkstatt: kleinere Schrift und engere Absätze, damit der Text nicht erschlägt */
+#werkstatt .welt-intro {
+  max-width: 640px;
+  margin-bottom: 1.2rem;
+  font-size: 1.06rem;
+  line-height: 1.65;
+}
+.werkstatt-aufruf {
+  margin: 1.8rem auto 1.6rem;
+  padding: 1.1rem 1.6rem 1rem;
+}
+.werkstatt-aufruf .antag-teaser-release { margin-bottom: 0.45rem; color: var(--gold); }
+.werkstatt-aufruf .antag-hint { font-size: 1.02rem; margin-bottom: 0; line-height: 1.55; }
+.werkstatt-aufruf a { color: var(--gold); text-decoration: underline; text-decoration-color: rgba(220, 183, 103, 0.5); text-underline-offset: 3px; }
+#werkstatt .werkstatt-schluss { font-style: italic; color: var(--schrift-weich); margin-bottom: 0.5rem; }
+@media (max-width: 768px) {
+  #werkstatt .welt-intro { font-size: 1rem; }
+}
