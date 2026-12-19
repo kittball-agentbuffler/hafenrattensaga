@@ -2043,7 +2043,7 @@ footer {
   color: var(--gold);
   white-space: nowrap;
 }
-.hoer-leiste-zeit {
+.hoer-leiste .hoer-zeit {
   flex: none;
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
@@ -2052,5 +2052,61 @@ footer {
 @media (max-width: 560px) {
   .hoer-leiste { flex-wrap: wrap; row-gap: 0.1rem; border-radius: 22px; }
   .hoer-leiste-titel { flex: 1; font-size: 0.85rem; }
-  .hoer-leiste-lauf { order: 4; flex-basis: 100%; }
+  .hoer-leiste .hoer-lauf { order: 4; flex-basis: 100%; }
 }
+
+/* === Player am Siegel: Suchleiste, Zeit und 15 s zurück, sobald Folge 1 einmal läuft === */
+.hoerprobe-steuer { display: none; }
+.hoerprobe.offen {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  padding-right: 1.1rem;
+  background: rgba(10, 6, 3, 0.55);
+  border-radius: 40px 12px 12px 40px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(0, 0, 0, 0.5);
+}
+.hoerprobe.offen .hoerprobe-knopf,
+.hoerprobe.offen .hoerprobe-knopf:hover { background: transparent; box-shadow: none; padding-right: 0.2rem; }
+.hoerprobe.offen .hoerprobe-steuer { display: flex; align-items: center; gap: 0.6rem; }
+.hoerprobe-steuer .hoer-lauf { flex: none; width: 170px; }
+.hoer-zeit {
+  flex: none;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--schrift-weich);
+  white-space: nowrap;
+}
+.hoer-zurueck {
+  flex: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(220, 183, 103, 0.45);
+  border-radius: 50%;
+  background: rgba(10, 6, 3, 0.4);
+  cursor: pointer;
+}
+.hoer-zurueck svg { width: 22px; height: 22px; fill: var(--gold); }
+.hoer-zurueck-zahl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 3px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--gold);
+  pointer-events: none;
+}
+.hoer-zurueck:hover { border-color: var(--gold); }
+.hoer-zurueck:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 700px) {
+  .hoerprobe.offen { flex-wrap: wrap; justify-content: center; padding: 0 0.6rem 0.45rem 0; border-radius: 30px 12px 12px 30px; }
+  .hoerprobe.offen .hoerprobe-steuer { flex-basis: 100%; padding-left: 0.6rem; }
+  .hoerprobe-steuer .hoer-lauf { flex: 1; width: auto; min-width: 0; }
+}
+

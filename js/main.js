@@ -817,24 +817,64 @@ if (hpKnopf) {
   // Startet eine der Stimmen, macht die Hörprobe Pause
   window.addEventListener('stimme-startet', () => hp.pause());
 
-  /* --- Leiste für die lange Folge: Pause und Springen, auch wenn das Siegel aus dem Bild ist --- */
+  /* --- Player für die lange Folge: Suchleiste, Zeit und 15 s zurück direkt am Siegel,
+         dazu eine Leiste unten, sobald das Siegel aus dem Bild ist --- */
   if (FOLGE1.an) {
     const zeit = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    const ICON_ZURUECK = 'M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z';
+    const TXT = EN ? { lauf: 'Playback position', zurueck: 'Back 15 seconds' } : { lauf: 'Abspielposition', zurueck: '15 Sekunden zurück' };
+    const laeufe = [], zeiten = [];
+    let ziehen = false;
+
+    const zeigeZeit = t => { const d = hp.duration; zeiten.forEach(z => { z.textContent = zeit(t) + ' / ' + (isFinite(d) ? zeit(d) : '–:––'); }); };
+    const zeigeLauf = anteil => laeufe.forEach(l => {
+      l.value = Math.round(anteil * 1000);
+      l.style.setProperty('--fortschritt', (anteil * 100).toFixed(2) + '%');
+    });
+
+    function steuerTeile() {
+      const zurueck = el('button', 'hoer-zurueck');
+      zurueck.type = 'button';
+      zurueck.title = TXT.zurueck;
+      zurueck.setAttribute('aria-label', TXT.zurueck);
+      zurueck.appendChild(svgIcon(ICON_ZURUECK));
+      zurueck.appendChild(el('span', 'hoer-zurueck-zahl', '15'));
+      zurueck.addEventListener('click', () => { hp.currentTime = Math.max(0, hp.currentTime - 15); });
+      const lauf = el('input', 'stimme-progress hoer-lauf');
+      lauf.type = 'range'; lauf.min = 0; lauf.max = 1000; lauf.value = 0;
+      lauf.setAttribute('aria-label', TXT.lauf);
+      lauf.addEventListener('input', () => {
+        ziehen = true;
+        zeigeLauf(lauf.value / 1000);
+        if (isFinite(hp.duration)) zeigeZeit(lauf.value / 1000 * hp.duration);
+      });
+      lauf.addEventListener('change', () => {
+        if (isFinite(hp.duration)) hp.currentTime = lauf.value / 1000 * hp.duration;
+        ziehen = false;
+      });
+      const z = el('span', 'hoer-zeit', '0:00');
+      laeufe.push(lauf); zeiten.push(z);
+      return [zurueck, lauf, z];
+    }
+
+    // am Siegel: erscheint beim ersten Abspielen und bleibt dann stehen
+    const steuer = el('div', 'hoerprobe-steuer');
+    steuer.append(...steuerTeile());
+    if (hpBox) hpBox.appendChild(steuer);
+
+    // Leiste unten
     const leiste = el('div', 'hoer-leiste');
     leiste.hidden = true;
     const lKnopf = el('button', 'hoer-leiste-knopf');
     lKnopf.type = 'button';
     lKnopf.appendChild(svgIcon(ICON_PLAY));
     const lTitel = el('span', 'hoer-leiste-titel', EN ? 'Episode 1 · The Tear in the Sky' : 'Folge 1 · Der Riss am Himmel');
-    const lLauf = el('input', 'stimme-progress hoer-leiste-lauf');
-    lLauf.type = 'range'; lLauf.min = 0; lLauf.max = 1000; lLauf.value = 0;
-    lLauf.setAttribute('aria-label', EN ? 'Playback position' : 'Abspielposition');
-    const lZeit = el('span', 'hoer-leiste-zeit', '0:00');
-    leiste.append(lKnopf, lTitel, lLauf, lZeit);
+    leiste.append(lKnopf, lTitel, ...steuerTeile());
     document.body.appendChild(leiste);
     const lSymbol = lKnopf.querySelector('path');
+    lKnopf.addEventListener('click', () => hpKnopf.click());
 
-    let siegelSichtbar = true, begonnen = false, ziehen = false;
+    let siegelSichtbar = true, begonnen = false;
     const pruefe = () => { leiste.hidden = !(begonnen && !siegelSichtbar); };
     new IntersectionObserver(e => { siegelSichtbar = e[0].isIntersecting; pruefe(); }).observe(hpKnopf);
 
@@ -843,25 +883,14 @@ if (hpKnopf) {
       lSymbol.setAttribute('d', spielt ? ICON_PAUSE : ICON_PLAY);
       lKnopf.setAttribute('aria-label', spielt ? T.hoerprobeAus : T.hoerprobeAn);
     };
-    hp.addEventListener('play', () => { begonnen = true; pruefe(); zeigeLeiste(); });
+    hp.addEventListener('play', () => { begonnen = true; if (hpBox) hpBox.classList.add('offen'); pruefe(); zeigeLeiste(); });
     hp.addEventListener('pause', zeigeLeiste);
-    hp.addEventListener('ended', () => { begonnen = false; pruefe(); });
+    hp.addEventListener('ended', () => { begonnen = false; pruefe(); zeigeLauf(0); zeigeZeit(0); });
+    hp.addEventListener('loadedmetadata', () => zeigeZeit(hp.currentTime));
     hp.addEventListener('timeupdate', () => {
       if (!isFinite(hp.duration) || ziehen) return;
-      const anteil = hp.currentTime / hp.duration;
-      lLauf.value = Math.round(anteil * 1000);
-      lLauf.style.setProperty('--fortschritt', (anteil * 100).toFixed(2) + '%');
-      lZeit.textContent = zeit(hp.currentTime) + ' / ' + zeit(hp.duration);
-    });
-    lKnopf.addEventListener('click', () => hpKnopf.click());
-    lLauf.addEventListener('input', () => {
-      ziehen = true;
-      lLauf.style.setProperty('--fortschritt', (lLauf.value / 10) + '%');
-      if (isFinite(hp.duration)) lZeit.textContent = zeit(lLauf.value / 1000 * hp.duration) + ' / ' + zeit(hp.duration);
-    });
-    lLauf.addEventListener('change', () => {
-      if (isFinite(hp.duration)) hp.currentTime = lLauf.value / 1000 * hp.duration;
-      ziehen = false;
+      zeigeLauf(hp.currentTime / hp.duration);
+      zeigeZeit(hp.currentTime);
     });
 
     // Sperrbildschirm und Kopfhörertasten am Handy
