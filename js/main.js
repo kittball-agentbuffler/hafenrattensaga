@@ -1162,3 +1162,23 @@ document.querySelectorAll('.char-grid, .antag-grid').forEach(spur => {
   };
   requestAnimationFrame(lauf);
 })();
+
+/* Lebende Postkarte: das Startbild bewegt sich leise (Feuer, Rauch, Tücher, Lichter).
+   Ohne Video, bei reduzierter Bewegung oder Datensparmodus bleibt das Standbild. Spielt nur, solange der Kopf zu sehen ist. */
+(() => {
+  const kopf = document.getElementById('hero');
+  if (!kopf || !kopf.querySelector('.hero-eyebrow') || prefersReducedMotion) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  const rahmen = el('div', 'hero-postkarte');
+  rahmen.setAttribute('aria-hidden', 'true');
+  const v = document.createElement('video');
+  v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+  v.src = PFAD + 'assets/video/startbild-postkarte.mp4';
+  rahmen.appendChild(v);
+  kopf.insertBefore(rahmen, kopf.firstChild);
+  v.addEventListener('playing', () => rahmen.classList.add('laeuft'), { once: true });
+  new IntersectionObserver(e => {
+    if (e[0].isIntersecting) v.play().catch(() => {}); else v.pause();
+  }, { threshold: 0.05 }).observe(rahmen);
+})();
