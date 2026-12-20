@@ -435,56 +435,16 @@ if (form) {
 }
 
 /* ============================================================
-   Atmosphäre: Lagerfeuer im Header, kippende Karten, glimmender Mauszeiger
+   Atmosphäre: kippende Karten, glimmender Mauszeiger
    Alles aus bei prefers-reduced-motion. Kippen und Glimmen nur mit Maus.
    ============================================================ */
 
-/* --- Lagerfeuer: Funken steigen aus der Glut im Header-Bild --- */
-/* Lage der Glut im Bild header-wrackstadt(-klein).webp, als Anteil von Breite und Höhe */
-const GLUT = { x: 0.644, y: 0.845 };
-const BILD_SEITENVERHAELTNIS = 1920 / 1086;
-
+/* --- Untertitel der Hörprobe im Kopf: Lage zwischen Schriftzug und Siegel --- */
 const heroEl = document.getElementById('hero');
 if (heroEl && heroEl.querySelector('.hero-eyebrow')) {
-  const feuer = el('div', 'lagerfeuer');
-  feuer.setAttribute('aria-hidden', 'true');
-  const glut = el('div', 'glut');
-  feuer.appendChild(glut);
-  feuer.appendChild(el('div', 'feuerschein'));
-  if (!prefersReducedMotion) {
-    for (let i = 0; i < 26; i++) {
-      const f = el('span', 'funke');
-      const dauer = 2.6 + Math.random() * 3.2;
-      f.style.setProperty('--x0', (Math.random() * 34 - 17).toFixed(1) + 'px');
-      f.style.setProperty('--dx', (Math.random() * 90 - 35).toFixed(1) + 'px');
-      f.style.setProperty('--dy', (-140 - Math.random() * 200).toFixed(1) + 'px');
-      f.style.setProperty('--groesse', (1.5 + Math.random() * 2.2).toFixed(1) + 'px');
-      f.style.animationDuration = dauer.toFixed(2) + 's';
-      f.style.animationDelay = (-Math.random() * dauer).toFixed(2) + 's';
-      feuer.appendChild(f);
-    }
-  }
-  heroEl.appendChild(feuer);
-
-  // Position der Glut aus der Geometrie des Hintergrunds (cover + background-position) berechnen
-  function setzeFeuer() {
-    const st = getComputedStyle(heroEl, '::before');
-    const W = heroEl.clientWidth;
-    const H = parseFloat(st.height) || window.innerHeight;
-    const pos = (st.backgroundPosition.split(',').pop() || '60% 70%').trim().split(/\s+/);
-    const px = parseFloat(pos[0]) / 100 || 0.6;
-    const py = parseFloat(pos[1]) / 100 || 0.7;
-    let bw = W, bh = W / BILD_SEITENVERHAELTNIS;
-    if (bh < H) { bh = H; bw = H * BILD_SEITENVERHAELTNIS; }
-    const x = (W - bw) * px + GLUT.x * bw;
-    const y = (H - bh) * py + GLUT.y * bh;
-    feuer.style.left = x.toFixed(1) + 'px';
-    feuer.style.top = y.toFixed(1) + 'px';
-    const massstab = bw / 1920;
-    feuer.style.setProperty('--massstab', massstab.toFixed(3));
-
-    // Untertitel über dem (dann blassen) Schriftzug: zwischen seiner Oberkante und dem Siegel,
-    // damit weder das Siegel noch Feuer und Runde verdeckt werden
+  // Untertitel über dem (dann blassen) Schriftzug: zwischen seiner Oberkante und dem Siegel,
+  // damit weder das Siegel noch Feuer und Runde verdeckt werden
+  function setzeUntertitel() {
     const titel = heroEl.querySelector('.hero-titel');
     const siegel = heroEl.querySelector('.hoerprobe');
     if (titel && siegel) {
@@ -494,9 +454,9 @@ if (heroEl && heroEl.querySelector('.hero-eyebrow')) {
       heroEl.style.setProperty('--untertitel-y', ((oben + unten) / 2).toFixed(1) + 'px');
     }
   }
-  setzeFeuer();
-  window.addEventListener('resize', setzeFeuer, { passive: true });
-  window.addEventListener('load', setzeFeuer);
+  setzeUntertitel();
+  window.addEventListener('resize', setzeUntertitel, { passive: true });
+  window.addEventListener('load', setzeUntertitel);
 }
 
 /* --- Karten kippen leicht wie echte Spielkarten (nur mit Maus) --- */
@@ -828,7 +788,7 @@ if (hpKnopf) {
     if (hpBox) hpBox.classList.add('gehoert');
     window.dispatchEvent(new CustomEvent('hoerprobe-spielt', { detail: true }));
     window.dispatchEvent(new CustomEvent('stimme-spielt', { detail: true }));
-    if (!schleife) flackere();
+    if (!schleife && feuerEl) flackere();
   });
   hp.addEventListener('pause', () => {
     zeige(false);
@@ -1174,7 +1134,7 @@ document.querySelectorAll('.char-grid, .antag-grid').forEach(spur => {
   const v = document.createElement('video');
   v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
   v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-  v.src = PFAD + 'assets/video/startbild-postkarte.mp4?v=4';
+  v.src = PFAD + 'assets/video/startbild-postkarte.mp4?v=5';
   rahmen.appendChild(v);
   kopf.insertBefore(rahmen, kopf.firstChild);
   v.addEventListener('playing', () => rahmen.classList.add('laeuft'), { once: true });
