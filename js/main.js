@@ -1174,7 +1174,7 @@ document.querySelectorAll('.char-grid, .antag-grid').forEach(spur => {
   const v = document.createElement('video');
   v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
   v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-  v.src = PFAD + 'assets/video/startbild-postkarte.mp4?v=2';
+  v.src = PFAD + 'assets/video/startbild-postkarte.mp4?v=3';
   rahmen.appendChild(v);
   kopf.insertBefore(rahmen, kopf.firstChild);
   v.addEventListener('playing', () => rahmen.classList.add('laeuft'), { once: true });
