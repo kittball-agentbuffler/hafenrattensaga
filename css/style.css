@@ -2790,12 +2790,12 @@ footer::before {
 .spaeher-alter input { margin-top: 0.25rem; width: 1.05rem; height: 1.05rem; accent-color: #b88a3e; flex: none; }
 #newsletter .eltern { margin: 0 auto 2rem; }
 
-/* Desktop: der Flug sitzt in derselben Spalte wie die Tafeln (höchstens 1200 px) und verläuft an allen Rändern ins Leder;
+/* Desktop: der Flug ist höchstens 860 px breit, damit Bildfehler nicht auffallen, und verläuft an allen Rändern ins Leder;
    nur das Startbild oben bleibt in voller Breite */
 @media (min-width: 769px) {
   .kino-band {
-    --halb: min(600px, calc(50vw - 1rem));
-    width: calc(var(--halb) * 2); margin-left: calc(50% - var(--halb)); height: auto; aspect-ratio: 21 / 9;
+    --halb: min(430px, calc(50vw - 1rem));
+    width: calc(var(--halb) * 2); margin-left: calc(50% - var(--halb)); height: auto; aspect-ratio: 16 / 9;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%), linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
     -webkit-mask-composite: source-in;
             mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%), linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
