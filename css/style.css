@@ -2802,3 +2802,6 @@ footer::before {
             mask-composite: intersect;
   }
 }
+/* Mitte: Kopfbereich breit genug für das Logo, Hook-Tafel mittig */
+.hero-content { max-width: min(900px, 94vw); }
+.hero-hook { margin-left: auto; margin-right: auto; }
