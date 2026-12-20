@@ -1,7 +1,9 @@
+# Hinweis: GitHub Pages liest diese Datei nicht. Die Regeln stehen als <meta> in den Seiten.
+# Bleibt für den Fall, dass die Seite später hinter Cloudflare oder Netlify liegt.
 /*
-  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://*.brevo.com https://*.sendinblue.com https://*.sibforms.com; form-action 'self' https://*.brevo.com https://*.sendinblue.com https://*.sibforms.com; frame-src https://www.youtube-nocookie.com; media-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://*.sibforms.com; form-action 'self' https://*.sibforms.com; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests; frame-ancestors 'none'

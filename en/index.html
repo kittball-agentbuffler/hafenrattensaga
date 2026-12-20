@@ -2,12 +2,15 @@
 <html lang="en" data-pfad="../">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://*.sibforms.com; form-action 'self' https://*.sibforms.com; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Harbour Rats of Tharvos</title>
   <meta name="description" content="In the harbour quarter of Tharvos, a guild of thieves rules: the Harbour Rats. Dark adventure fantasy for ages 12 and up. Book 1 coming 2027." />
   <meta property="og:title" content="The Harbour Rats Saga" />
   <meta property="og:description" content="The adventures of Yara &amp; Tovi – dark fantasy from the docks of Tharvos." />
-  <meta property="og:image" content="https://hafenratten.de/og-image.jpg" />
+  <meta property="og:image" content="https://hafenratten.de/og-tharvos.jpg" />
+  <meta property="og:image:alt" content="The Harbour Rats Saga: the wreck city of Tharvos at night, gobbos and humans around a campfire" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://hafenratten.de/en/" />
@@ -24,11 +27,8 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../css/style.css?v=25" />
+  <link rel="stylesheet" href="../css/style.css?v=55" />
 
   <script type="application/ld+json">
   {
@@ -74,10 +74,10 @@
     <ul class="nav-links">
       <li><a href="#hoeren">Listen</a></li>
       <li><a href="#welt">World</a></li>
-      <li><a href="#spiel">Game</a></li>
       <li><a href="#figuren">Characters</a></li>
+      <li><a href="#spiel">Game</a></li>
       <li><a href="#buch">Book</a></li>
-      <li><a href="#newsletter">Scouts</a></li>
+      <li><a class="nav-spaeher" href="#newsletter">Scouts</a></li>
     </ul>
     <button class="hafen-ton" type="button" aria-pressed="false" aria-label="Turn on harbour sounds">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path class="welle welle-1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="welle welle-2" d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
@@ -112,9 +112,16 @@
       </div>
       <a class="hero-scroll" href="#einleitung" aria-hidden="true">&#8964; Onward</a>
       </div>
-      <p class="hero-body" id="einleitung">
-        The siblings Yara and Tovi are orphans who have only ever been able to rely on each other. When they arrive in Tharvos, barefoot and empty-handed, Yara is the first back on her feet, thinking for two and keeping her brother moving. Tovi follows her, slower, quieter, with hands that sometimes tremble even though it isn't cold.<br><br>
-        In the alleys of the Lower Town they learn fast: whoever stands still gets noticed. Whoever gets noticed disappears. Together they fight their way through the trials of the Harbour Rats, through hunger, betrayal and a city that has no place for children like them.<br><br>
+      <!-- Flug über Tharvos: breites Kinoband direkt unter dem Startbild, spielt stumm, solange es zu sehen ist -->
+      <div class="kino-band">
+        <video class="flug-video" muted loop playsinline preload="none" poster="../assets/img/stadtflug-start.jpg" aria-label="Flight over Tharvos at dusk: from the wide harbour across the lower town, past the city wall and the villas to the black cathedral">
+            <source src="../assets/video/tharvos-stadtflug-720.mp4" type="video/mp4" media="(max-width: 899px)">
+            <source src="../assets/video/tharvos-stadtflug-1080.mp4" type="video/mp4">
+          </video>
+        <p class="kino-titel" aria-hidden="true">A flight over Tharvos</p>
+      </div>
+      <p class="hero-body hero-hook" id="einleitung">
+        Yara and Tovi arrive in Tharvos barefoot, with nothing but each other.<br>
         What they don't suspect: Tharvos didn't wash them ashore by chance.
       </p>
       <a class="hero-cta" href="#hoeren">&rarr; Enter the world</a>
@@ -124,20 +131,70 @@
   <!-- SEHEN & HÖREN -->
   <section id="hoeren">
     <div class="section-inner">
-      <span class="section-label">From the guild archive</span>
+      <span class="section-label">Audio drama · Book 1</span>
       <div class="ornament" aria-hidden="true"><span></span></div>
-      <h2 class="section-title">Watch &amp; Listen</h2>
+      <h2 class="section-title">The Audio Drama</h2>
 
-      <!-- Flug über Tharvos: stumme Schleife, lädt erst, wenn der Abschnitt in Sicht kommt -->
-      <figure class="flug-block reveal">
-        <div class="flug-rahmen">
-          <video class="flug-video" muted loop playsinline preload="none" poster="../assets/img/flug-poster.jpg?v=2" aria-label="Flight over Tharvos: from the Rust Cliffs across the harbour, looking up to the cathedral and the palace">
-            <source src="../assets/video/flug-ueber-tharvos.mp4?v=2" type="video/mp4">
-          </video>
-        </div>
-        <figcaption class="flug-text">A flight over Tharvos · <a href="https://www.youtube.com/watch?v=CMFE63MIDLk" target="_blank" rel="noopener">Watch the book trailer on YouTube</a></figcaption>
-      </figure>
-
+      <p class="welt-intro hoerspiel-intro reveal">Book 1 as an audio drama in German, with many voices, music and the sounds of the harbour. Episode 1 is free to hear right here.</p>
+      <ol class="folgen reveal">
+          <li class="folge-karte folge-eins">
+            <div class="folge-kopf">
+              <span class="folge-nr">Episode 1</span>
+              <span class="folge-titel">Der Riss am Himmel</span>
+              <span class="folge-dauer">Audio drama in 3 parts · 33 min (in German)</span>
+            </div>
+            <ol class="folge-teile">
+              <li class="teil-karte">
+                <img src="../assets/img/hoerspiel/f1-teil-1.webp" alt="The red tear above a forest clearing" width="800" height="500" loading="lazy">
+                <div class="teil-text">
+                  <span class="folge-nr">Part 1 · 10 min</span>
+                  <span class="folge-titel">Der Riss am Himmel</span>
+                  <span class="folge-dauer">A frost night, a clearing, a tear in the sky.</span>
+                  <button class="folge-knopf" type="button" data-folge1-teil="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen</button>
+                </div>
+              </li>
+              <li class="teil-karte">
+                <img src="../assets/img/hoerspiel/f1-teil-2.webp" alt="Wülle, a gobbo woman from the Rust Cliffs, holding a child" width="800" height="500" loading="lazy">
+                <div class="teil-text">
+                  <span class="folge-nr">Part 2 · 13 min</span>
+                  <span class="folge-titel">Still sein</span>
+                  <span class="folge-dauer">Wülle hides the children, and a guard is standing right in front of them.</span>
+                  <button class="folge-knopf" type="button" data-folge1-teil="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen</button>
+                </div>
+              </li>
+              <li class="teil-karte">
+                <img src="../assets/img/hoerspiel/f1-teil-3.webp" alt="Yara and Tovi running through the alleys" width="800" height="500" loading="lazy">
+                <div class="teil-text">
+                  <span class="folge-nr">Part 3 · 10 min</span>
+                  <span class="folge-titel">Der Weg zur Gilde</span>
+                  <span class="folge-dauer">Bruppo, the gobbos and the way to the guild.</span>
+                  <button class="folge-knopf" type="button" data-folge1-teil="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen</button>
+                </div>
+              </li>
+            </ol>
+          </li>
+          <li class="folge-karte folge-bild">
+            <img src="../assets/img/hoerspiel/folge-2.webp" alt="Grymm above the rooftops" width="800" height="500" loading="lazy">
+            <span class="folge-nr">Episode 2</span>
+            <span class="folge-titel">Der Schwitz</span>
+            <span class="folge-dauer">28 min</span>
+            <span class="folge-stand">In January</span>
+          </li>
+          <li class="folge-karte folge-bild">
+            <img src="../assets/img/hoerspiel/folge-3.webp" alt="Brom, the king of thieves" width="800" height="500" loading="lazy">
+            <span class="folge-nr">Episode 3</span>
+            <span class="folge-titel">Der Schattenkreis</span>
+            <span class="folge-dauer">39 min</span>
+            <span class="folge-stand">In January</span>
+          </li>
+          <li class="folge-karte folge-bild folge-spaeher">
+            <img src="../assets/img/hoerspiel/folge-4.webp" alt="A locked, iron-bound door in a harbour alley, light shining through the cracks" width="800" height="500" loading="lazy">
+            <span class="folge-nr">From episode 4</span>
+            <span class="folge-titel">Scouts hear it first</span>
+            <span class="folge-dauer">Sign up and you will be the first to know when the story continues.</span>
+            <a class="folge-knopf" href="#newsletter">Become a scout</a>
+          </li>
+      </ol>
       <div class="divider-ornament" aria-hidden="true">&#9670; &#9670; &#9670;</div>
 
       <!-- Stimmen aus Tharvos: Player werden aus dem STIMMEN-Array in main.js gerendert -->
@@ -163,6 +220,7 @@
         A city that never sleeps, never forgets and never forgives.
       </p>
 
+
       <div class="location-grid">
 
         <div class="location-card reveal">
@@ -182,7 +240,7 @@
         </div>
 
         <div class="location-card reveal">
-          <img src="../assets/img/palast.jpg" alt="The golden palace of Tharvos" loading="lazy" data-lightbox />
+          <img src="../assets/img/palast.jpg?v=3" alt="The golden palace of Tharvos" loading="lazy" data-lightbox />
           <div class="location-info">
             <span class="location-name">The Palace</span>
             <p class="location-desc">Golden domes above the cliff. From below you see the splendour. What you don't see, you pay for anyway.</p>
@@ -190,7 +248,7 @@
         </div>
 
         <div class="location-card reveal">
-          <img src="../assets/img/rostklippen.jpg" alt="The Rust Cliffs" loading="lazy" data-lightbox />
+          <img src="../assets/img/rostklippen.jpg?v=2" alt="The Rust Cliffs" loading="lazy" data-lightbox />
           <div class="location-info">
             <span class="location-name">The Rust Cliffs</span>
             <p class="location-desc">The smell of iron, smoke and the cries of traders. Whoever has no place anywhere else lives here.</p>
@@ -205,14 +263,14 @@
         <div class="karte-group reveal">
           <div class="karte-heading">Tharvos, grandmother of all cities</div>
           <div class="karte-wrap" data-lightbox>
-            <img src="../assets/img/stadtkarte.jpg" alt="City map of Tharvos" loading="lazy" />
-            <span class="karte-label">&#9670; Tharvos &#9670;</span>
+            <img src="../assets/img/stadtkarte-tharvos.webp?v=9" alt="City map of Tharvos: the palace on the rock, the black cathedral, the lower town on the shore and the harbour" width="1800" height="1350" loading="lazy" />
+            <span class="karte-label">Tharvos</span>
           </div>
         </div>
         <div class="karte-group reveal">
           <div class="karte-heading">Velar, the known world-disc</div>
           <div class="karte-wrap" data-lightbox>
-            <img src="../assets/img/weltkarte.jpg" alt="World map of Velar" loading="lazy" />
+            <img src="../assets/img/weltkarte-velmaris.webp" alt="World map: Velmaris, the Silver Sea and Asharu" width="1600" height="1680" loading="lazy" />
             <span class="karte-label">&#9670; Velar &#9670;</span>
           </div>
         </div>
@@ -221,38 +279,20 @@
     </div>
   </section>
 
-  <!-- DAS SPIEL -->
-  <section id="spiel">
-    <div class="section-inner">
-      <span class="section-label">The game of the saga</span>
-      <div class="ornament" aria-hidden="true"><span></span></div>
-      <h2 class="section-title">The Card Game</h2>
-
-      <p class="spiel-intro">
-        You can also play Tharvos: a card game with more than 170 cards, seven factions and several campaigns.
-        Roam the alleys, the harbour and the Rust Cliffs with the Harbour Rats and unlock the characters from the book one by one.
-      </p>
-
-      <div class="spiel-bilder">
-        <img class="reveal" src="../assets/img/spiel-start-en.webp" width="1200" height="675" alt="Start screen of the card game with Campaign, Lendo's Journey, The Gate of Iskara and Free Play" loading="lazy" data-lightbox />
-        <img class="reveal" src="../assets/img/spiel-kampagne-en.webp" width="1200" height="675" alt="Campaign map of Tharvos with the chapters of the story" loading="lazy" data-lightbox />
-        <img class="reveal" src="../assets/img/spiel-brett-en.webp" width="1200" height="675" alt="Game board: Grymm against Sorath at the wooden table" loading="lazy" data-lightbox />
-      </div>
-
-      <div class="spiel-aktion">
-        <a class="btn" href="../spiel/">Play in your browser</a>
-        <p class="spiel-hinweis">Runs right in your browser, no sign-up. In English and German.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FIGUREN: HELDEN -->
+  <!-- FIGUREN -->
   <section id="figuren">
     <div class="section-inner">
       <span class="section-label">Guild archive</span>
       <div class="ornament" aria-hidden="true"><span></span></div>
-      <h2 class="section-title">Our Heroes</h2>
+      <h2 class="section-title">The Characters</h2>
 
+      <div class="reiter-leiste" role="tablist" aria-label="Character groups">
+        <button class="reiter" type="button" role="tab" id="reiter-helden" aria-controls="tafel-helden" aria-selected="true">Our Heroes</button>
+        <button class="reiter" type="button" role="tab" id="reiter-verborgene" aria-controls="tafel-verborgene" aria-selected="false" tabindex="-1">Hidden Agendas</button>
+        <button class="reiter" type="button" role="tab" id="reiter-gegner" aria-controls="tafel-gegner" aria-selected="false" tabindex="-1">Foes and Villains</button>
+      </div>
+
+      <div class="reiter-tafel reiter-tafel-helden" id="tafel-helden" role="tabpanel" aria-labelledby="reiter-helden">
       <div class="char-grid">
 
         <div class="char-card reveal">
@@ -328,16 +368,9 @@
         </div>
 
       </div><!-- /char-grid -->
-    </div>
-  </section>
+      </div>
 
-  <!-- VERBORGENE ABSICHTEN -->
-  <section id="verborgene">
-    <div class="section-inner">
-      <span class="section-label">Caught between sides</span>
-      <div class="ornament" aria-hidden="true"><span></span></div>
-      <h2 class="section-title">Hidden Agendas</h2>
-
+      <div class="reiter-tafel reiter-tafel-verborgene" id="tafel-verborgene" role="tabpanel" aria-labelledby="reiter-verborgene" hidden>
       <div class="char-grid">
 
         <div class="char-card reveal">
@@ -376,17 +409,46 @@
           </div>
         </div>
 
+        <div class="char-card reveal">
+          <img src="../assets/img/wuelle.webp" alt="Wülle, Granny Gobbo of the Rust Cliffs" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Wülle</div>
+            <div class="char-role">Granny Gobbo of the Rust Cliffs</div>
+            <div class="char-quote">“Gobbos never see anything,” she says. Yet she always knows where to hide.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal">
+          <img src="../assets/img/kryk.webp" alt="Kryk, Dark elf, master of the workshop" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Kryk</div>
+            <div class="char-role">Dark elf, master of the workshop</div>
+            <div class="char-quote">He has not left his workshop in years. They say he has forgotten what the sky looks like.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal">
+          <img src="../assets/img/sterndeuterin.webp" alt="The Star Diviner, Star diviner of Samur" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">The Star Diviner</div>
+            <div class="char-role">Star diviner of Samur</div>
+            <div class="char-quote">She reads in the stars what you hold in your hand. Whom she serves, she tells no one.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal">
+          <img src="../assets/img/verhuellter.webp" alt="One of the Veiled, From deep beneath the Frost Teeth" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">One of the Veiled</div>
+            <div class="char-role">From deep beneath the Frost Teeth</div>
+            <div class="char-quote">Ancient, silent and on no one’s side. What the Veiled know, they keep to themselves. For now.</div>
+          </div>
+        </div>
+
       </div>
-    </div>
-  </section>
+      </div>
 
-  <!-- ANTAGONISTEN -->
-  <section id="antagonisten">
-    <div class="section-inner">
-      <span class="section-label">Who to avoid</span>
-      <div class="ornament" aria-hidden="true"><span></span></div>
-      <h2 class="section-title">Foes and Villains</h2>
-
+      <div class="reiter-tafel reiter-tafel-gegner" id="tafel-gegner" role="tabpanel" aria-labelledby="reiter-gegner" hidden>
       <div class="antag-grid">
 
         <div class="antag-card reveal">
@@ -408,10 +470,10 @@
         </div>
 
         <div class="antag-card reveal">
-          <img src="../assets/img/lysara.jpg" alt="Lysara Varanth, warlord of Dornburg" loading="lazy" data-lightbox />
+          <img src="../assets/img/lysara.jpg" alt="Lysara Varanth, warlord of Dorngard" loading="lazy" data-lightbox />
           <div class="antag-info">
             <div class="antag-name">Lysara Varanth</div>
-            <div class="antag-tag">Warlord of Dornburg</div>
+            <div class="antag-tag">Warlord of Dorngard</div>
             <p class="antag-desc">She is Sorath's right hand and always carries a sharp blade.</p>
           </div>
         </div>
@@ -425,13 +487,135 @@
           </div>
         </div>
 
+        <div class="antag-card reveal">
+          <img src="../assets/img/harren.webp" alt="Captain Harren, Captain of the City Watch" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Captain Harren</div>
+            <div class="antag-tag">Captain of the City Watch</div>
+            <p class="antag-desc">He doesn’t smile, he calculates. He collects faces until he sees the pattern.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal">
+          <img src="../assets/img/soeldnerfuehrerin.webp" alt="The Mercenary Captain, Mercenary captain from Zahrun" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">The Mercenary Captain</div>
+            <div class="antag-tag">Mercenary captain from Zahrun</div>
+            <p class="antag-desc">She sells her blades to anyone who pays. She never asks what for, only how much.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal">
+          <img src="../assets/img/kriegsmutter.webp" alt="The War Mother, Warlord from the far south" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">The War Mother</div>
+            <div class="antag-tag">Warlord from the far south</div>
+            <p class="antag-desc">Her armour is as hard as stone. Where she marches, a whole people follows.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal">
+          <img src="../assets/img/aldara.webp" alt="Sister Aldara, Leads the Order’s novices" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Sister Aldara</div>
+            <div class="antag-tag">Leads the Order’s novices</div>
+            <p class="antag-desc">She tolerates no wonder. Joy in the world, to her, is the first step towards sin.</p>
+          </div>
+        </div>
+
       </div>
 
       <div class="antag-teaser reveal">
         <p class="antag-hint">More will be revealed when the time is right.</p>
         <p class="antag-teaser-release">Book 1 coming 2027</p>
       </div>
+      </div>
 
+    </div>
+  </section>
+
+  <!-- DAS SPIEL -->
+  <section id="spiel">
+    <div class="section-inner">
+      <span class="section-label">The game of the saga</span>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <h2 class="section-title">The Card Game</h2>
+
+      <p class="spiel-intro">
+        You can also play Tharvos: a card game with more than 170 cards, seven factions and several campaigns.
+        Roam the alleys, the harbour and the Rust Cliffs with the Harbour Rats and unlock the characters from the book one by one.
+      </p>
+
+      <div class="spiel-bilder">
+        <img class="reveal" src="../assets/img/spiel-start-en.webp" width="1200" height="675" alt="Start screen of the card game with Campaign, Lendo's Journey, The Gate of Iskara and Free Play" loading="lazy" data-lightbox />
+        <img class="reveal" src="../assets/img/spiel-kampagne-en.webp" width="1200" height="675" alt="Campaign map of Tharvos with the chapters of the story" loading="lazy" data-lightbox />
+        <img class="reveal" src="../assets/img/spiel-brett-en.webp" width="1200" height="675" alt="Game board: Grymm against Sorath at the wooden table" loading="lazy" data-lightbox />
+      </div>
+
+      <div class="spiel-aktion">
+        <a class="btn" href="../spiel/">Play in your browser</a>
+        <p class="spiel-hinweis">Runs right in your browser, no sign-up. In English and German.</p>
+      </div>
+    </div>
+  </section>
+
+  
+
+  
+
+  <!-- BUCH -->
+  <section id="buch">
+    <div class="section-inner">
+      <span class="section-label">The Harbour Rats Saga</span>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+
+      <div class="buch-inner">
+
+        <div class="buch-cover reveal">
+          <img src="../assets/img/buchcover.jpg" alt="Book with candle" loading="lazy" />
+        </div>
+
+        <div class="buch-text reveal">
+          <h2>The Harbour Rats of Tharvos</h2>
+          <div class="buch-subtitle">Book 1 of the Harbour Rats Saga</div>
+          <div class="buch-fakten">Manuscript complete · 26 chapters · about 69,000 words (in German)</div>
+          <div class="buch-verlage">Publishers and agents: manuscript on request, <a href="mailto:tube@kittball.com?subject=Manuscript%20Die%20Hafenratten%20von%20Tharvos">tube@kittball.com</a></div>
+
+          <p class="buch-klappentext">
+            Tovi is new to the guild. New to Tharvos. And at the very top of a list he didn't know existed.<br><br>
+            Lately he has been hearing a voice in his head. Old. Powerful. And outrageously cheeky.
+          </p>
+
+          <span class="release-badge">Coming 2027</span>
+          <a class="btn" href="#newsletter">Become a scout</a>
+        </div>
+
+      </div>
+      <details class="leseprobe reveal">
+        <summary class="btn leseprobe-knopf">Read a sample (German original)</summary>
+        <div class="leseprobe-text" lang="de" aria-label="Sample from chapter 1">
+            <p class="leseprobe-hinweis">The novel is written in German. These are its first pages in the original.</p>
+            <h3 class="leseprobe-kapitel">Kapitel 1 · Der Traum</h3>
+            <p>Das nasse Pflaster verschwand hinter Tovi, Stein um Stein, als räume jemand den Weg wieder weg. Er rannte barfuß durch den Nebel, und vor ihm lief das Mädchen. Ihr rotblondes Haar leuchtete in der falschen Helligkeit des Traums, kupfern und golden, und der Boden unter ihr drohte bei jedem Schritt nachzugeben und wagte es nie.</p>
+            <p>Tovi streckte die Hand aus. Er wollte rufen, sie warnen. Die Luft ließ keinen Ton hindurch.</p>
+            <p>Ein letzter Schritt, dann riss der Boden auf. Zwischen ihnen klaffte ein Abgrund, und aus der Tiefe stieg Rauch, langsam und zäh, wie etwas, das Hunger hat.</p>
+            <p>Das Mädchen drehte sich um. Ihre Augen fanden seine.</p>
+            <p>Dann fiel sie.</p>
+            <p>„Tovi! Wach auf! Jetzt sofort!“</p>
+            <p>Tovi riss die Augen auf und atmete zu schnell, während über ihm das Gesicht seiner Schwester auftauchte, zerzaust und ein kleines bisschen genervt. Seine Hängematte schwankte noch, unter dem dunklen, fleckigen Eisen des alten Beiboots, in dem sie schliefen.</p>
+            <p>„Na endlich“, murmelte sie. „Du hast wieder gezappelt und um dich geschlagen. War’s wieder das geheimnisvolle Mädchen?“</p>
+            <p>Tovi setzte sich auf und blinzelte benommen. „Ja … diesmal ist sie gefallen.“</p>
+            <p>Yara warf ihm sein Hemd zu. „Gut. Vom Fallen verstehst du ja schon was. Zeig ihnen heute das Fliegen.“</p>
+            <p>Sie war längst fertig angezogen, das lange dunkle Haar achtlos aus dem Gesicht gestrichen, und ihre warmbraunen Augen schienen immer einen halben Gedanken schneller zu sein als der Rest der Welt. Eine schmale Narbe teilte ihre rechte Augenbraue. Die Lederrüstung der Hafenratten, abgewetzt und vielfach geflickt, mit dem hohen Kragen, der den Hals schützte, trug sie, seit sie ihre Prüfung bestanden hatte, und behandelte sie wie ihren größten Schatz.</p>
+            <p>Vor zwei Jahren hatte der Schmuggler Panjim Faro sie im Laderaum seines Schiffs nach Tharvos gebracht, fast drei Wochen lang, die Tage über versteckt in einer Kiste, zwei Geschwister ohne Eltern, nach denen in ihrem Fischerdorf niemand mehr fragte. Tovi wusste bis heute nicht, warum ausgerechnet sie. Seitdem lebten sie in den Rostklippen, und er hatte Botengänge gemacht und Nachrichten von einem Ende der Klippen zum anderen getragen, bis er jeden Winkel kannte und jede lose Platte, unter der man Dinge verstecken konnte.</p>
+            <p>Nur die eigentliche Prüfung hatte er vor sich hergeschoben, und das lag nicht an Grymm, dem kahlköpfigen Ausbilder der Hafenratten. Derselbe Mann, der ihnen damals am Dock entgegengetreten war und seitdem über jedes Kind der Gilde wachte, hätte ihn längst antreten lassen. Es lag an Tovi selbst, denn bei der Prüfung gab es nur zwei Möglichkeiten: bestehen oder versagen. Wer versagte, wartete ein ganzes Jahr auf den nächsten Versuch. Ein ganzes Jahr ohne die Gilde.</p>
+            <p>Yara hatte vor einem Jahr bestanden, und seitdem war sie eine Hafenratte, während Tovi der Junge blieb, den die Hafenratte beschützte. Manchmal fragte er sich, ob das für immer so bleiben würde.</p>
+            <p>Er hatte das Warten satt. Heute, sagte er sich, war der Tag, an dem er damit aufhörte.</p>
+            <p>„Grymm ruft zur Prüfung“, sagte Yara.</p>
+            <p>Tovi antwortete nicht. Er freute sich und wollte im selben Moment, dass der Morgen noch gar nicht angefangen hätte, und auf einmal war das Beiboot zu klein für alles, was in ihm losging.</p>
+            <p class="leseprobe-ende" lang="en">The story continues in the book. Scouts are the first to hear when it comes out.</p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -464,36 +648,6 @@
     </div>
   </section>
 
-  <!-- BUCH -->
-  <section id="buch">
-    <div class="section-inner">
-      <span class="section-label">The Harbour Rats Saga</span>
-      <div class="ornament" aria-hidden="true"><span></span></div>
-
-      <div class="buch-inner">
-
-        <div class="buch-cover reveal">
-          <img src="../assets/img/buchcover.jpg" alt="Book with candle" loading="lazy" />
-        </div>
-
-        <div class="buch-text reveal">
-          <h2>The Harbour Rats of Tharvos</h2>
-          <div class="buch-subtitle">Book 1 of the Harbour Rats Saga</div>
-          <div class="buch-not-cover">(No, this won't be the cover)</div>
-
-          <p class="buch-klappentext">
-            Tovi is new to the guild. New to Tharvos. And at the very top of a list he didn't know existed.<br><br>
-            Lately he has been hearing a voice in his head. Old. Powerful. And outrageously cheeky.
-          </p>
-
-          <span class="release-badge">Coming 2027</span>
-          <a class="btn" href="#newsletter">Become a scout</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
   <!-- NEWSLETTER -->
   <section id="newsletter">
     <div class="section-inner">
@@ -502,6 +656,16 @@
         Sign up to learn important secrets about Tharvos
         and what comes next in the Harbour Rats Saga.
       </p>
+
+      <aside id="eltern" class="eltern reveal" aria-label="For parents">
+        <h3 class="eltern-titel">For parents</h3>
+        <ul class="eltern-liste">
+          <li><strong>From 12</strong> written for readers aged 12 and up, made for listening together.</li>
+          <li><strong>About 30 minutes</strong> per episode, just right for an evening.</li>
+          <li><strong>Dark, with heart</strong> It is about friendship, courage and who stands by you.</li>
+          <li><strong>No ads</strong> no tracking, no accounts, not even in the card game.</li>
+        </ul>
+      </aside>
 
       <form id="spaeher-form" class="newsletter-form" method="POST" action="">
         <label class="sr-only" for="spaeher-email">Email address</label>
@@ -518,9 +682,10 @@
         <input type="hidden" name="locale" value="de">
         <input type="hidden" name="html_type" value="simple">
 
+        <label class="spaeher-alter"><input type="checkbox" id="spaeher-alter" required> I am at least 16, or I am entering my parent's address.</label>
         <button type="submit" class="btn btn-solid">Become a scout</button>
       </form>
-      <p class="newsletter-small">No spam. Only news from Tharvos.
+      <p class="newsletter-small">Parents and anyone aged 16 or over can sign up here. No spam. Only news from Tharvos.
       Unsubscribe at any time. The newsletter is in German for now.</p>
       <p id="form-status" role="status" aria-live="polite"></p>
     </div>
@@ -545,7 +710,9 @@
         <span>YouTube</span>
       </a>
     </div>
+    <p class="footer-kontakt">Publishers, partners and press: <a href="mailto:tube@kittball.com">tube@kittball.com</a></p>
     <p class="footer-legal">
+      <a href="#eltern">For parents</a> &middot;
       &copy; 2026 Hafenrattensaga &middot;
       <a href="../impressum.html" hreflang="de">Legal notice</a> &middot;
       <a href="../datenschutz.html" hreflang="de">Privacy</a>
@@ -558,7 +725,7 @@
     <img id="lb-img" src="" alt="" />
   </div>
 
-  <script src="../js/main.js?v=23" defer></script>
+  <script src="../js/main.js?v=36" defer></script>
 
 </body>
 </html>

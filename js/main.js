@@ -7,7 +7,11 @@
 const BREVO_ACTION_URL = 'https://7e61d3b0.sibforms.com/serve/MUIFACzP8GKvJzt28IOyH12Ym_BeWZ-MrHSj2kNUgw9XTpftoc1W8kZKSoIQjBheT4_MKnrtdWARZ09LNd7bQ6R0mMcLEkyp-D9jXdhV5uAy56PoKIEnDxGIfwy_wtF7BsVvVe6mVw_eCJVfNwU6a_4r1vVgU1-5jUbbue_jjOs8o0omU2tIKjxQ-TgCwd6_9DuQ_u2mw2OEBCTyLg==';
 
 /* Im Hero läuft Folge 1 des Hörspiels. Mit an: false spielt das Siegel wieder die alte Hörprobe aus dem Hörbuch. */
-const FOLGE1 = { an: true, datei: 'assets/audio/folge-01-der-riss-am-himmel.mp3' };
+const FOLGE1 = { an: true, teile: [
+  { titel: 'Der Riss am Himmel', datei: 'assets/audio/folge-01-teil-1.mp3' },
+  { titel: 'Still sein', datei: 'assets/audio/folge-01-teil-2.mp3' },
+  { titel: 'Der Weg zur Gilde', datei: 'assets/audio/folge-01-teil-3.mp3' },
+] };
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -600,12 +604,17 @@ if (hafenKnopf) {
 }
 
 /* --- Stadtkarte zum Erkunden: Messing-Nadeln öffnen das passende Ort-Bild --- */
-/* Lage als Anteil der ganzen Karte (stadtkarte.jpg, 669 x 1200), Reihenfolge wie die Ort-Karten */
+/* Lage als Anteil der ganzen Karte (stadtkarte-tharvos.webp, 4:3), Reihenfolge wie die Ort-Karten */
 const KARTEN_NADELN = [
-  { ort: 0, x: 0.47, y: 0.60 },  // Der Hafen: Docks und Piers
-  { ort: 1, x: 0.44, y: 0.47 },  // Die Gassen: Unterstadt unterhalb der Mauer
-  { ort: 2, x: 0.59, y: 0.13 },  // Der Palast: oben auf dem Stadthügel
-  { ort: 3, x: 0.56, y: 0.80 },  // Die Rostklippen: Wracks im Wasser am Hafen
+  { ort: 0, x: 0.289, y: 0.807 },  // Der Hafen: Stege links unten
+  { ort: 1, x: 0.421, y: 0.579 },  // Die Gassen: mitten in der Unterstadt
+  { ort: 2, x: 0.524, y: 0.075 },  // Der Palast: oben auf dem Hügel
+  { ort: 3, x: 0.829, y: 0.798 },  // Die Rostklippen: die Wracks im Wasser
+  // Der Dom hat keine eigene Ort-Karte, darum stehen Name, Text und Bild hier
+  { x: 0.441, y: 0.263, bild: 'assets/img/dom.webp',
+    name: 'Der Dom', nameEn: 'The Cathedral',
+    text: 'Schwarzer Stein über der Unterstadt. Auf dem höchsten Turm brennt ein Feuer, das nachts bis zum Hafen leuchtet.',
+    textEn: 'Black stone above the lower town. On its highest tower burns a fire that can be seen from the harbour at night.' },
 ];
 
 const stadtkarteImg = document.querySelector('.karte-wrap img[src*="stadtkarte"]');
@@ -626,9 +635,9 @@ if (stadtkarteImg && ortKarten.length) {
   }
 
   KARTEN_NADELN.forEach((n, i) => {
-    const karte = ortKarten[n.ort];
-    if (!karte) return;
-    const name = karte.querySelector('.location-name').textContent;
+    const karte = typeof n.ort === 'number' ? ortKarten[n.ort] : null;
+    if (!karte && !n.name) return;
+    const name = karte ? karte.querySelector('.location-name').textContent : (EN ? n.nameEn : n.name);
     const nadel = el('button', 'karten-nadel');
     nadel.type = 'button';
     nadel.style.left = (n.x * 100) + '%';
@@ -639,7 +648,7 @@ if (stadtkarteImg && ortKarten.length) {
     nadel.addEventListener('click', e => {
       e.stopPropagation();
       if (offen === i) { schliesse(); return; }
-      const bild = karte.querySelector('img');
+      const bild = karte ? karte.querySelector('img') : { src: PFAD + n.bild, alt: name };
       zettel.replaceChildren();
       const zu = el('button', 'ort-zettel-zu', '\u00d7');
       zu.type = 'button';
@@ -648,7 +657,8 @@ if (stadtkarteImg && ortKarten.length) {
       const img = el('img');
       img.src = bild.src;
       img.alt = bild.alt;
-      zettel.append(zu, img, el('span', 'location-name', name), el('p', 'location-desc', karte.querySelector('.location-desc').textContent));
+      const text = karte ? karte.querySelector('.location-desc').textContent : (EN ? n.textEn : n.text);
+      zettel.append(zu, img, el('span', 'location-name', name), el('p', 'location-desc', text));
       zettel.setAttribute('aria-label', name);
       zettel.classList.toggle('oben', n.y > 0.5);
       zettel.hidden = false;
@@ -737,7 +747,7 @@ if (hpKnopf) {
     const titel = hpKnopf.querySelector('.hoerprobe-titel');
     const sub = hpKnopf.querySelector('.hoerprobe-sub');
     if (titel) titel.textContent = EN ? 'Episode 1' : 'Folge 1 hören';
-    if (sub) sub.textContent = EN ? 'The Tear in the Sky · audio drama in German, 33 min' : 'Der Riss am Himmel · Hörspiel, 33 Min.';
+    if (sub) sub.textContent = EN ? 'Der Riss am Himmel · audio drama in 3 parts' : 'Der Riss am Himmel · Hörspiel in 3 Teilen';
     hpKnopf.setAttribute('aria-label', T.hoerprobeAn);
   }
   let zeile = -1, actx = null, analyser = null, daten = null, schleife = null, pegel = 0;
@@ -787,8 +797,28 @@ if (hpKnopf) {
     schleife = requestAnimationFrame(flackere);
   }
 
+  // Folge 1 in drei Teilen: welcher Teil gerade geladen ist
+  let teil = 0;
+  const teilText = i => (EN ? 'Part ' : 'Teil ') + (i + 1) + (EN ? ' of ' : ' von ') + FOLGE1.teile.length + ' · ' + FOLGE1.teile[i].titel;
+  function ladeTeil(i) {
+    teil = i;
+    hp.src = PFAD + FOLGE1.teile[i].datei;
+    const sub = hpKnopf.querySelector('.hoerprobe-sub');
+    if (sub) sub.textContent = teilText(i);
+    ring.style.strokeDashoffset = UMFANG;
+    window.dispatchEvent(new CustomEvent('folge1-teil', { detail: i }));
+  }
+  async function spieleTeil(i) {
+    if (!FOLGE1.an) return;
+    if (i !== teil || !hp.src) ladeTeil(i);
+    starteAnalyse();
+    if (actx && actx.state === 'suspended') await actx.resume();
+    hp.play();
+  }
+  window.addEventListener('folge1-spiele', e => spieleTeil(e.detail));
+
   hpKnopf.addEventListener('click', async () => {
-    if (!hp.src) hp.src = PFAD + (FOLGE1.an ? FOLGE1.datei : 'assets/audio/hoerprobe-band1.mp3');
+    if (!hp.src) { if (FOLGE1.an) ladeTeil(0); else hp.src = PFAD + 'assets/audio/hoerprobe-band1.mp3'; }
     starteAnalyse();
     if (actx && actx.state === 'suspended') await actx.resume();
     if (hp.paused) hp.play(); else hp.pause();
@@ -869,14 +899,15 @@ if (hpKnopf) {
     const lKnopf = el('button', 'hoer-leiste-knopf');
     lKnopf.type = 'button';
     lKnopf.appendChild(svgIcon(ICON_PLAY));
-    const lTitel = el('span', 'hoer-leiste-titel', EN ? 'Episode 1 · The Tear in the Sky' : 'Folge 1 · Der Riss am Himmel');
+    const lTitel = el('span', 'hoer-leiste-titel', (EN ? 'Episode 1 · ' : 'Folge 1 · ') + teilText(0));
+    window.addEventListener('folge1-teil', e => { lTitel.textContent = (EN ? 'Episode 1 · ' : 'Folge 1 · ') + teilText(e.detail); });
     leiste.append(lKnopf, lTitel, ...steuerTeile());
     document.body.appendChild(leiste);
     const lSymbol = lKnopf.querySelector('path');
     lKnopf.addEventListener('click', () => hpKnopf.click());
 
     let siegelSichtbar = true, begonnen = false;
-    const pruefe = () => { leiste.hidden = !(begonnen && !siegelSichtbar); };
+    const pruefe = () => { leiste.hidden = !(leiste.classList.contains('zu-ende') || (begonnen && !siegelSichtbar)); };
     new IntersectionObserver(e => { siegelSichtbar = e[0].isIntersecting; pruefe(); }).observe(hpKnopf);
 
     const zeigeLeiste = () => {
@@ -886,7 +917,42 @@ if (hpKnopf) {
     };
     hp.addEventListener('play', () => { begonnen = true; if (hpBox) hpBox.classList.add('offen'); pruefe(); zeigeLeiste(); });
     hp.addEventListener('pause', zeigeLeiste);
-    hp.addEventListener('ended', () => { begonnen = false; pruefe(); zeigeLauf(0); zeigeZeit(0); });
+    // Ende eines Teils: weiter mit dem nächsten Teil; nach dem letzten Teil zum Späher
+    const ende = el('div', 'hoer-leiste-ende');
+    const endeText = el('span', 'hoer-leiste-ende-text');
+    const weiterKnopf = el('button', 'folge-knopf');
+    weiterKnopf.type = 'button';
+    const zumSpaeher = el('a', 'folge-knopf', EN ? 'Become a scout' : 'Späher werden');
+    zumSpaeher.href = '#newsletter';
+    const zu = el('button', 'hoer-leiste-zu', '×');
+    zu.type = 'button';
+    zu.setAttribute('aria-label', EN ? 'Close' : 'Schließen');
+    ende.append(endeText, weiterKnopf, zumSpaeher, zu);
+    leiste.appendChild(ende);
+    const schliesseEnde = () => { leiste.classList.remove('zu-ende'); pruefe(); };
+    zumSpaeher.addEventListener('click', schliesseEnde);
+    zu.addEventListener('click', schliesseEnde);
+    weiterKnopf.addEventListener('click', () => { schliesseEnde(); spieleTeil(teil + 1); });
+    hp.addEventListener('play', () => leiste.classList.remove('zu-ende'));
+    hp.addEventListener('ended', () => {
+      begonnen = false; zeigeLauf(0); zeigeZeit(0);
+      const letzter = teil >= FOLGE1.teile.length - 1;
+      if (letzter) {
+        endeText.textContent = EN
+          ? 'That was episode 1. Episode 2 follows in January. Scouts hear first when it continues.'
+          : 'Das war Folge 1. Folge 2 kommt im Januar. Späher erfahren zuerst, wenn es weitergeht.';
+        weiterKnopf.hidden = true;
+        zumSpaeher.hidden = false;
+      } else {
+        const n = FOLGE1.teile[teil + 1];
+        endeText.textContent = (EN ? 'End of part ' : 'Ende von Teil ') + (teil + 1) + '. ' + (EN ? 'Next: ' : 'Weiter geht es mit ') + '„' + n.titel + '“.';
+        weiterKnopf.textContent = (EN ? 'Play part ' : 'Weiter mit Teil ') + (teil + 2);
+        weiterKnopf.hidden = false;
+        zumSpaeher.hidden = true;
+      }
+      leiste.classList.add('zu-ende');
+      leiste.hidden = false;
+    });
     hp.addEventListener('loadedmetadata', () => zeigeZeit(hp.currentTime));
     hp.addEventListener('timeupdate', () => {
       if (!isFinite(hp.duration) || ziehen) return;
@@ -898,11 +964,11 @@ if (hpKnopf) {
     if ('mediaSession' in navigator) {
       hp.addEventListener('play', () => {
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: EN ? 'Episode 1: The Tear in the Sky' : 'Folge 1: Der Riss am Himmel',
+          title: (EN ? 'Episode 1 · ' : 'Folge 1 · ') + teilText(teil),
           artist: EN ? 'The Harbour Rats of Tharvos · audio drama' : 'Die Hafenratten von Tharvos · Hörspiel',
           artwork: [{ src: PFAD + 'assets/img/logo-siegel.png', sizes: '324x432', type: 'image/png' }],
         });
-      }, { once: true });
+      });
       navigator.mediaSession.setActionHandler('play', () => hp.play());
       navigator.mediaSession.setActionHandler('pause', () => hp.pause());
       navigator.mediaSession.setActionHandler('seekbackward', d => { hp.currentTime = Math.max(0, hp.currentTime - (d.seekOffset || 15)); });
@@ -910,6 +976,11 @@ if (hpKnopf) {
     }
   }
 }
+
+/* --- Folgenliste: „Jetzt hören“ startet Folge 1 über das Siegel --- */
+document.querySelectorAll('[data-folge1-teil]').forEach(k => k.addEventListener('click', () => {
+  window.dispatchEvent(new CustomEvent('folge1-spiele', { detail: +k.dataset.folge1Teil }));
+}));
 
 /* --- Flug über Tharvos: stumme Schleife spielt nur, solange sie zu sehen ist --- */
 const flugVideo = document.querySelector('.flug-video');
@@ -930,6 +1001,29 @@ document.querySelectorAll('.autor img').forEach((img) => {
   const zeigen = () => { if (img.naturalWidth) img.closest('.autor').hidden = false; };
   if (img.complete) zeigen(); else img.addEventListener('load', zeigen);
 });
+
+/* --- Figuren: drei Reiter (Helden, Verborgene Absichten, Gegner), je ein Kartenfächer --- */
+const reiterLeiste = document.querySelector('.reiter-leiste');
+if (reiterLeiste) {
+  const reiter = [...reiterLeiste.querySelectorAll('[role="tab"]')];
+  const waehle = (r, fokus) => {
+    reiter.forEach(x => {
+      const an = x === r;
+      x.setAttribute('aria-selected', String(an));
+      x.tabIndex = an ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !an;
+    });
+    if (fokus) r.focus();
+    window.dispatchEvent(new Event('resize'));   // Fächer der sichtbaren Tafel neu ausrichten
+  };
+  reiter.forEach((r, i) => {
+    r.addEventListener('click', () => waehle(r));
+    r.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); waehle(reiter[(i + 1) % reiter.length], true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); waehle(reiter[(i - 1 + reiter.length) % reiter.length], true); }
+    });
+  });
+}
 
 /* --- Figuren als Kartenfächer: vorn die aktuelle Karte, links und rechts abgedunkelt die Nachbarn.
        Wischen, Pfeile, Punkte, Pfeiltasten; ein Klick auf eine Nachbarkarte holt sie nach vorn --- */
@@ -1017,3 +1111,54 @@ document.querySelectorAll('.char-grid, .antag-grid').forEach(spur => {
   zeige(0, false);
 });
 
+
+/* Glutfunken: ein paar warme Funken steigen langsam im Dunkel zwischen den Tafeln auf.
+   Liegen hinter dem Inhalt (über dem Leder), ruhen bei prefers-reduced-motion und in versteckten Tabs. */
+(() => {
+  if (prefersReducedMotion) return;
+  const c = document.createElement('canvas');
+  c.className = 'glut-funken';
+  c.setAttribute('aria-hidden', 'true');
+  document.body.prepend(c);
+  const ctx = c.getContext('2d');
+  let w = 0, h = 0;
+  const anzahl = window.innerWidth < 700 ? 12 : 26;
+  const funken = [];
+  const groesse = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const neu = (unten) => ({
+    x: Math.random() * w,
+    y: unten ? h + Math.random() * 60 : Math.random() * h,
+    r: 0.6 + Math.random() * 1.5,
+    vy: 0.12 + Math.random() * 0.3,
+    vx: (Math.random() - 0.5) * 0.12,
+    ph: Math.random() * 6.283,
+    a: 0.45 + Math.random() * 0.5,
+  });
+  groesse();
+  window.addEventListener('resize', groesse, { passive: true });
+  for (let i = 0; i < anzahl; i++) funken.push(neu(false));
+  let t0 = performance.now();
+  const lauf = (t) => {
+    const dt = Math.min(50, t - t0) / 16.7; t0 = t;
+    ctx.clearRect(0, 0, w, h);
+    for (const p of funken) {
+      p.y -= p.vy * dt; p.ph += 0.02 * dt; p.x += (p.vx + Math.sin(p.ph) * 0.1) * dt;
+      if (p.y < -12) Object.assign(p, neu(true));
+      const glut = p.a * (0.7 + 0.3 * Math.sin(p.ph * 3));
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+      g.addColorStop(0, `rgba(255, 226, 170, ${glut})`);
+      g.addColorStop(0.18, `rgba(255, 180, 90, ${glut * 0.8})`);
+      g.addColorStop(0.5, `rgba(255, 130, 40, ${glut * 0.25})`);
+      g.addColorStop(1, 'rgba(255, 110, 20, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, 6.283); ctx.fill();
+    }
+    requestAnimationFrame(lauf);
+  };
+  requestAnimationFrame(lauf);
+})();
