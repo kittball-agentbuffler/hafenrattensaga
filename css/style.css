@@ -2733,6 +2733,11 @@ footer::before {
 /* Späher: Altersbestätigung */
 .spaeher-alter { display: flex; align-items: flex-start; gap: 0.55rem; max-width: 520px; margin: 0.9rem auto 0; font-size: 0.95rem; line-height: 1.45; color: var(--schrift-weich); text-align: left; cursor: pointer; }
 .spaeher-alter input { margin-top: 0.25rem; width: 1.05rem; height: 1.05rem; accent-color: #b88a3e; flex: none; }
+/* Am Desktop: Feld und Knopf in einer Zeile, die Altersbestätigung darunter (am Handy steht alles untereinander) */
+@media (min-width: 769px) {
+  #spaeher-form { flex-wrap: wrap; }
+  #spaeher-form .spaeher-alter { flex-basis: 100%; order: 3; margin-top: 0.1rem; }
+}
 #newsletter .eltern { margin: 0 auto 2rem; }
 
 /* Desktop: der Flug ist höchstens 860 px breit, damit Bildfehler nicht auffallen, und verläuft an allen Rändern ins Leder;
