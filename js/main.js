@@ -30,7 +30,6 @@ const T = EN ? {
   fastGeschafft: 'Almost done! We have sent you a confirmation email.<br><small>Not there? Check your <strong>spam folder</strong>.</small>',
   fehler: 'That did not work. Please try again later.',
   hafenAn: 'Turn on harbour sounds', hafenAus: 'Turn off harbour sounds',
-  schliessen: 'Close',
   hoerprobeAn: 'Play audio sample: two minutes from Book 1, in German', hoerprobeAus: 'Pause audio sample',
   spielBald: 'Coming soon to your browser',
 } : {
@@ -45,7 +44,6 @@ const T = EN ? {
   fastGeschafft: 'Fast geschafft! Wir haben dir eine Bestätigungsmail geschickt.<br><small>Nicht da? Schau im <strong>Spam-Ordner</strong> nach.</small>',
   fehler: 'Das hat nicht geklappt. Versuch es später noch einmal.',
   hafenAn: 'Hafengeräusche einschalten', hafenAus: 'Hafengeräusche ausschalten',
-  schliessen: 'Schließen',
   hoerprobeAn: 'Hörprobe abspielen: zwei Minuten aus Band 1', hoerprobeAus: 'Hörprobe pausieren',
   spielBald: 'Bald im Browser spielbar',
 };
@@ -561,77 +559,6 @@ if (hafenKnopf) {
     geduckt = e.detail;
     if (an) blende(geduckt ? GEDUCKT : ZIEL, 0.6);
   });
-}
-
-/* --- Stadtkarte zum Erkunden: Messing-Nadeln öffnen das passende Ort-Bild --- */
-/* Lage als Anteil der ganzen Karte (stadtkarte-tharvos.webp, 4:3), Reihenfolge wie die Ort-Karten */
-const KARTEN_NADELN = [
-  { ort: 0, x: 0.289, y: 0.807 },  // Der Hafen: Stege links unten
-  { ort: 1, x: 0.421, y: 0.579 },  // Die Gassen: mitten in der Unterstadt
-  { ort: 2, x: 0.524, y: 0.075 },  // Der Palast: oben auf dem Hügel
-  { ort: 3, x: 0.829, y: 0.798 },  // Die Rostklippen: die Wracks im Wasser
-  // Der Dom hat keine eigene Ort-Karte, darum stehen Name, Text und Bild hier
-  { x: 0.441, y: 0.263, bild: 'assets/img/dom.webp',
-    name: 'Der Dom', nameEn: 'The Cathedral',
-    text: 'Schwarzer Stein über der Unterstadt. Auf dem höchsten Turm brennt ein Feuer, das nachts bis zum Hafen leuchtet.',
-    textEn: 'Black stone above the lower town. On its highest tower burns a fire that can be seen from the harbour at night.' },
-];
-
-const stadtkarteImg = document.querySelector('.karte-wrap img[src*="stadtkarte"]');
-const ortKarten = document.querySelectorAll('.location-card');
-if (stadtkarteImg && ortKarten.length) {
-  const wrap = stadtkarteImg.closest('.karte-wrap');
-  wrap.classList.add('mit-nadeln');
-  const zettel = el('div', 'ort-zettel');
-  zettel.setAttribute('role', 'dialog');
-  zettel.hidden = true;
-  wrap.appendChild(zettel);
-  let offen = -1;
-
-  function schliesse() {
-    zettel.hidden = true;
-    offen = -1;
-    wrap.querySelectorAll('.karten-nadel').forEach(n => n.setAttribute('aria-expanded', 'false'));
-  }
-
-  KARTEN_NADELN.forEach((n, i) => {
-    const karte = typeof n.ort === 'number' ? ortKarten[n.ort] : null;
-    if (!karte && !n.name) return;
-    const name = karte ? karte.querySelector('.location-name').textContent : (EN ? n.nameEn : n.name);
-    const nadel = el('button', 'karten-nadel');
-    nadel.type = 'button';
-    nadel.style.left = (n.x * 100) + '%';
-    nadel.style.top = (n.y * 100) + '%';
-    nadel.setAttribute('aria-label', name);
-    nadel.setAttribute('aria-expanded', 'false');
-    nadel.title = name;
-    nadel.addEventListener('click', e => {
-      e.stopPropagation();
-      if (offen === i) { schliesse(); return; }
-      const bild = karte ? karte.querySelector('img') : { src: PFAD + n.bild, alt: name };
-      zettel.replaceChildren();
-      const zu = el('button', 'ort-zettel-zu', '\u00d7');
-      zu.type = 'button';
-      zu.setAttribute('aria-label', T.schliessen);
-      zu.addEventListener('click', ev => { ev.stopPropagation(); schliesse(); nadel.focus(); });
-      const img = el('img');
-      img.src = bild.src;
-      img.alt = bild.alt;
-      const text = karte ? karte.querySelector('.location-desc').textContent : (EN ? n.textEn : n.text);
-      zettel.append(zu, img, el('span', 'location-name', name), el('p', 'location-desc', text));
-      zettel.setAttribute('aria-label', name);
-      zettel.classList.toggle('oben', n.y > 0.5);
-      zettel.hidden = false;
-      offen = i;
-      wrap.querySelectorAll('.karten-nadel').forEach(x => x.setAttribute('aria-expanded', 'false'));
-      nadel.setAttribute('aria-expanded', 'true');
-    });
-    nadel.addEventListener('keydown', e => e.stopPropagation());
-    wrap.appendChild(nadel);
-  });
-
-  zettel.addEventListener('click', e => e.stopPropagation());
-  zettel.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') schliesse(); });
 }
 
 /* --- Spiel-Knopf: wird erst zum Link, wenn das Spiel unter spiel/ liegt --- */

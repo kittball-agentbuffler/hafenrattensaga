@@ -760,7 +760,6 @@ section {
 }
 
 .karte-wrap:hover img { transform: scale(1.04); }
-.karte-wrap.mit-nadeln:hover img { transform: none; }  /* Nadeln bleiben genau auf ihrem Ort */
 
 .karte-wrap:focus-visible {
   outline: 3px solid var(--gold);
@@ -769,70 +768,6 @@ section {
 
 /* Karten ganz zeigen (beide sind Hochformat), damit Palast und Wracks sichtbar sind */
 .karte-wrap img { aspect-ratio: 669 / 1200; }
-
-/* Messing-Nadeln auf der Stadtkarte */
-.karten-nadel {
-  position: absolute;
-  z-index: 2;
-  width: 22px;
-  height: 22px;
-  margin: -11px 0 0 -11px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  background: radial-gradient(circle at 36% 30%, #fff1c2 0%, var(--messing-hi) 18%, var(--messing) 45%, var(--messing-tief) 80%, #4a3210 100%);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.65), 0 0 0 3px rgba(26, 17, 11, 0.35);
-  transition: transform 0.2s;
-}
-.karten-nadel::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 90%;
-  width: 2px;
-  height: 10px;
-  margin-left: -1px;
-  background: linear-gradient(#8d6526, #3a2a12);
-  border-radius: 1px;
-}
-.karten-nadel:hover,
-.karten-nadel[aria-expanded="true"] { transform: translateY(-3px) scale(1.12); }
-.karten-nadel:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-
-/* Zettel mit Ort-Bild, der an der Nadel aufgeht */
-.ort-zettel {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  bottom: 3.2rem;
-  transform: translateX(-50%);
-  width: min(88%, 300px);
-  padding: 0.75rem 0.85rem 0.9rem;
-  text-align: left;
-  cursor: default;
-  background: linear-gradient(rgba(14, 9, 5, 0.55), rgba(14, 9, 5, 0.55)), var(--planken-bild) center / 600px auto, #2a1c12;
-  border-radius: 4px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), inset 0 0 18px rgba(0, 0, 0, 0.6);
-}
-.ort-zettel.oben { bottom: auto; top: 1rem; }
-.ort-zettel[hidden] { display: none; }
-.ort-zettel img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 2px; margin-bottom: 0.6rem; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6); }
-.ort-zettel .location-desc { font-size: 0.95rem; }
-.ort-zettel-zu {
-  position: absolute;
-  top: 0.2rem;
-  right: 0.45rem;
-  z-index: 1;
-  font-size: 1.5rem;
-  line-height: 1;
-  color: var(--schrift);
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-}
-.ort-zettel-zu:focus-visible { outline: 2px solid var(--gold); }
 
 /* Kleines Messingschild auf der Karte */
 .karte-label {
@@ -2552,7 +2487,7 @@ footer {
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
 }
 
-/* Karten: Messingschild statt gezeichnetem Etikett, Stoff-Fähnchen statt gelber Punkte */
+/* Karten: Messingschild statt gezeichnetem Etikett */
 .karte-label {
   background: none;
   border-style: solid;
@@ -2565,42 +2500,18 @@ footer {
   color: #24160a;
   text-shadow: 0 1px 0 rgba(255, 228, 168, 0.5);
 }
-.karten-nadel {
-  width: 30px;
-  height: 38px;
-  margin: -36px 0 0 -4px;
-  border-radius: 0;
-  background: url(../assets/img/schmuck/flagge-rot.webp) left bottom / contain no-repeat;
-  box-shadow: none;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
-}
-.karten-nadel:nth-of-type(2) { background-image: url(../assets/img/schmuck/flagge-ocker.webp); }
-.karten-nadel:nth-of-type(3) { background-image: url(../assets/img/schmuck/flagge-gruen.webp); }
-.karten-nadel:nth-of-type(4) { background-image: url(../assets/img/schmuck/flagge-weiss.webp); }
-.karten-nadel::after { display: none; }
-.karten-nadel:hover, .karten-nadel[aria-expanded="true"] { transform: translateY(-2px) scale(1.12); }
 
 /* Karten im Querformat: Stadt und Welt (Ausschnitt, groß beim Antippen) */
 .karte-wrap img { aspect-ratio: 16 / 9; object-fit: cover; height: auto; }
 .karte-wrap img[src*="weltkarte"] { object-position: 50% 52%; }
 
-/* Fähnchen kleiner, fünftes Fähnchen (Dom) in Rot; Schrift auf Messing wie eingeprägt */
-/* Fähnchen wachsen mit der Karte: Fuß des Mastes sitzt auf dem Punkt, große Trefferfläche zum Antippen */
-.karten-nadel { width: clamp(9px, 4.4%, 18px); height: auto; aspect-ratio: 18 / 23; margin: 0; translate: -11% -96%; }
-.karten-nadel::before { content: ''; position: absolute; inset: -9px; }
-/* Auf der hellen Aquarellkarte brauchen die Stofffarben mehr Kraft und einen dunklen Saum */
-.karten-nadel { filter: saturate(1.6) brightness(1.18) contrast(1.12) drop-shadow(0 0 1px rgba(20, 10, 4, 0.9)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); }
-.karten-nadel:nth-of-type(5) { background-image: url(../assets/img/schmuck/flagge-rot.webp); }
+/* Schrift auf Messing wie eingeprägt */
 .btn, .hero-cta, .folge-knopf, .hafen-ton, .reiter[aria-selected="true"], .karte-label {
   color: #2b1b0b;
   text-shadow: 0 1px 0 rgba(255, 238, 196, 0.85), 0 -1px 0 rgba(40, 22, 6, 0.55);
 }
 .karte-label { font-size: 0.72rem; }
 .karte-wrap img { aspect-ratio: 4 / 3; }
-.karten-nadel:nth-of-type(2) { background-image: url(../assets/img/schmuck/flagge-weiss.webp); }
-.karten-nadel:nth-of-type(4) { background-image: url(../assets/img/schmuck/flagge-ocker.webp); }
-.karten-nadel:nth-of-type(1) { background-image: url(../assets/img/schmuck/flagge-ocker.webp); }
-.karten-nadel:nth-of-type(4) { background-image: url(../assets/img/schmuck/flagge-rot.webp); }
 
 /* Stadtkarte: Name in die gemalte Kartusche oben links schreiben statt Messingschild über dem Meer */
 .karte-wrap:has(img[src*="stadtkarte"]) .karte-label {
@@ -2622,10 +2533,7 @@ footer {
 @container (max-width: 240px) {
   .karte-wrap:has(img[src*="stadtkarte"]) .karte-label { display: none; }
 }
-/* Das helle Fähnchen (Gassen) bleibt hell statt orange, das grüne (Palast) wird etwas heller */
-.karten-nadel:nth-of-type(2) { filter: saturate(0.6) brightness(1.45) contrast(1.1) drop-shadow(0 0 1px rgba(20, 10, 4, 0.9)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); }
-.karten-nadel:nth-of-type(3) { filter: saturate(1.8) brightness(1.6) contrast(1.05) drop-shadow(0 0 1px rgba(20, 10, 4, 0.9)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); }
-/* Handy: Karten untereinander, damit Stadt und Fähnchen groß genug zum Antippen sind */
+/* Handy: Karten untereinander, damit die Stadtkarte groß genug bleibt */
 @media (max-width: 560px) {
   .karten-row { grid-template-columns: 1fr; gap: 1.2rem; }
   .karte-heading { font-size: 0.78rem; }
@@ -2703,16 +2611,6 @@ footer::before {
 .char-card img, .antag-card img { height: auto; }
 /* Stadtkarte im Atlas-Stil: Name steht wie auf der Weltkarte schon im Bild */
 .karte-wrap:has(img[src*="stadtkarte"]) .karte-label { display: none; }
-/* Fähnchen einfarbig: alle in Hafenratten-Rot, ein Filter für alle */
-.karten-nadel, .karten-nadel:nth-of-type(n) { background-image: url(../assets/img/schmuck/flagge-rot.webp); filter: saturate(1.5) brightness(1.15) drop-shadow(0 0 1px rgba(20, 10, 4, 0.9)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); }
-/* Ortsmarken auf der Stadtkarte: kleine Messingknöpfe */
-.karten-nadel, .karten-nadel:nth-of-type(n) {
-  width: clamp(8px, 2.3%, 13px); aspect-ratio: 1; height: auto; translate: -50% -50%;
-  border-radius: 50%;
-  background: url(../assets/img/schmuck/knopf.webp) center / contain no-repeat;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
-}
-.karten-nadel:hover, .karten-nadel[aria-expanded="true"] { transform: scale(1.35); }
 
 /* Kinoband: der Stadtflug direkt unter dem Startbild, über die ganze Breite, Ränder weich ins Dunkel */
 .kino-band {
