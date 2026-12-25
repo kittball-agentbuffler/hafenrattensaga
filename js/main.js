@@ -8,9 +8,9 @@ const BREVO_ACTION_URL = 'https://7e61d3b0.sibforms.com/serve/MUIFACzP8GKvJzt28I
 
 /* Im Hero läuft Folge 1 des Hörspiels. Mit an: false spielt das Siegel wieder die alte Hörprobe aus dem Hörbuch. */
 const FOLGE1 = { an: true, teile: [
-  { titel: 'Der Riss am Himmel', datei: 'assets/audio/folge-01-teil-1.mp3' },
-  { titel: 'Still sein', datei: 'assets/audio/folge-01-teil-2.mp3' },
-  { titel: 'Der Weg zur Gilde', datei: 'assets/audio/folge-01-teil-3.mp3' },
+  { titel: 'Der Riss am Himmel', datei: 'assets/audio/folge-01-teil-1.mp3?v=2' },
+  { titel: 'Still sein', datei: 'assets/audio/folge-01-teil-2.mp3?v=2' },
+  { titel: 'Der Weg zur Gilde', datei: 'assets/audio/folge-01-teil-3.mp3?v=2' },
 ] };
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,7 +27,7 @@ const T = EN ? {
   abspielen: ' – play', pausieren: ' – pause', position: 'Playback position: ',
   stimmenAlbum: 'Voices from Tharvos',
   gross: 'Enlarged view',
-  fastGeschafft: 'Almost done! We have sent you a confirmation email.<br><small>Not there? Check your <strong>spam folder</strong>.</small>',
+  fastGeschafft: 'Almost done! We have sent you a confirmation email. Click the link in it and episodes 2 and 3 are on their way.<br><small>Not there? Check your <strong>spam folder</strong>.</small>',
   fehler: 'That did not work. Please try again later.',
   hafenAn: 'Turn on harbour sounds', hafenAus: 'Turn off harbour sounds',
   hoerprobeAn: 'Play audio sample: two minutes from Book 1, in German', hoerprobeAus: 'Pause audio sample',
@@ -41,7 +41,7 @@ const T = EN ? {
   abspielen: ' abspielen', pausieren: ' pausieren', position: 'Abspielposition: ',
   stimmenAlbum: 'Stimmen aus Tharvos',
   gross: 'Vergrößerte Ansicht',
-  fastGeschafft: 'Fast geschafft! Wir haben dir eine Bestätigungsmail geschickt.<br><small>Nicht da? Schau im <strong>Spam-Ordner</strong> nach.</small>',
+  fastGeschafft: 'Fast geschafft! Wir haben euch eine Bestätigungsmail geschickt. Klickt auf den Link darin, dann kommen Folge 2 und 3.<br><small>Nicht da? Schaut im <strong>Spam-Ordner</strong> nach.</small>',
   fehler: 'Das hat nicht geklappt. Versuch es später noch einmal.',
   hafenAn: 'Hafengeräusche einschalten', hafenAus: 'Hafengeräusche ausschalten',
   hoerprobeAn: 'Hörprobe abspielen: zwei Minuten aus Band 1', hoerprobeAus: 'Hörprobe pausieren',
@@ -826,8 +826,8 @@ if (hpKnopf) {
       const letzter = teil >= FOLGE1.teile.length - 1;
       if (letzter) {
         endeText.textContent = EN
-          ? 'That was episode 1. Episode 2 follows in January. Scouts hear first when it continues.'
-          : 'Das war Folge 1. Folge 2 kommt im Januar. Späher erfahren zuerst, wenn es weitergeht.';
+          ? 'That was episode 1. Scouts can hear episodes 2 and 3 right away. For everyone else they come in January.'
+          : 'Das war Folge 1. Späher hören Folge 2 und 3 sofort, für alle kommen sie im Januar.';
         weiterKnopf.hidden = true;
         zumSpaeher.hidden = false;
       } else {
