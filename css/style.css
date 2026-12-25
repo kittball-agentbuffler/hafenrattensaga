@@ -2612,19 +2612,26 @@ footer::before {
 /* Stadtkarte im Atlas-Stil: Name steht wie auf der Weltkarte schon im Bild */
 .karte-wrap:has(img[src*="stadtkarte"]) .karte-label { display: none; }
 
-/* Kinoband: der Stadtflug direkt unter dem Startbild, über die ganze Breite, Ränder weich ins Dunkel */
+/* Stadtflug unter dem Startbild: mittig, im selben Holzrahmen mit Tau wie die Bereiche darunter.
+   Das Bild bleibt höchstens 820 px breit, damit Bildfehler nicht auffallen */
 .kino-band {
-  position: relative; width: 100vw; margin: 1.5rem 0 0 calc(50% - 50vw); height: min(70vh, 46vw); overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 13%, #000 84%, transparent 100%);
-          mask-image: linear-gradient(to bottom, transparent 0, #000 13%, #000 84%, transparent 100%);
+  --breite: min(900px, calc(100vw - 2rem));
+  position: relative;
+  box-sizing: border-box;
+  width: var(--breite);
+  margin: 1.5rem 0 0 calc(50% - var(--breite) / 2);
+  border: var(--tafel-rand) solid transparent;
+  border-image: var(--holzrand-bild) 110 / var(--tafel-rand) round;
+  background: var(--tafel-abdunkeln), var(--planken-bild) center top / 1214px 568px repeat, #2a1c12;
+  box-shadow: var(--tafel-schatten);
 }
-.kino-band::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 58%, rgba(14, 9, 5, 0.7) 100%); }
-.kino-band .flug-video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.kino-titel { position: absolute; left: 0; right: 0; bottom: 15%; z-index: 1; margin: 0; text-align: center; pointer-events: none;
+.kino-band .flug-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.kino-band::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.75), inset 0 3px 8px rgba(0, 0, 0, 0.6); }
+.kino-titel { position: absolute; left: 0; right: 0; bottom: 7%; z-index: 1; margin: 0; text-align: center; pointer-events: none;
   font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(0.75rem, 1.3vw, 1.1rem);
   color: var(--gold); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.9); }
 .kino-band + .hero-body { margin-top: 1.5rem; }
-@media (max-width: 768px) { .kino-band { height: 56.25vw; margin-top: 1rem; } }
+@media (max-width: 768px) { .kino-band { --breite: calc(100vw - 1rem); margin-top: 1rem; } }
 
 /* Einleitung als kurzer Hook statt Texttafel */
 .hero-hook { font-size: 1.25rem; line-height: 1.6; text-align: center; max-width: 720px; }
@@ -2638,18 +2645,6 @@ footer::before {
 }
 #newsletter .eltern { margin: 0 auto 2rem; }
 
-/* Desktop: der Flug ist höchstens 860 px breit, damit Bildfehler nicht auffallen, und verläuft an allen Rändern ins Leder;
-   nur das Startbild oben bleibt in voller Breite */
-@media (min-width: 769px) {
-  .kino-band {
-    --halb: min(430px, calc(50vw - 1rem));
-    width: calc(var(--halb) * 2); margin-left: calc(50% - var(--halb)); height: auto; aspect-ratio: 16 / 9;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%), linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
-    -webkit-mask-composite: source-in;
-            mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%), linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
-            mask-composite: intersect;
-  }
-}
 /* Mitte: Kopfbereich breit genug für das Logo, Hook-Tafel mittig */
 .hero-content { max-width: min(900px, 94vw); }
 .hero-hook { margin-left: auto; margin-right: auto; }
