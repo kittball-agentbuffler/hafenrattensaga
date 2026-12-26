@@ -61,7 +61,7 @@ onScroll();
 
 /* --- Nav: aktiver Abschnitt --- */
 const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-const sectionIds = ['hoeren', 'figuren', 'welt', 'spiel', 'koenigsrutsche', 'buch', 'newsletter'];
+const sectionIds = ['hoeren', 'werkstatt', 'filme', 'figuren', 'welt', 'spiel', 'koenigsrutsche', 'buch', 'newsletter'];
 const sectionMap = {};
 navLinks.forEach(link => {
   const id = link.getAttribute('href').slice(1);
@@ -71,11 +71,9 @@ sectionMap.koenigsrutsche = sectionMap.spiel; // beide Spiele teilen sich einen 
 
 const activeObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
-    const link = sectionMap[entry.target.id];
-    if (!link) return;
     if (entry.isIntersecting) {
       navLinks.forEach(l => l.classList.remove('active'));
-      link.classList.add('active');
+      sectionMap[entry.target.id]?.classList.add('active'); // Werkstatt und Filme haben keinen Menüpunkt
     }
   });
 }, { rootMargin: '-40% 0px -55% 0px' });

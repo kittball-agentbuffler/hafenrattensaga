@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 
-  <link rel="stylesheet" href="css/style.css?v=70" />
+  <link rel="stylesheet" href="css/style.css?v=71" />
 
   <script type="application/ld+json">
   {
@@ -136,57 +136,6 @@
       <h2 class="section-title">Das Hörspiel</h2>
 
       <p class="welt-intro hoerspiel-intro reveal">Band 1 als Hörspiel, mit vielen Stimmen, Musik und den Geräuschen des Hafens. Folge 1 könnt ihr hier gleich hören.</p>
-      <!-- Drei Szenen: kurze Filme im Hochformat; main.js setzt den Spieler beim Antippen ein -->
-      <div class="szenen-block reveal">
-        <h3 class="stimmen-title">Drei Szenen aus Tharvos</h3>
-        <p class="stimmen-sub szenen-sub">Kurze Filme zum Hörspiel, keiner länger als eine Minute.</p>
-        <ol class="szenen" tabindex="0" aria-label="Drei Szenen aus Tharvos">
-        <li class="szene-karte">
-          <div class="szene-bild">
-            <a class="szene-start" href="assets/video/szene-tuer-mit-schloss.mp4" aria-label="Film ansehen: Eine Tür mit Schloss, 51 Sekunden">
-              <img src="assets/img/szenen/szene-tuer-mit-schloss.webp" alt="" width="720" height="1280" loading="lazy">
-              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            </a>
-          </div>
-          <div class="szene-text">
-            <span class="folge-nr">Szene 1</span>
-            <span class="folge-titel">Eine Tür mit Schloss</span>
-            <span class="folge-dauer">Yara weckt ihren Bruder im alten Beiboot.</span>
-            <button class="folge-knopf" type="button" data-folge1-teil="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Folge 1 hören</button>
-          </div>
-        </li>
-        <li class="szene-karte">
-          <div class="szene-bild">
-            <a class="szene-start" href="assets/video/szene-unwichtig.mp4" aria-label="Film ansehen: Unwichtig, 51 Sekunden">
-              <img src="assets/img/szenen/szene-unwichtig.webp" alt="" width="720" height="1280" loading="lazy">
-              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            </a>
-          </div>
-          <div class="szene-text">
-            <span class="folge-nr">Szene 2</span>
-            <span class="folge-titel">Unwichtig</span>
-            <span class="folge-dauer">Razzia in den Rostklippen. Nur ein Spalt trennt Tovi von den Wachen.</span>
-            <button class="folge-knopf" type="button" data-folge1-teil="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Weiter in Folge 1</button>
-          </div>
-        </li>
-        <li class="szene-karte">
-          <div class="szene-bild">
-            <a class="szene-start" href="assets/video/szene-magiesauger.mp4" aria-label="Film ansehen: Der Magiesauger, 51 Sekunden">
-              <img src="assets/img/szenen/szene-magiesauger.webp" alt="" width="720" height="1280" loading="lazy">
-              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            </a>
-          </div>
-          <div class="szene-text">
-            <span class="folge-nr">Szene 3</span>
-            <span class="folge-titel">Der Magiesauger</span>
-            <span class="folge-dauer">Etwas Fremdes watet durch die Kanäle und sucht nach Magie.</span>
-            <span class="folge-stand">Im Januar für alle.</span>
-            <a class="folge-knopf" href="#newsletter">Folge 3 als Späher hören</a>
-          </div>
-        </li>
-        </ol>
-      </div>
-
       <ol class="folgen reveal">
           <li class="folge-karte folge-eins">
             <div class="folge-kopf">
@@ -285,6 +234,68 @@
       <p class="welt-intro werkstatt-schluss reveal">
         Das Kartenspiel gibt es übrigens, weil Arndt etwas gesucht hat, das er mit unserem Sohn spielen kann.
       </p>
+    </div>
+  </section>
+
+  <!-- KURZE FILME: main.js setzt den Spieler beim Antippen ein -->
+  <section id="filme">
+    <div class="section-inner">
+      <span class="section-label">Kurze Filme</span>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <h2 class="section-title">Tharvos als Mikrodrama?</h2>
+
+      <p class="welt-intro reveal">Wir überlegen, die Saga auch als Serie aus kurzen Filmen zu erzählen. Drei Szenen aus dem Hörspiel gibt es schon, keine länger als eine Minute.</p>
+      <div class="szenen-block reveal">
+        <ol class="szenen" tabindex="0" aria-label="Drei Szenen aus Tharvos">
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="assets/video/szene-tuer-mit-schloss.mp4" aria-label="Film ansehen: Eine Tür mit Schloss, 51 Sekunden">
+              <img src="assets/img/szenen/szene-tuer-mit-schloss.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Szene 1</span>
+            <span class="folge-titel">Eine Tür mit Schloss</span>
+            <span class="folge-dauer">Yara weckt ihren Bruder im alten Beiboot.</span>
+            <button class="folge-knopf" type="button" data-folge1-teil="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Folge 1 hören</button>
+          </div>
+        </li>
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="assets/video/szene-unwichtig.mp4" aria-label="Film ansehen: Unwichtig, 51 Sekunden">
+              <img src="assets/img/szenen/szene-unwichtig.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Szene 2</span>
+            <span class="folge-titel">Unwichtig</span>
+            <span class="folge-dauer">Razzia in den Rostklippen. Nur ein Spalt trennt Tovi von den Wachen.</span>
+            <button class="folge-knopf" type="button" data-folge1-teil="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Weiter in Folge 1</button>
+          </div>
+        </li>
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="assets/video/szene-magiesauger.mp4" aria-label="Film ansehen: Der Magiesauger, 51 Sekunden">
+              <img src="assets/img/szenen/szene-magiesauger.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Szene 3</span>
+            <span class="folge-titel">Der Magiesauger</span>
+            <span class="folge-dauer">Etwas Fremdes watet durch die Kanäle und sucht nach Magie.</span>
+            <span class="folge-stand">Im Januar für alle.</span>
+            <a class="folge-knopf" href="#newsletter">Folge 3 als Späher hören</a>
+          </div>
+        </li>
+        </ol>
+      </div>
+      <div class="antag-teaser werkstatt-aufruf reveal">
+        <p class="antag-teaser-release">Was meint ihr?</p>
+        <p class="antag-hint">Soll es mehr davon geben? Schreibt uns gern: <a href="mailto:info@hafenratten.de?subject=Mikrodrama">info@hafenratten.de</a></p>
+      </div>
     </div>
   </section>
 
@@ -799,7 +810,7 @@
     <img id="lb-img" src="" alt="" />
   </div>
 
-  <script src="js/main.js?v=47" defer></script>
+  <script src="js/main.js?v=48" defer></script>
 
 </body>
 </html>

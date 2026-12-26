@@ -2387,7 +2387,6 @@ footer {
 
 /* Drei Szenen: kurze Filme im Hochformat, am Handy eine Reihe zum Wischen */
 .szenen-block { max-width: 980px; margin: 0 auto 2.6rem; }
-.szenen-sub { max-width: 620px; margin-bottom: 1.4rem; }
 .szenen {
   list-style: none;
   display: grid;
@@ -2411,7 +2410,8 @@ footer {
 .szene-bild video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .szene-bild video { object-fit: contain; }
 .szene-start { display: block; height: 100%; }
-.szene-start[hidden] { display: none; }
+.szene-start[hidden],
+.szene-bild video[hidden] { display: none; }
 .szene-start img { transition: filter 0.3s; }
 .szene-start:hover img { filter: brightness(1.12); }
 .szene-start:focus-visible { outline: 3px solid var(--gold); outline-offset: -5px; }
