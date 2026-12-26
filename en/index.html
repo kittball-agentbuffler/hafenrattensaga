@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 
-  <link rel="stylesheet" href="../css/style.css?v=69" />
+  <link rel="stylesheet" href="../css/style.css?v=70" />
 
   <script type="application/ld+json">
   {
@@ -136,6 +136,57 @@
       <h2 class="section-title">The Audio Drama</h2>
 
       <p class="welt-intro hoerspiel-intro reveal">Book 1 as an audio drama in German, with many voices, music and the sounds of the harbour. Episode 1 is free to hear right here.</p>
+      <!-- Drei Szenen: kurze Filme im Hochformat; main.js setzt den Spieler beim Antippen ein -->
+      <div class="szenen-block reveal">
+        <h3 class="stimmen-title">Three Scenes from Tharvos</h3>
+        <p class="stimmen-sub szenen-sub">Short films for the audio drama, none longer than a minute. In German, with German subtitles.</p>
+        <ol class="szenen" tabindex="0" aria-label="Three Scenes from Tharvos">
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="../assets/video/szene-tuer-mit-schloss.mp4" aria-label="Watch the film: Eine Tür mit Schloss, 51 seconds">
+              <img src="../assets/img/szenen/szene-tuer-mit-schloss.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Scene 1</span>
+            <span class="folge-titel">Eine Tür mit Schloss</span>
+            <span class="folge-dauer">Yara wakes her brother in the old dinghy.</span>
+            <button class="folge-knopf" type="button" data-folge1-teil="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Hear episode 1</button>
+          </div>
+        </li>
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="../assets/video/szene-unwichtig.mp4" aria-label="Watch the film: Unwichtig, 51 seconds">
+              <img src="../assets/img/szenen/szene-unwichtig.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Scene 2</span>
+            <span class="folge-titel">Unwichtig</span>
+            <span class="folge-dauer">A raid in the Rust Cliffs. Only a gap stands between Tovi and the guards.</span>
+            <button class="folge-knopf" type="button" data-folge1-teil="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Continue in episode 1</button>
+          </div>
+        </li>
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="../assets/video/szene-magiesauger.mp4" aria-label="Watch the film: Der Magiesauger, 51 seconds">
+              <img src="../assets/img/szenen/szene-magiesauger.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Scene 3</span>
+            <span class="folge-titel">Der Magiesauger</span>
+            <span class="folge-dauer">Something strange wades through the sewers, searching for magic.</span>
+            <span class="folge-stand">In January for everyone.</span>
+            <a class="folge-knopf" href="#newsletter">Hear episode 3 as a scout</a>
+          </div>
+        </li>
+        </ol>
+      </div>
+
       <ol class="folgen reveal">
           <li class="folge-karte folge-eins">
             <div class="folge-kopf">
@@ -205,6 +256,35 @@
         <ul class="stimmen-list" id="stimmen-list"></ul>
         <p class="stimmen-hinweis">Voices and harbour sounds created with ElevenLabs.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- WERKSTATT -->
+  <section id="werkstatt">
+    <div class="section-inner">
+      <span class="section-label">The Workshop</span>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <h2 class="section-title">Who is behind Tharvos</h2>
+      <div class="autoren">
+        <figure class="autor" hidden><img src="../assets/img/autor-julia.webp?v=2" alt="Portrait of Julia" width="600" height="750" decoding="async"><figcaption>Julia</figcaption></figure>
+        <figure class="autor" hidden><img src="../assets/img/autor-arndt.webp" alt="Portrait of Arndt" width="600" height="750" decoding="async"><figcaption>Arndt</figcaption></figure>
+      </div>
+      <p class="welt-intro reveal">
+        We are Julia and Arndt. We have been building Tharvos since 2024. Tovi and Yara, the city, its guilds and its secrets are our own ideas, and the words are ours.
+      </p>
+      <p class="welt-intro reveal">
+        We also used AI to sharpen, smooth and correct them. Again and again it showed how much depends on human ideas; some of them we had to defend against the notorious AI slop. Pictures, voices and sound are made with AI tools as well, because we are two people without a film studio or a cast of voice actors.
+      </p>
+      <p class="welt-intro reveal">
+        We know that many of you reject AI, often for good reason. For us it is a tool, a bit like magic. And we all know: when magic falls into the wrong hands, things turn dark. So we carry this tool like a lantern. It should light the way, not set the city on fire.
+      </p>
+      <div class="antag-teaser werkstatt-aufruf reveal">
+        <p class="antag-teaser-release">Wanted: voice actors</p>
+        <p class="antag-hint">We want to offer the audio drama spoken by people as well, and we are looking for German-speaking voices to help us. Get in touch: <a href="mailto:info@hafenratten.de?subject=Voice%20actor%20for%20the%20audio%20drama">info@hafenratten.de</a></p>
+      </div>
+      <p class="welt-intro werkstatt-schluss reveal">
+        By the way, the card game exists because Arndt was looking for something to play with our son.
+      </p>
     </div>
   </section>
 
@@ -563,7 +643,6 @@
 
   
 
-  <!-- BUCH -->
   <section id="koenigsrutsche">
     <div class="section-inner">
       <span class="section-label">Tharvos to walk through</span>
@@ -588,6 +667,7 @@
     </div>
   </section>
 
+  <!-- BUCH -->
   <section id="buch">
     <div class="section-inner">
       <span class="section-label">The Harbour Rats Saga</span>
@@ -640,35 +720,6 @@
             <p class="leseprobe-ende" lang="en">The story continues in the book. Scouts are the first to hear when it comes out.</p>
         </div>
       </details>
-    </div>
-  </section>
-
-  <!-- WERKSTATT -->
-  <section id="werkstatt">
-    <div class="section-inner">
-      <span class="section-label">The Workshop</span>
-      <div class="ornament" aria-hidden="true"><span></span></div>
-      <h2 class="section-title">Who is behind Tharvos</h2>
-      <div class="autoren">
-        <figure class="autor" hidden><img src="../assets/img/autor-julia.webp?v=2" alt="Portrait of Julia" width="600" height="750" decoding="async"><figcaption>Julia</figcaption></figure>
-        <figure class="autor" hidden><img src="../assets/img/autor-arndt.webp" alt="Portrait of Arndt" width="600" height="750" decoding="async"><figcaption>Arndt</figcaption></figure>
-      </div>
-      <p class="welt-intro reveal">
-        We are Julia and Arndt. We have been building Tharvos since 2024. Tovi and Yara, the city, its guilds and its secrets are our own ideas, and the words are ours.
-      </p>
-      <p class="welt-intro reveal">
-        We also used AI to sharpen, smooth and correct them. Again and again it showed how much depends on human ideas; some of them we had to defend against the notorious AI slop. Pictures, voices and sound are made with AI tools as well, because we are two people without a film studio or a cast of voice actors.
-      </p>
-      <p class="welt-intro reveal">
-        We know that many of you reject AI, often for good reason. For us it is a tool, a bit like magic. And we all know: when magic falls into the wrong hands, things turn dark. So we carry this tool like a lantern. It should light the way, not set the city on fire.
-      </p>
-      <div class="antag-teaser werkstatt-aufruf reveal">
-        <p class="antag-teaser-release">Wanted: voice actors</p>
-        <p class="antag-hint">We want to offer the audio drama spoken by people as well, and we are looking for German-speaking voices to help us. Get in touch: <a href="mailto:info@hafenratten.de?subject=Voice%20actor%20for%20the%20audio%20drama">info@hafenratten.de</a></p>
-      </div>
-      <p class="welt-intro werkstatt-schluss reveal">
-        By the way, the card game exists because Arndt was looking for something to play with our son.
-      </p>
     </div>
   </section>
 
@@ -749,7 +800,7 @@
     <img id="lb-img" src="" alt="" />
   </div>
 
-  <script src="../js/main.js?v=46" defer></script>
+  <script src="../js/main.js?v=47" defer></script>
 
 </body>
 </html>

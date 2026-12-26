@@ -367,6 +367,7 @@ if (stimmenList) {
   }
 
   window.addEventListener('hoerprobe-spielt', e => { if (e.detail) audio.pause(); });
+  window.addEventListener('szene-startet', () => audio.pause());
 
   audio.addEventListener('play', () => {
     window.dispatchEvent(new CustomEvent('stimme-startet'));
@@ -735,6 +736,7 @@ if (hpKnopf) {
   });
   // Startet eine der Stimmen, macht die Hörprobe Pause
   window.addEventListener('stimme-startet', () => hp.pause());
+  window.addEventListener('szene-startet', () => hp.pause());
 
   /* --- Player für die lange Folge: Suchleiste, Zeit und 15 s zurück direkt am Siegel,
          dazu eine Leiste unten, sobald das Siegel aus dem Bild ist --- */
@@ -869,6 +871,41 @@ if (hpKnopf) {
 document.querySelectorAll('[data-folge1-teil]').forEach(k => k.addEventListener('click', () => {
   window.dispatchEvent(new CustomEvent('folge1-spiele', { detail: +k.dataset.folge1Teil }));
 }));
+
+/* --- Drei Szenen: Antippen setzt den Film an die Stelle des Standbilds. Es läuft immer nur ein Ton. --- */
+const szenenFilme = [];
+document.querySelectorAll('.szene-start').forEach(start => start.addEventListener('click', e => {
+  e.preventDefault();
+  let film = start.nextElementSibling;
+  if (!film) {
+    film = document.createElement('video');
+    film.src = start.href;
+    film.controls = true;
+    film.playsInline = true;
+    film.setAttribute('aria-label', start.getAttribute('aria-label'));
+    start.after(film);
+    szenenFilme.push(film);
+    const meldeTon = an => window.dispatchEvent(new CustomEvent('stimme-spielt', { detail: an }));
+    film.addEventListener('play', () => {
+      szenenFilme.forEach(f => { if (f !== film) f.pause(); });
+      window.dispatchEvent(new CustomEvent('szene-startet'));
+    });
+    film.addEventListener('playing', () => meldeTon(true));
+    film.addEventListener('pause', () => meldeTon(false));
+    // Nach dem Ende steht wieder das Standbild da
+    film.addEventListener('ended', () => {
+      if (document.fullscreenElement === film) document.exitFullscreen();
+      film.hidden = true;
+      start.hidden = false;
+    });
+    new IntersectionObserver(b => { if (!b[0].isIntersecting) film.pause(); }).observe(film);
+  }
+  start.hidden = true;
+  film.hidden = false;
+  film.play().catch(() => {});
+  film.focus({ preventScroll: true });
+}));
+['stimme-startet', 'hoerprobe-spielt'].forEach(n => window.addEventListener(n, () => szenenFilme.forEach(f => f.pause())));
 
 /* --- Flug über Tharvos: stumme Schleife spielt nur, solange sie zu sehen ist --- */
 const flugVideo = document.querySelector('.flug-video');

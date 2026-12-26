@@ -2385,6 +2385,68 @@ footer {
   .folge-bild .folge-dauer { flex-basis: auto; }
 }
 
+/* Drei Szenen: kurze Filme im Hochformat, am Handy eine Reihe zum Wischen */
+.szenen-block { max-width: 980px; margin: 0 auto 2.6rem; }
+.szenen-sub { max-width: 620px; margin-bottom: 1.4rem; }
+.szenen {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+}
+.szene-karte {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(220, 183, 103, 0.22);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+.szene-bild { position: relative; aspect-ratio: 9 / 16; background: #0b0705; }
+.szene-bild img,
+.szene-bild video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.szene-bild video { object-fit: contain; }
+.szene-start { display: block; height: 100%; }
+.szene-start[hidden] { display: none; }
+.szene-start img { transition: filter 0.3s; }
+.szene-start:hover img { filter: brightness(1.12); }
+.szene-start:focus-visible { outline: 3px solid var(--gold); outline-offset: -5px; }
+.szene-spiel {
+  position: absolute;
+  left: 50%;
+  bottom: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--messing-hi), var(--messing-tief));
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+}
+.szene-spiel svg { width: 34px; height: 34px; fill: #1a110b; }
+.szene-text { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 0.9rem 1rem 1.05rem; }
+.szene-text .folge-knopf { margin-top: auto; }
+.szene-text .folge-dauer { margin-bottom: 0.5rem; }
+.szene-text .folge-stand { margin: 0 0 0.5rem; padding: 0; }
+.szene-text .folge-dauer:has(+ .folge-stand) { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .szenen {
+    display: flex;
+    gap: 0.9rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.7rem;
+  }
+  .szene-karte { flex: 0 0 min(78%, 300px); scroll-snap-align: center; }
+}
+
 /* =====================================================================
    SCHMUCK: Knöpfe, Siegel, Schilder und Trenner sind Bilder
    aus dem Elemente-Bogen A (Unterstadt-Stil), nicht mehr aus Code gezeichnet.

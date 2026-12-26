@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 
-  <link rel="stylesheet" href="css/style.css?v=69" />
+  <link rel="stylesheet" href="css/style.css?v=70" />
 
   <script type="application/ld+json">
   {
@@ -136,6 +136,57 @@
       <h2 class="section-title">Das Hörspiel</h2>
 
       <p class="welt-intro hoerspiel-intro reveal">Band 1 als Hörspiel, mit vielen Stimmen, Musik und den Geräuschen des Hafens. Folge 1 könnt ihr hier gleich hören.</p>
+      <!-- Drei Szenen: kurze Filme im Hochformat; main.js setzt den Spieler beim Antippen ein -->
+      <div class="szenen-block reveal">
+        <h3 class="stimmen-title">Drei Szenen aus Tharvos</h3>
+        <p class="stimmen-sub szenen-sub">Kurze Filme zum Hörspiel, keiner länger als eine Minute.</p>
+        <ol class="szenen" tabindex="0" aria-label="Drei Szenen aus Tharvos">
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="assets/video/szene-tuer-mit-schloss.mp4" aria-label="Film ansehen: Eine Tür mit Schloss, 51 Sekunden">
+              <img src="assets/img/szenen/szene-tuer-mit-schloss.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Szene 1</span>
+            <span class="folge-titel">Eine Tür mit Schloss</span>
+            <span class="folge-dauer">Yara weckt ihren Bruder im alten Beiboot.</span>
+            <button class="folge-knopf" type="button" data-folge1-teil="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Folge 1 hören</button>
+          </div>
+        </li>
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="assets/video/szene-unwichtig.mp4" aria-label="Film ansehen: Unwichtig, 51 Sekunden">
+              <img src="assets/img/szenen/szene-unwichtig.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Szene 2</span>
+            <span class="folge-titel">Unwichtig</span>
+            <span class="folge-dauer">Razzia in den Rostklippen. Nur ein Spalt trennt Tovi von den Wachen.</span>
+            <button class="folge-knopf" type="button" data-folge1-teil="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Weiter in Folge 1</button>
+          </div>
+        </li>
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="assets/video/szene-magiesauger.mp4" aria-label="Film ansehen: Der Magiesauger, 51 Sekunden">
+              <img src="assets/img/szenen/szene-magiesauger.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Szene 3</span>
+            <span class="folge-titel">Der Magiesauger</span>
+            <span class="folge-dauer">Etwas Fremdes watet durch die Kanäle und sucht nach Magie.</span>
+            <span class="folge-stand">Im Januar für alle.</span>
+            <a class="folge-knopf" href="#newsletter">Folge 3 als Späher hören</a>
+          </div>
+        </li>
+        </ol>
+      </div>
+
       <ol class="folgen reveal">
           <li class="folge-karte folge-eins">
             <div class="folge-kopf">
@@ -205,6 +256,35 @@
         <ul class="stimmen-list" id="stimmen-list"></ul>
         <p class="stimmen-hinweis">Stimmen und Hafenklang sind mit ElevenLabs entstanden.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- WERKSTATT -->
+  <section id="werkstatt">
+    <div class="section-inner">
+      <span class="section-label">Die Werkstatt</span>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <h2 class="section-title">Wer hinter Tharvos steckt</h2>
+      <div class="autoren">
+        <figure class="autor" hidden><img src="assets/img/autor-julia.webp?v=2" alt="Porträt von Julia" width="600" height="750" decoding="async"><figcaption>Julia</figcaption></figure>
+        <figure class="autor" hidden><img src="assets/img/autor-arndt.webp" alt="Porträt von Arndt" width="600" height="750" decoding="async"><figcaption>Arndt</figcaption></figure>
+      </div>
+      <p class="welt-intro reveal">
+        Wir sind Julia und Arndt. Seit 2024 bauen wir an Tharvos. Tovi und Yara, die Stadt, ihre Gilden und Geheimnisse haben wir uns ausgedacht, und die Texte stammen von uns.
+      </p>
+      <p class="welt-intro reveal">
+        Geschliffen, geglättet und korrigiert haben wir sie auch mit KI. Dabei hat sich immer wieder gezeigt, wie viel an menschlichen Ideen hängt; manche mussten wir gegen den berüchtigten KI-Einheitsbrei verteidigen. Bilder, Stimmen und Klang entstehen ebenfalls mit KI-Werkzeugen, denn wir sind zwei Leute ohne Filmstudio und ohne Ensemble von Sprechern.
+      </p>
+      <p class="welt-intro reveal">
+        Wir wissen, dass viele von euch KI ablehnen, oft aus gutem Grund. Für uns ist sie ein Werkzeug, ähnlich wie Magie. Und wir alle wissen: Fällt Magie in die falschen Hände, wird es düster. Wir tragen dieses Werkzeug darum wie eine Laterne. Es soll den Weg zeigen, nicht die Stadt anzünden.
+      </p>
+      <div class="antag-teaser werkstatt-aufruf reveal">
+        <p class="antag-teaser-release">Gesucht: Sprecherinnen und Sprecher</p>
+        <p class="antag-hint">Das Hörspiel soll es auch von Menschen gesprochen geben. Dafür suchen wir Stimmen, die uns helfen. Meldet euch gern: <a href="mailto:info@hafenratten.de?subject=Sprecher%20f%C3%BCr%20das%20H%C3%B6rspiel">info@hafenratten.de</a></p>
+      </div>
+      <p class="welt-intro werkstatt-schluss reveal">
+        Das Kartenspiel gibt es übrigens, weil Arndt etwas gesucht hat, das er mit unserem Sohn spielen kann.
+      </p>
     </div>
   </section>
 
@@ -563,7 +643,6 @@
 
   
 
-  <!-- BUCH -->
   <section id="koenigsrutsche">
     <div class="section-inner">
       <span class="section-label">Tharvos zum Herumlaufen</span>
@@ -588,6 +667,7 @@
     </div>
   </section>
 
+  <!-- BUCH -->
   <section id="buch">
     <div class="section-inner">
       <span class="section-label">Hafenrattensaga</span>
@@ -639,35 +719,6 @@
             <p class="leseprobe-ende" lang="de">Weiter geht es im Buch. Späher erfahren als Erste, wann es erscheint.</p>
         </div>
       </details>
-    </div>
-  </section>
-
-  <!-- WERKSTATT -->
-  <section id="werkstatt">
-    <div class="section-inner">
-      <span class="section-label">Die Werkstatt</span>
-      <div class="ornament" aria-hidden="true"><span></span></div>
-      <h2 class="section-title">Wer hinter Tharvos steckt</h2>
-      <div class="autoren">
-        <figure class="autor" hidden><img src="assets/img/autor-julia.webp?v=2" alt="Porträt von Julia" width="600" height="750" decoding="async"><figcaption>Julia</figcaption></figure>
-        <figure class="autor" hidden><img src="assets/img/autor-arndt.webp" alt="Porträt von Arndt" width="600" height="750" decoding="async"><figcaption>Arndt</figcaption></figure>
-      </div>
-      <p class="welt-intro reveal">
-        Wir sind Julia und Arndt. Seit 2024 bauen wir an Tharvos. Tovi und Yara, die Stadt, ihre Gilden und Geheimnisse haben wir uns ausgedacht, und die Texte stammen von uns.
-      </p>
-      <p class="welt-intro reveal">
-        Geschliffen, geglättet und korrigiert haben wir sie auch mit KI. Dabei hat sich immer wieder gezeigt, wie viel an menschlichen Ideen hängt; manche mussten wir gegen den berüchtigten KI-Einheitsbrei verteidigen. Bilder, Stimmen und Klang entstehen ebenfalls mit KI-Werkzeugen, denn wir sind zwei Leute ohne Filmstudio und ohne Ensemble von Sprechern.
-      </p>
-      <p class="welt-intro reveal">
-        Wir wissen, dass viele von euch KI ablehnen, oft aus gutem Grund. Für uns ist sie ein Werkzeug, ähnlich wie Magie. Und wir alle wissen: Fällt Magie in die falschen Hände, wird es düster. Wir tragen dieses Werkzeug darum wie eine Laterne. Es soll den Weg zeigen, nicht die Stadt anzünden.
-      </p>
-      <div class="antag-teaser werkstatt-aufruf reveal">
-        <p class="antag-teaser-release">Gesucht: Sprecherinnen und Sprecher</p>
-        <p class="antag-hint">Das Hörspiel soll es auch von Menschen gesprochen geben. Dafür suchen wir Stimmen, die uns helfen. Meldet euch gern: <a href="mailto:info@hafenratten.de?subject=Sprecher%20f%C3%BCr%20das%20H%C3%B6rspiel">info@hafenratten.de</a></p>
-      </div>
-      <p class="welt-intro werkstatt-schluss reveal">
-        Das Kartenspiel gibt es übrigens, weil Arndt etwas gesucht hat, das er mit unserem Sohn spielen kann.
-      </p>
     </div>
   </section>
 
@@ -748,7 +799,7 @@
     <img id="lb-img" src="" alt="" />
   </div>
 
-  <script src="js/main.js?v=46" defer></script>
+  <script src="js/main.js?v=47" defer></script>
 
 </body>
 </html>
