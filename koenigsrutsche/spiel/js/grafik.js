@@ -1,0 +1,1 @@
+import{W}from"./werte.js";const P=new URLSearchParams(globalThis.location?.search??""),OHNE=new Set((P.get("ohne")??"").split(",").filter(Boolean));export const mit=name=>!OHNE.has(name)&&!OHNE.has("alles");export const staerke=(name,regler=name)=>mit(name)?W[regler]??1:0;export const PROBE=P.has("bild")||P.has("pruefen")||P.has("still");

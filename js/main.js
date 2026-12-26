@@ -61,12 +61,13 @@ onScroll();
 
 /* --- Nav: aktiver Abschnitt --- */
 const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-const sectionIds = ['hoeren', 'figuren', 'welt', 'spiel', 'buch', 'newsletter'];
+const sectionIds = ['hoeren', 'figuren', 'welt', 'spiel', 'koenigsrutsche', 'buch', 'newsletter'];
 const sectionMap = {};
 navLinks.forEach(link => {
   const id = link.getAttribute('href').slice(1);
   if (sectionIds.includes(id)) sectionMap[id] = link;
 });
+sectionMap.koenigsrutsche = sectionMap.spiel; // beide Spiele teilen sich einen Menüpunkt
 
 const activeObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
