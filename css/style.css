@@ -2033,6 +2033,29 @@ footer {
 .magie-titel { margin-bottom: 0.7rem; font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 600; line-height: 1.3; color: var(--gold); }
 .magie-text p { margin-bottom: 0.8rem; font-size: 1.06rem; line-height: 1.6; color: var(--schrift); }
 .magie-text p:last-child { margin-bottom: 0; }
+/* Skizzenblock: links die Zeichnung, rechts leicht daruntergeschoben das fertige Bild */
+.skizzen { grid-column: 1 / -1; padding: 0.4rem 0 0.8rem; text-align: center; }
+.skizzen-titel { margin-bottom: 0.4rem; font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.skizzen-hinweis { margin-bottom: 1.5rem; font-style: italic; font-size: 1.02rem; color: var(--schrift-weich); }
+.skizzen-paar { display: flex; align-items: flex-start; max-width: 740px; margin: 0 auto 0.4rem; }
+.skizzen-paar img {
+  flex: none;
+  width: 50.5%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.65);
+  cursor: zoom-in;
+  transition: transform 0.35s ease;
+}
+.skizze { position: relative; z-index: 1; transform: rotate(-2deg); }
+.ergebnis { position: relative; margin: 1.5rem 0 0 -1%; transform: rotate(1.4deg); }
+.skizzen-paar:nth-of-type(even) .skizze { transform: rotate(1.3deg); }
+.skizzen-paar:nth-of-type(even) .ergebnis { transform: rotate(-1.5deg); }
+.skizzen-paar img:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+@media (hover: hover) { .skizzen .skizzen-paar img:hover { z-index: 2; transform: rotate(0) scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .skizzen-paar img { transition: none; } }
 @media (max-width: 900px) {
   .magie { grid-template-columns: 1fr; gap: 1.2rem; max-width: 600px; padding: 1rem; }
   .magie-film { max-width: 440px; margin: 0 auto; }
