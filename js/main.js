@@ -827,8 +827,8 @@ if (hpKnopf) {
       const letzter = teil >= FOLGE1.teile.length - 1;
       if (letzter) {
         endeText.textContent = EN
-          ? 'That was episode 1. Scouts can hear episodes 2 and 3 right away. For everyone else they come in January.'
-          : 'Das war Folge 1. Späher hören Folge 2 und 3 sofort, für alle kommen sie im Januar.';
+          ? 'That was episode 1. Scouts can hear episodes 2 and 3 right away. They are coming soon for everyone else.'
+          : 'Das war Folge 1. Späher hören Folge 2 und 3 sofort, für alle anderen kommen sie bald.';
         weiterKnopf.hidden = true;
         zumSpaeher.hidden = false;
       } else {
@@ -905,18 +905,17 @@ document.querySelectorAll('.szene-start').forEach(start => start.addEventListene
 }));
 ['stimme-startet', 'hoerprobe-spielt'].forEach(n => window.addEventListener(n, () => szenenFilme.forEach(f => f.pause())));
 
-/* --- Flug über Tharvos: stumme Schleife spielt nur, solange sie zu sehen ist --- */
-const flugVideo = document.querySelector('.flug-video');
-if (flugVideo) {
+/* --- Flug über Tharvos und Laterne in der Werkstatt: stumme Schleifen spielen nur, solange sie zu sehen sind --- */
+document.querySelectorAll('.flug-video, .magie-film').forEach(film => {
   if (prefersReducedMotion) {
-    flugVideo.controls = true;
+    film.controls = true;
   } else {
     new IntersectionObserver(e => {
-      if (e[0].isIntersecting) { flugVideo.preload = 'auto'; flugVideo.play().catch(() => {}); }
-      else flugVideo.pause();
-    }, { threshold: 0.25 }).observe(flugVideo);
+      if (e[0].isIntersecting) { film.preload = 'auto'; film.play().catch(() => {}); }
+      else film.pause();
+    }, { threshold: 0.25 }).observe(film);
   }
-}
+});
 
 
 // Werkstatt: Porträts erst zeigen, wenn die Datei wirklich geladen ist
