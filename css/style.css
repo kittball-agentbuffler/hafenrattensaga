@@ -364,12 +364,10 @@ nav.opaque {
 /* Auf niedrigen Bildschirmen wird der Schriftzug kleiner, damit das Siegel darunter über den Köpfen
    der Runde am Feuer bleibt (Köpfe liegen bei mindestens 72 % der Bildschirmhöhe) */
 .hero-buehne .hero-titel {
-  max-width: clamp(260px, calc((72vh - 350px) * 3.013), min(880px, 94vw));
-  max-width: clamp(260px, calc((72svh - 350px) * 3.013), min(880px, 94vw));
+  max-width: clamp(260px, calc((72vh - 330px) * 3.013), min(880px, 94vw));
+  max-width: clamp(260px, calc((72svh - 330px) * 3.013), min(880px, 94vw));
 }
-.hero-buehne .hero-name-drop { margin-bottom: 0; }
 .hero-buehne .hero-scroll { margin-top: auto; margin-bottom: 1.25rem; }
-.hero-buehne + .hero-body { margin-top: 2.5rem; }
 
 .hero-content {
   position: relative;
@@ -386,7 +384,9 @@ nav.opaque {
   color: var(--gold);
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
   margin-bottom: 1.75rem;
+  text-wrap: balance;
 }
+.zusammen { white-space: nowrap; }
 
 /* Goldener Schriftzug „Die Hafenratten Saga“ (freigestellt, aus dem Spiel) */
 .hero-titel {
@@ -396,6 +396,8 @@ nav.opaque {
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.85)) drop-shadow(0 14px 30px rgba(0, 0, 0, 0.7));
 }
 
+
+/* 404-Seite: große Zahl */
 .hero-name-drop {
   font-family: 'Cinzel', serif;
   font-size: clamp(1.6rem, 4vw, 2.5rem);
@@ -1718,7 +1720,6 @@ footer {
 
 /* Schriftzug und Buchtitel blenden beim Laden langsam ein */
 #hero:has(.hero-eyebrow) .hero-titel { animation: einblenden 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-#hero:has(.hero-eyebrow) .hero-name-drop { animation: einblenden 1.6s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 #hero:has(.hero-eyebrow) .hoerprobe { animation: einblenden 1.6s 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 
 @keyframes einblenden {
@@ -1800,7 +1801,6 @@ footer {
     transition: none;
   }
   #hero:has(.hero-eyebrow) .hero-titel,
-  #hero:has(.hero-eyebrow) .hero-name-drop,
   .hoerprobe { animation: none; }
   .hafen-ton.an .welle { animation: none; }
   .hoerprobe:not(.gehoert) .hoerprobe-siegel { animation: none; }
@@ -2015,7 +2015,7 @@ footer {
 .werkstatt-aufruf .antag-teaser-release { margin-bottom: 0.45rem; color: var(--gold); }
 .werkstatt-aufruf .antag-hint { font-size: 1.02rem; margin-bottom: 0; line-height: 1.55; }
 .werkstatt-aufruf a { color: var(--gold); text-decoration: underline; text-decoration-color: rgba(220, 183, 103, 0.5); text-underline-offset: 3px; }
-#werkstatt .werkstatt-schluss { font-style: italic; color: var(--schrift-weich); margin-bottom: 0.5rem; }
+.spiel-anlass { text-wrap: balance; max-width: 680px; margin: -1.4rem auto 2.4rem; text-align: center; font-style: italic; color: var(--schrift-weich); }
 /* Gedanken zur KI: Laterne als stumme Schleife, daneben der Text */
 .magie {
   display: grid;
@@ -2034,28 +2034,6 @@ footer {
 .magie-text p { margin-bottom: 0.8rem; font-size: 1.06rem; line-height: 1.6; color: var(--schrift); }
 .magie-text p:last-child { margin-bottom: 0; }
 /* Skizzenblock: links die Zeichnung, rechts leicht daruntergeschoben das fertige Bild */
-.skizzen { grid-column: 1 / -1; padding: 0.4rem 0 0.8rem; text-align: center; }
-.skizzen-titel { margin-bottom: 0.4rem; font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
-.skizzen-hinweis { margin-bottom: 1.5rem; font-style: italic; font-size: 1.02rem; color: var(--schrift-weich); }
-.skizzen-paar { display: flex; align-items: flex-start; max-width: 740px; margin: 0 auto 0.4rem; }
-.skizzen-paar img {
-  flex: none;
-  width: 50.5%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 2px;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.65);
-  cursor: zoom-in;
-  transition: transform 0.35s ease;
-}
-.skizze { position: relative; z-index: 1; transform: rotate(-2deg); }
-.ergebnis { position: relative; margin: 1.5rem 0 0 -1%; transform: rotate(1.4deg); }
-.skizzen-paar:nth-of-type(even) .skizze { transform: rotate(1.3deg); }
-.skizzen-paar:nth-of-type(even) .ergebnis { transform: rotate(-1.5deg); }
-.skizzen-paar img:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-@media (hover: hover) { .skizzen .skizzen-paar img:hover { z-index: 2; transform: rotate(0) scale(1.02); } }
-@media (prefers-reduced-motion: reduce) { .skizzen-paar img { transition: none; } }
 @media (max-width: 900px) {
   .magie { grid-template-columns: 1fr; gap: 1.2rem; max-width: 600px; padding: 1rem; }
   .magie-film { max-width: 440px; margin: 0 auto; }
@@ -2088,6 +2066,8 @@ footer {
   mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
 }
 .faecher-spur::-webkit-scrollbar { display: none; }
+.faecher-spur { transition: opacity 0.28s ease; }
+.faecher-spur.blendet { opacity: 0; }
 .faecher-spur > .char-card,
 .faecher-spur > .antag-card {
   flex: 0 0 var(--karte);
@@ -2163,6 +2143,8 @@ footer {
   }
   .faecher-spur > .char-card,
   .faecher-spur > .antag-card { margin-inline: -1.4rem; }
+  .faecher-spur > :first-child { margin-left: 0; }
+  .faecher-spur > :last-child { margin-right: 0; }
   .faecher-pfeil { width: 38px; height: 38px; margin-top: -19px; }
   .faecher-zurueck { left: 0.25rem; }
   .faecher-weiter { right: 0.25rem; }
@@ -2301,35 +2283,75 @@ footer {
   cursor: pointer;
 }
 
-/* === FIGUREN: Reiter für die drei Gruppen === */
-.reiter-leiste {
+/* === FIGUREN: drei Tafeln mit Köpfen, die laufende Gruppe leuchtet und füllt ihren Balken === */
+.gruppen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  max-width: 900px;
+  margin: -0.75rem auto 0.4rem;
+}
+.gruppe {
+  position: relative;
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: -0.5rem auto 0.6rem;
-}
-.reiter {
-  padding: 0.5rem 1rem;
-  font-family: 'Cinzel', serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--schrift-weich);
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(220, 183, 103, 0.25);
-  border-radius: 999px;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 0.5rem 1rem;
+  overflow: hidden;
+  font: inherit;
+  color: inherit;
+  background: rgba(8, 5, 3, 0.42);
+  border: 1px solid rgba(220, 183, 103, 0.24);
+  border-radius: 6px;
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.55);
   cursor: pointer;
+  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
 }
-.reiter:hover { color: var(--gold); border-color: rgba(220, 183, 103, 0.55); }
-.reiter[aria-selected="true"] { color: #1a110b; background: radial-gradient(circle at 40% 35%, var(--messing-hi), var(--messing-tief)); border-color: transparent; }
-#reiter-gegner[aria-selected="true"] { background: radial-gradient(circle at 40% 35%, #e0a07a, #7c3a1f); color: #170c06; }
-.reiter:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.reiter-tafel[hidden] { display: none; }
-.reiter-tafel .antag-teaser { margin-top: 1.5rem; }
-@media (max-width: 480px) {
-  .reiter { font-size: 0.7rem; padding: 0.45rem 0.75rem; }
+.gruppe:hover { border-color: rgba(220, 183, 103, 0.6); }
+.gruppe:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.gruppe[aria-current="true"] {
+  background: rgba(8, 5, 3, 0.72);
+  border-color: rgba(220, 183, 103, 0.85);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.5), 0 0 26px rgba(255, 176, 84, 0.24);
+}
+.gruppe-koepfe { display: flex; justify-content: center; }
+.gruppe-koepfe img {
+  width: 66px;
+  height: 66px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, var(--messing-hi), var(--messing-tief), var(--messing), #5b3f14, var(--messing-hi)) border-box;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+  object-fit: cover;
+  filter: saturate(0.55) brightness(0.68);
+  transition: filter 0.4s;
+}
+.gruppe-koepfe img + img { margin-left: -13px; }
+.gruppe-koepfe img:nth-child(2) { position: relative; z-index: 1; }
+.gruppe:hover .gruppe-koepfe img { filter: saturate(0.8) brightness(0.88); }
+.gruppe[aria-current="true"] .gruppe-koepfe img { filter: none; }
+.gruppe-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.gruppe-lauf { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(220, 183, 103, 0.14); }
+.gruppe-lauf span { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(to right, var(--messing-tief), var(--messing-hi)); }
+.faecher-punkt[hidden] { display: none; }
+/* Anhalten und weiterlaufen lassen */
+.faecher-pause { display: grid; place-items: center; width: 30px; height: 30px; margin: -7px 0 0 0.5rem; padding: 0; border: none; border-radius: 50%; background: var(--knopf-bild) center / cover no-repeat; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); cursor: pointer; }
+.faecher-pause svg { width: 17px; height: 17px; fill: #24160a; }
+.faecher-pause:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 768px) {
+  .gruppen { gap: 0.4rem; margin-top: -0.9rem; }
+  .gruppe { gap: 0.45rem; padding: 0.6rem 0.15rem 0.7rem; }
+  .gruppe-koepfe img { width: 42px; height: 42px; border-width: 2px; }
+  .gruppe-koepfe img + img { margin-left: -11px; }
+  .gruppe-name { font-size: 0.6rem; letter-spacing: 0.03em; }
 }
 
 /* Karten kompakt: Vorschau im Querformat, groß beim Antippen */
@@ -2509,7 +2531,7 @@ footer {
 .hero-cta,
 .folge-knopf,
 .hafen-ton,
-.reiter[aria-selected="true"] {
+.gruppe[aria-current="true"] .gruppe-name {
   background: none;
   border-style: solid;
   border-width: 7px 15px;
@@ -2525,19 +2547,16 @@ footer {
 .hafen-ton { padding: 0.12rem 0.35rem; opacity: 1; }
 .btn:hover, .hero-cta:hover, .folge-knopf:hover, .hafen-ton:hover { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6)) brightness(1.08); }
 .btn:active, .hero-cta:active { box-shadow: none; transform: translateY(1px); }
-#reiter-gegner[aria-selected="true"] { background: none; border-image-source: var(--plakette-gruen); color: #1c1309; }
-.reiter {
-  background: none;
+.gruppe[data-gruppe="gegner"][aria-current="true"] .gruppe-name { border-image-source: var(--plakette-gruen); }
+.gruppe-name {
   border-style: solid;
   border-width: 7px 15px;
   border-image: var(--plakette-dunkel) 28 70 fill / 7px 15px stretch;
-  border-radius: 0;
-  padding: 0.2rem 0.5rem;
-  color: var(--schrift-weich);
+  padding: 0.2rem 0.4rem;
+  color: var(--gold);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
-.reiter:hover { color: var(--gold); border-color: transparent; }
-.reiter[aria-selected="true"] { padding: 0.2rem 0.5rem; }
+@media (max-width: 768px) { .gruppe-name, .gruppe[aria-current="true"] .gruppe-name { border-width: 5px 9px; border-image-width: 5px 9px; padding: 0.1rem 0; } }
 
 /* Runde Messingknöpfe: Pfeile, Pause in der Leiste, 15 s zurück */
 .faecher-pfeil,
@@ -2614,7 +2633,7 @@ footer {
 .karte-wrap img[src*="weltkarte"] { object-position: 50% 52%; }
 
 /* Schrift auf Messing wie eingeprägt */
-.btn, .hero-cta, .folge-knopf, .hafen-ton, .reiter[aria-selected="true"], .karte-label {
+.btn, .hero-cta, .folge-knopf, .hafen-ton, .gruppe[aria-current="true"] .gruppe-name, .karte-label {
   color: #2b1b0b;
   text-shadow: 0 1px 0 rgba(255, 238, 196, 0.85), 0 -1px 0 rgba(40, 22, 6, 0.55);
 }
@@ -2678,7 +2697,7 @@ footer {
 .folge-spaeher.folge-bild .folge-knopf { margin-top: auto; }
 
 /* Messingschilder lesbarer: ruhige Mitte im Bild, Schrift fett und dunkel wie eingeschlagen */
-.btn, .hero-cta, .folge-knopf, .hafen-ton, .reiter[aria-selected="true"], .karte-label, .leseprobe-knopf {
+.btn, .hero-cta, .folge-knopf, .hafen-ton, .gruppe[aria-current="true"] .gruppe-name, .karte-label, .leseprobe-knopf {
   font-weight: 700;
   color: #1d1105;
   text-shadow: 0 1px 0 rgba(255, 241, 206, 0.75), 0 -1px 0 rgba(30, 16, 4, 0.35);
@@ -2720,7 +2739,7 @@ footer::before {
 /* Stadtkarte im Atlas-Stil: Name steht wie auf der Weltkarte schon im Bild */
 .karte-wrap:has(img[src*="stadtkarte"]) .karte-label { display: none; }
 
-/* Stadtflug unter dem Startbild: mittig, im selben Holzrahmen mit Tau wie die Bereiche darunter.
+/* Stadtflug zwischen Hörspiel und Figuren: mittig, im selben Holzrahmen mit Tau wie die Bereiche darunter.
    Das Bild bleibt höchstens 820 px breit, damit Bildfehler nicht auffallen */
 .kino-band {
   --breite: min(900px, calc(100vw - 2rem));
@@ -2738,11 +2757,19 @@ footer::before {
 .kino-titel { position: absolute; left: 0; right: 0; bottom: 7%; z-index: 1; margin: 0; text-align: center; pointer-events: none;
   font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(0.75rem, 1.3vw, 1.1rem);
   color: var(--gold); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.9); }
-.kino-band + .hero-body { margin-top: 1.5rem; }
-@media (max-width: 768px) { .kino-band { --breite: calc(100vw - 1rem); margin-top: 1rem; } }
+.kino-allein { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+@media (max-width: 768px) { .kino-band { --breite: calc(100vw - 1rem); margin-top: 1rem; margin-bottom: 1rem; } }
 
-/* Einleitung als kurzer Hook statt Texttafel */
-.hero-hook { font-size: 1.25rem; line-height: 1.6; text-align: center; max-width: 720px; }
+/* Zwei Sätze eröffnen das Hörspiel, danach kommt gleich Folge 1 */
+.hoerspiel-auftakt { max-width: 720px; margin: 0 auto 0.9rem; text-align: center; font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.55; font-style: italic; color: var(--schrift); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+/* Folge 1 ist der Mittelpunkt im Kopf: am großen Bildschirm ein größeres Siegel */
+@media (min-width: 769px) {
+  .hoerprobe-knopf { gap: 1.05rem; padding: 0.45rem 1.6rem 0.45rem 0.45rem; border-radius: 52px 14px 14px 52px; }
+  .hoerprobe-siegel { width: 76px; height: 76px; }
+  .hoerprobe-symbol { width: 28px; height: 28px; }
+  .hoerprobe-titel { font-size: 1.2rem; }
+  .hoerprobe-sub { font-size: 1.12rem; }
+}
 /* Späher: Altersbestätigung */
 .spaeher-alter { display: flex; align-items: flex-start; gap: 0.55rem; max-width: 520px; margin: 0.9rem auto 0; font-size: 0.95rem; line-height: 1.45; color: var(--schrift-weich); text-align: left; cursor: pointer; }
 .spaeher-alter input { margin-top: 0.25rem; width: 1.05rem; height: 1.05rem; accent-color: #b88a3e; flex: none; }
@@ -2753,9 +2780,8 @@ footer::before {
 }
 #newsletter .eltern { margin: 0 auto 2rem; }
 
-/* Mitte: Kopfbereich breit genug für das Logo, Hook-Tafel mittig */
+/* Mitte: Kopfbereich breit genug für das Logo */
 .hero-content { max-width: min(900px, 94vw); }
-.hero-hook { margin-left: auto; margin-right: auto; }
 
 /* Lebende Postkarte im Kopf: dieselbe Lage wie das Startbild, blendet ein, sobald sie spielt */
 .hero-postkarte {

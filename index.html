@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 
-  <link rel="stylesheet" href="css/style.css?v=73" />
+  <link rel="stylesheet" href="css/style.css?v=75" />
 
   <script type="application/ld+json">
   {
@@ -73,8 +73,8 @@
     </button>
     <ul class="nav-links">
       <li><a href="#hoeren">Hören</a></li>
-      <li><a href="#welt">Welt</a></li>
       <li><a href="#figuren">Figuren</a></li>
+      <li><a href="#welt">Welt</a></li>
       <li><a href="#spiel">Spiele</a></li>
       <li><a href="#buch">Buch</a></li>
       <li><a class="nav-spaeher" href="#newsletter">Späher</a></li>
@@ -95,9 +95,8 @@
     <p class="untertitel" aria-hidden="true"></p>
     <div class="hero-content">
       <div class="hero-buehne">
-      <p class="hero-eyebrow">Düstere Abenteuer-Fantasy &middot; Ab 12 Jahren</p>
+      <p class="hero-eyebrow"><span class="zusammen">Düstere Abenteuer-Fantasy&nbsp;&middot;</span> <span class="zusammen">Ab 12 Jahren</span></p>
       <img class="hero-titel" src="assets/img/logo-hafenrattensaga.webp" width="1600" height="531" alt="Die Hafenratten Saga" fetchpriority="high" />
-      <p class="hero-name-drop">Die Hafenratten von Tharvos.</p>
       <div class="hoerprobe">
         <button class="hoerprobe-knopf" type="button" aria-pressed="false" aria-label="Folge 1 des Hörspiels abspielen">
           <span class="hoerprobe-siegel">
@@ -110,21 +109,8 @@
           </span>
         </button>
       </div>
-      <a class="hero-scroll" href="#einleitung" aria-hidden="true">&#8964; Weiter</a>
+      <a class="hero-scroll" href="#hoeren" aria-hidden="true">&#8964; Zum Hörspiel</a>
       </div>
-      <!-- Flug über Tharvos: breites Kinoband direkt unter dem Startbild, spielt stumm, solange es zu sehen ist -->
-      <div class="kino-band">
-        <video class="flug-video" muted loop playsinline preload="none" poster="assets/img/stadtflug-start.jpg" aria-label="Flug über Tharvos am Abend: vom weiten Hafen über die Unterstadt, an Stadtmauer und Villen vorbei bis zum schwarzen Dom">
-            <source src="assets/video/tharvos-stadtflug-720.mp4" type="video/mp4" media="(max-width: 899px)">
-            <source src="assets/video/tharvos-stadtflug-1080.mp4" type="video/mp4">
-          </video>
-        <p class="kino-titel" aria-hidden="true">Ein Flug über Tharvos</p>
-      </div>
-      <p class="hero-body hero-hook" id="einleitung">
-        Yara und Tovi kommen barfuß nach Tharvos, mit nichts als einander.<br>
-        Was sie nicht ahnen: Tharvos hat sie nicht zufällig angespült.
-      </p>
-      <a class="hero-cta" href="#hoeren">&rarr; Betritt die Welt</a>
     </div>
   </section>
 
@@ -135,6 +121,10 @@
       <div class="ornament" aria-hidden="true"><span></span></div>
       <h2 class="section-title">Das Hörspiel</h2>
 
+      <p class="hoerspiel-auftakt reveal">
+        Yara und Tovi kommen barfuß nach Tharvos, mit nichts als einander.<br>
+        Was sie nicht ahnen: Tharvos hat sie nicht zufällig angespült.
+      </p>
       <p class="welt-intro hoerspiel-intro reveal">Band 1 als Hörspiel, mit vielen Stimmen, Musik und den Geräuschen des Hafens. Folge 1 könnt ihr hier gleich hören.</p>
       <ol class="folgen reveal">
           <li class="folge-karte folge-eins">
@@ -195,6 +185,269 @@
             <a class="folge-knopf" href="#newsletter">Späher werden</a>
           </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- Flug über Tharvos: breites Kinoband unter den Folgen, spielt stumm, solange es zu sehen ist -->
+  <div class="kino-band kino-allein">
+    <video class="flug-video" muted loop playsinline preload="none" poster="assets/img/stadtflug-start.jpg" aria-label="Flug über Tharvos am Abend: vom weiten Hafen über die Unterstadt, an Stadtmauer und Villen vorbei bis zum schwarzen Dom">
+        <source src="assets/video/tharvos-stadtflug-720.mp4" type="video/mp4" media="(max-width: 899px)">
+        <source src="assets/video/tharvos-stadtflug-1080.mp4" type="video/mp4">
+      </video>
+    <p class="kino-titel" aria-hidden="true">Ein Flug über Tharvos</p>
+  </div>
+
+  <!-- FIGUREN -->
+  <section id="figuren">
+    <div class="section-inner">
+      <span class="section-label">Gilden-Archiv</span>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <h2 class="section-title">Die Figuren</h2>
+
+      <!-- Drei Gruppen, 24 Figuren in einem Fächer: main.js schaltet von selbst weiter, die Tafeln zeigen, welche Gruppe gerade dran ist -->
+      <div class="gruppen" role="group" aria-label="Figurengruppen">
+        <button class="gruppe" type="button" data-gruppe="helden" aria-current="true">
+          <span class="gruppe-koepfe" aria-hidden="true"><img src="assets/img/figuren/gruppe-helden-1.webp" alt="" width="168" height="168" loading="lazy"><img src="assets/img/figuren/gruppe-helden-2.webp" alt="" width="168" height="168" loading="lazy"><img src="assets/img/figuren/gruppe-helden-3.webp" alt="" width="168" height="168" loading="lazy"></span>
+          <span class="gruppe-name">Unsere Helden</span>
+          <span class="gruppe-lauf" aria-hidden="true"><span></span></span>
+        </button>
+        <button class="gruppe" type="button" data-gruppe="verborgene" aria-current="false">
+          <span class="gruppe-koepfe" aria-hidden="true"><img src="assets/img/figuren/gruppe-verborgene-1.webp" alt="" width="168" height="168" loading="lazy"><img src="assets/img/figuren/gruppe-verborgene-2.webp" alt="" width="168" height="168" loading="lazy"><img src="assets/img/figuren/gruppe-verborgene-3.webp" alt="" width="168" height="168" loading="lazy"></span>
+          <span class="gruppe-name">Verborgene Absichten</span>
+          <span class="gruppe-lauf" aria-hidden="true"><span></span></span>
+        </button>
+        <button class="gruppe" type="button" data-gruppe="gegner" aria-current="false">
+          <span class="gruppe-koepfe" aria-hidden="true"><img src="assets/img/figuren/gruppe-gegner-1.webp" alt="" width="168" height="168" loading="lazy"><img src="assets/img/figuren/gruppe-gegner-2.webp" alt="" width="168" height="168" loading="lazy"><img src="assets/img/figuren/gruppe-gegner-3.webp" alt="" width="168" height="168" loading="lazy"></span>
+          <span class="gruppe-name">Gegner und Fieslinge</span>
+          <span class="gruppe-lauf" aria-hidden="true"><span></span></span>
+        </button>
+      </div>
+
+      <div class="char-grid">
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="assets/img/tovi.jpg" alt="Tovi, ein Funkenkind" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Tovi</div>
+            <div class="char-role">Ein Funkenkind</div>
+            <div class="char-quote">Die Stimme in seinem Kopf kennt die Antwort. Er muss sie erst noch finden.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="assets/img/yara.jpg" alt="Yara, Hafenratte und Schwester" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Yara</div>
+            <div class="char-role">Hafenratte und Schwester</div>
+            <div class="char-quote">Loyalität ist für sie kein Gefühl. Es ist ein Entschluss.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="assets/img/grymm.jpg" alt="Grymm, Ausbilder der Hafenratten" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Grymm</div>
+            <div class="char-role">Ausbilder der Hafenratten</div>
+            <div class="char-quote">Drei Versuche. Wer beim zweiten noch zweifelt, schafft den dritten nicht.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="assets/img/figuren/nimara.webp" alt="Prinzessin Nimara von Velmaris" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Prinzessin Nimara</div>
+            <div class="char-role">Prinzessin von Velmaris</div>
+            <div class="char-quote">Liest schneller als andere denken. Ihr Rollstuhl hält sie nicht auf. Ihr Wissen schon eher.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="assets/img/figuren/cian.webp" alt="Cian Altaki, Küchenjunge aus Asharu" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Cian Altaki</div>
+            <div class="char-role">Küchenjunge aus Asharu</div>
+            <div class="char-quote">Aus den Südlanden von Asharu bis nach Tharvos. Der Koch der Gilde hat immer eine Geschichte parat.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="assets/img/figuren/gruba.webp" alt="Gruba, Meisterin der Mondküche" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Gruba</div>
+            <div class="char-role">Meisterin der Mondküche</div>
+            <div class="char-quote">Kocht für alle, die sonst nichts haben. Fragt nie, woher du kommst. Nur, ob du Hunger hast.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="assets/img/figuren/vynn.webp" alt="Vynn, Dunkelelf Meisterdieb" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Vynn</div>
+            <div class="char-role">Dunkelelf Meisterdieb</div>
+            <div class="char-quote">Er spricht selten, doch wenn er es tut, hört jeder zu.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="assets/img/bruppo-gobbo.jpg" alt="Bruppo, ein Gobbo aus den Rostklippen" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Bruppo</div>
+            <div class="char-role">Ein Gobbo aus den Rostklippen</div>
+            <div class="char-quote">Hat seine eigenen Regeln. Hält sich auch daran. Und irgendwie funktioniert das.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="assets/img/figuren/panjim.webp" alt="Panjim Faro, Schmugglerkapitän" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Panjim Faro</div>
+            <div class="char-role">Schmugglerkapitän</div>
+            <div class="char-quote">Auf den Meeren von Velmaris kennt ihn jeder. Was er wirklich transportiert, weiß niemand.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="assets/img/figuren/tsu.webp" alt="Tsu, die Beste der Ratten" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Tsu</div>
+            <div class="char-role">Die Beste der Ratten</div>
+            <div class="char-quote">Redet wenig. Beobachtet alles. Weiß mehr, als sie zeigt.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="assets/img/figuren/brom.webp" alt="Brom, Gildenboss" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Brom</div>
+            <div class="char-role">Gildenboss</div>
+            <div class="char-quote">Er ist der König der Diebe und der Chef der Hafenratten. Wer ihm einmal gegenübersaß, vergisst ihn nicht.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="assets/img/maren.jpg" alt="Maren, Novizin der Barmherzigen Schwestern" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Maren</div>
+            <div class="char-role">Novizin der Barmherzigen Schwestern</div>
+            <div class="char-quote">Sie heilt, wen der Orden vergessen hat. Und stellt dabei Fragen, die man besser nicht laut stellt.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="assets/img/wuelle.webp" alt="Wülle, Gobbo-Oma der Rostklippen" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Wülle</div>
+            <div class="char-role">Gobbo-Oma der Rostklippen</div>
+            <div class="char-quote">„Gobbos sehen nie was“, sagt sie. Trotzdem weiß sie immer, wo man sich verstecken muss.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="assets/img/kryk.webp" alt="Kryk, Dunkelelf und Herr der Werkstatt" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Kryk</div>
+            <div class="char-role">Dunkelelf und Herr der Werkstatt</div>
+            <div class="char-quote">Er hat seine Werkstatt seit Jahren nicht verlassen. Man sagt, er habe vergessen, wie der Himmel aussieht.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="assets/img/sterndeuterin.webp" alt="Die Sterndeuterin, Sterndeuterin von Samur" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Die Sterndeuterin</div>
+            <div class="char-role">Sterndeuterin von Samur</div>
+            <div class="char-quote">Sie liest in den Sternen, was du in der Hand hältst. Wem sie dient, verrät sie keinem.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="assets/img/verhuellter.webp" alt="Ein Verhüllter, Aus der Tiefe unter den Frostzähnen" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Ein Verhüllter</div>
+            <div class="char-role">Aus der Tiefe unter den Frostzähnen</div>
+            <div class="char-quote">Uralt, still und auf keiner Seite. Was die Verhüllten wissen, behalten sie für sich. Noch.</div>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="assets/img/figuren/sorath.webp" alt="Sorath Arrys, Erzinquisitor des Ordens der Reinen Flamme" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Sorath Arrys</div>
+            <div class="antag-tag">Erzinquisitor des Ordens der Reinen Flamme</div>
+            <p class="antag-desc">Er nennt es Befreiung. Die Städte, die er besucht hat, nennen es anders.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="assets/img/figuren/zabor.webp" alt="Gräfin van Zabor, Herrin des Hafenviertels" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Gräfin van Zabor</div>
+            <div class="antag-tag">Herrin des Hafenviertels</div>
+            <p class="antag-desc">Die reichste Frau von Tharvos. Man sagt, sie sei sogar mächtiger als der König selbst.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="assets/img/figuren/lysara.webp" alt="Lysara Varanth, Kriegsfürstin von Dorngard" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Lysara Varanth</div>
+            <div class="antag-tag">Kriegsfürstin von Dorngard</div>
+            <p class="antag-desc">Sie ist Soraths rechte Hand und führt stets eine scharfe Klinge.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="assets/img/figuren/kale.webp" alt="Kale, der Bully der Hafenratten" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Kale</div>
+            <div class="antag-tag">Der Bully der Hafenratten</div>
+            <p class="antag-desc">Laut, stark und fies... Besonders zu schwächeren Kindern.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="assets/img/harren.webp" alt="Hauptmann Harren, Hauptmann der Stadtwache" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Hauptmann Harren</div>
+            <div class="antag-tag">Hauptmann der Stadtwache</div>
+            <p class="antag-desc">Er lächelt nicht, er rechnet. Er sammelt Gesichter, bis er das Muster sieht.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="assets/img/soeldnerfuehrerin.webp" alt="Die Söldnerführerin, Söldnerführerin aus Zahrun" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Die Söldnerführerin</div>
+            <div class="antag-tag">Söldnerführerin aus Zahrun</div>
+            <p class="antag-desc">Sie verkauft ihre Klingen an jeden, der zahlt. Sie fragt nie, wofür, nur wie viel.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="assets/img/kriegsmutter.webp" alt="Die Kriegsmutter, Heerführerin aus dem tiefen Süden" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Die Kriegsmutter</div>
+            <div class="antag-tag">Heerführerin aus dem tiefen Süden</div>
+            <p class="antag-desc">Ihr Panzer ist hart wie Stein. Wo sie marschiert, folgt ihr ein ganzes Volk.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="assets/img/aldara.webp" alt="Schwester Aldara, Führt die Novizinnen des Ordens" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Schwester Aldara</div>
+            <div class="antag-tag">Führt die Novizinnen des Ordens</div>
+            <p class="antag-desc">Staunen duldet sie nicht. Freude an der Welt hält sie für den ersten Schritt zur Sünde.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="antag-teaser reveal">
+        <p class="antag-hint">Mehr wird bekannt, wenn die Zeit gekommen ist.</p>
+        <p class="antag-teaser-release">Band 1 erscheint 2027</p>
+      </div>
+
       <div class="divider-ornament" aria-hidden="true">&#9670; &#9670; &#9670;</div>
 
       <!-- Stimmen aus Tharvos: Player werden aus dem STIMMEN-Array in main.js gerendert -->
@@ -204,6 +457,10 @@
         Gildenarchiv, kein Auszug aus dem Buch.</p>
         <ul class="stimmen-list" id="stimmen-list"></ul>
         <p class="stimmen-hinweis">Stimmen und Hafenklang wurden mithilfe von KI erzeugt.</p>
+      </div>
+      <div class="antag-teaser werkstatt-aufruf reveal">
+        <p class="antag-teaser-release">Gesucht: Sprecherinnen und Sprecher</p>
+        <p class="antag-hint">Das Hörspiel soll es auch von Menschen gesprochen geben. Dafür suchen wir Stimmen, die uns helfen. Meldet euch gern: <a href="mailto:info@hafenratten.de?subject=Sprecher%20f%C3%BCr%20das%20H%C3%B6rspiel">info@hafenratten.de</a></p>
       </div>
     </div>
   </section>
@@ -235,91 +492,6 @@
           <p>Dem setzen wir Tharvos entgegen. Darin stecken unser Herzblut und unsere eigenen Ideen. Jeder Ort ist von uns erdacht, auch wie er aussieht. Manches begann als recht plumpe Zeichnung, und jede Zeile ging durch unsere Hände. Sich eine Welt auszudenken, gehört zum Schönsten, was man als Mensch erleben kann, und das lassen wir uns von keinem Automatismus nehmen.</p>
           <p>Darum hat die Magie bei uns klare Grenzen. Was in Tharvos geschieht, entscheiden wir. Wir tragen sie wie eine Laterne: Sie soll den Weg zeigen, nicht die Stadt anzünden.</p>
         </div>
-        <div class="skizzen">
-          <p class="skizzen-titel">Aus unserem Skizzenblock</p>
-          <p class="skizzen-hinweis">Links unsere Zeichnung, rechts das fertige Bild.</p>
-          <div class="skizzen-paar">
-            <img class="skizze" src="assets/img/skizzen/bruppo-skizze.webp" alt="Bleistiftskizze von Bruppo, einem Gobbo mit Ohrringen, der winkt" width="960" height="720" loading="lazy" decoding="async" data-lightbox>
-            <img class="ergebnis" src="assets/img/skizzen/bruppo-fertig.webp" alt="Bruppo als fertige Figur, mit Weste und großen schwarzen Augen" width="960" height="720" loading="lazy" decoding="async" data-lightbox>
-          </div>
-          <div class="skizzen-paar">
-            <img class="skizze" src="assets/img/skizzen/stadt-skizze.webp" alt="Bleistiftskizze von Tharvos: oben der Palast, darunter Dom und Mauer, rechts die Rostklippen" width="960" height="720" loading="lazy" decoding="async" data-lightbox>
-            <img class="ergebnis" src="assets/img/skizzen/stadt-fertig.webp" alt="Die fertige Stadtkarte von Tharvos" width="960" height="720" loading="lazy" decoding="async" data-lightbox>
-          </div>
-          <div class="skizzen-paar">
-            <img class="skizze" src="assets/img/skizzen/karte-skizze.webp" alt="Bleistiftskizze der Weltkarte mit Tharvos, Silbermeer und Asharu" width="960" height="720" loading="lazy" decoding="async" data-lightbox>
-            <img class="ergebnis" src="assets/img/skizzen/karte-fertig.webp" alt="Die fertige Weltkarte rund um das Silbermeer" width="960" height="720" loading="lazy" decoding="async" data-lightbox>
-          </div>
-        </div>
-      </div>
-      <div class="antag-teaser werkstatt-aufruf reveal">
-        <p class="antag-teaser-release">Gesucht: Sprecherinnen und Sprecher</p>
-        <p class="antag-hint">Das Hörspiel soll es auch von Menschen gesprochen geben. Dafür suchen wir Stimmen, die uns helfen. Meldet euch gern: <a href="mailto:info@hafenratten.de?subject=Sprecher%20f%C3%BCr%20das%20H%C3%B6rspiel">info@hafenratten.de</a></p>
-      </div>
-      <p class="welt-intro werkstatt-schluss reveal">
-        Das Kartenspiel gibt es übrigens, weil Arndt etwas gesucht hat, das er mit unserem Sohn spielen kann.
-      </p>
-    </div>
-  </section>
-
-  <!-- KURZE FILME: main.js setzt den Spieler beim Antippen ein -->
-  <section id="filme">
-    <div class="section-inner">
-      <span class="section-label">Kurze Filme</span>
-      <div class="ornament" aria-hidden="true"><span></span></div>
-      <h2 class="section-title">Tharvos als Mikrodrama?</h2>
-
-      <p class="welt-intro reveal">Wir überlegen, die Saga auch als Serie aus kurzen Filmen zu erzählen. Drei Szenen aus dem Hörspiel gibt es schon, keine länger als eine Minute.</p>
-      <div class="szenen-block reveal">
-        <ol class="szenen" tabindex="0" aria-label="Drei Szenen aus Tharvos">
-        <li class="szene-karte">
-          <div class="szene-bild">
-            <a class="szene-start" href="assets/video/szene-tuer-mit-schloss.mp4" aria-label="Film ansehen: Eine Tür mit Schloss, 51 Sekunden">
-              <img src="assets/img/szenen/szene-tuer-mit-schloss.webp" alt="" width="720" height="1280" loading="lazy">
-              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            </a>
-          </div>
-          <div class="szene-text">
-            <span class="folge-nr">Szene 1</span>
-            <span class="folge-titel">Eine Tür mit Schloss</span>
-            <span class="folge-dauer">Yara weckt ihren Bruder im alten Beiboot.</span>
-            <button class="folge-knopf" type="button" data-folge1-teil="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Folge 1 hören</button>
-          </div>
-        </li>
-        <li class="szene-karte">
-          <div class="szene-bild">
-            <a class="szene-start" href="assets/video/szene-unwichtig.mp4" aria-label="Film ansehen: Unwichtig, 51 Sekunden">
-              <img src="assets/img/szenen/szene-unwichtig.webp" alt="" width="720" height="1280" loading="lazy">
-              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            </a>
-          </div>
-          <div class="szene-text">
-            <span class="folge-nr">Szene 2</span>
-            <span class="folge-titel">Unwichtig</span>
-            <span class="folge-dauer">Razzia in den Rostklippen. Nur ein Spalt trennt Tovi von den Wachen.</span>
-            <button class="folge-knopf" type="button" data-folge1-teil="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Weiter in Folge 1</button>
-          </div>
-        </li>
-        <li class="szene-karte">
-          <div class="szene-bild">
-            <a class="szene-start" href="assets/video/szene-magiesauger.mp4" aria-label="Film ansehen: Der Magiesauger, 51 Sekunden">
-              <img src="assets/img/szenen/szene-magiesauger.webp" alt="" width="720" height="1280" loading="lazy">
-              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            </a>
-          </div>
-          <div class="szene-text">
-            <span class="folge-nr">Szene 3</span>
-            <span class="folge-titel">Der Magiesauger</span>
-            <span class="folge-dauer">Etwas Fremdes watet durch die Kanäle und sucht nach Magie.</span>
-            <span class="folge-stand">Bald hier für alle.</span>
-            <a class="folge-knopf" href="#newsletter">Folge 3 als Späher hören</a>
-          </div>
-        </li>
-        </ol>
-      </div>
-      <div class="antag-teaser werkstatt-aufruf reveal">
-        <p class="antag-teaser-release">Was meint ihr?</p>
-        <p class="antag-hint">Soll es mehr davon geben? Schreibt uns gern: <a href="mailto:info@hafenratten.de?subject=Mikrodrama">info@hafenratten.de</a></p>
       </div>
     </div>
   </section>
@@ -395,261 +567,6 @@
     </div>
   </section>
 
-  <!-- FIGUREN -->
-  <section id="figuren">
-    <div class="section-inner">
-      <span class="section-label">Gilden-Archiv</span>
-      <div class="ornament" aria-hidden="true"><span></span></div>
-      <h2 class="section-title">Die Figuren</h2>
-
-      <div class="reiter-leiste" role="tablist" aria-label="Figurengruppen">
-        <button class="reiter" type="button" role="tab" id="reiter-helden" aria-controls="tafel-helden" aria-selected="true">Unsere Helden</button>
-        <button class="reiter" type="button" role="tab" id="reiter-verborgene" aria-controls="tafel-verborgene" aria-selected="false" tabindex="-1">Verborgene Absichten</button>
-        <button class="reiter" type="button" role="tab" id="reiter-gegner" aria-controls="tafel-gegner" aria-selected="false" tabindex="-1">Gegner und Fieslinge</button>
-      </div>
-
-      <div class="reiter-tafel reiter-tafel-helden" id="tafel-helden" role="tabpanel" aria-labelledby="reiter-helden">
-      <div class="char-grid">
-
-        <div class="char-card reveal">
-          <img src="assets/img/tovi.jpg" alt="Tovi, ein Funkenkind" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Tovi</div>
-            <div class="char-role">Ein Funkenkind</div>
-            <div class="char-quote">Die Stimme in seinem Kopf kennt die Antwort. Er muss sie erst noch finden.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/yara.jpg" alt="Yara, Hafenratte und Schwester" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Yara</div>
-            <div class="char-role">Hafenratte und Schwester</div>
-            <div class="char-quote">Loyalität ist für sie kein Gefühl. Es ist ein Entschluss.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/grymm.jpg" alt="Grymm, Ausbilder der Hafenratten" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Grymm</div>
-            <div class="char-role">Ausbilder der Hafenratten</div>
-            <div class="char-quote">Drei Versuche. Wer beim zweiten noch zweifelt, schafft den dritten nicht.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/nimara.png" alt="Prinzessin Nimara von Velmaris" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Prinzessin Nimara</div>
-            <div class="char-role">Prinzessin von Velmaris</div>
-            <div class="char-quote">Liest schneller als andere denken. Ihr Rollstuhl hält sie nicht auf. Ihr Wissen schon eher.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/cian.jpg" alt="Cian Altaki, Küchenjunge aus Asharu" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Cian Altaki</div>
-            <div class="char-role">Küchenjunge aus Asharu</div>
-            <div class="char-quote">Aus den Südlanden von Asharu bis nach Tharvos. Der Koch der Gilde hat immer eine Geschichte parat.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/grooba.png" alt="Gruba, Meisterin der Mondküche" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Gruba</div>
-            <div class="char-role">Meisterin der Mondküche</div>
-            <div class="char-quote">Kocht für alle, die sonst nichts haben. Fragt nie, woher du kommst. Nur, ob du Hunger hast.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/vynn.jpg" alt="Vynn, Dunkelelf Meisterdieb" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Vynn</div>
-            <div class="char-role">Dunkelelf Meisterdieb</div>
-            <div class="char-quote">Er spricht selten, doch wenn er es tut, hört jeder zu.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/bruppo-gobbo.jpg" alt="Bruppo, ein Gobbo aus den Rostklippen" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Bruppo</div>
-            <div class="char-role">Ein Gobbo aus den Rostklippen</div>
-            <div class="char-quote">Hat seine eigenen Regeln. Hält sich auch daran. Und irgendwie funktioniert das.</div>
-          </div>
-        </div>
-
-      </div><!-- /char-grid -->
-      </div>
-
-      <div class="reiter-tafel reiter-tafel-verborgene" id="tafel-verborgene" role="tabpanel" aria-labelledby="reiter-verborgene" hidden>
-      <div class="char-grid">
-
-        <div class="char-card reveal">
-          <img src="assets/img/panjim.jpg" alt="Panjim Faro, Schmugglerkapitän" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Panjim Faro</div>
-            <div class="char-role">Schmugglerkapitän</div>
-            <div class="char-quote">Auf den Meeren von Velmaris kennt ihn jeder. Was er wirklich transportiert, weiß niemand.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/tsu.jpg" alt="Tsu, die Beste der Ratten" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Tsu</div>
-            <div class="char-role">Die Beste der Ratten</div>
-            <div class="char-quote">Redet wenig. Beobachtet alles. Weiß mehr, als sie zeigt.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/brom.png" alt="Brom, Gildenboss" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Brom</div>
-            <div class="char-role">Gildenboss</div>
-            <div class="char-quote">Er ist der König der Diebe und der Chef der Hafenratten. Wer ihm einmal gegenübersaß, vergisst ihn nicht.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/maren.jpg" alt="Maren, Novizin der Barmherzigen Schwestern" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Maren</div>
-            <div class="char-role">Novizin der Barmherzigen Schwestern</div>
-            <div class="char-quote">Sie heilt, wen der Orden vergessen hat. Und stellt dabei Fragen, die man besser nicht laut stellt.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/wuelle.webp" alt="Wülle, Gobbo-Oma der Rostklippen" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Wülle</div>
-            <div class="char-role">Gobbo-Oma der Rostklippen</div>
-            <div class="char-quote">„Gobbos sehen nie was“, sagt sie. Trotzdem weiß sie immer, wo man sich verstecken muss.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/kryk.webp" alt="Kryk, Dunkelelf und Herr der Werkstatt" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Kryk</div>
-            <div class="char-role">Dunkelelf und Herr der Werkstatt</div>
-            <div class="char-quote">Er hat seine Werkstatt seit Jahren nicht verlassen. Man sagt, er habe vergessen, wie der Himmel aussieht.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/sterndeuterin.webp" alt="Die Sterndeuterin, Sterndeuterin von Samur" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Die Sterndeuterin</div>
-            <div class="char-role">Sterndeuterin von Samur</div>
-            <div class="char-quote">Sie liest in den Sternen, was du in der Hand hältst. Wem sie dient, verrät sie keinem.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="assets/img/verhuellter.webp" alt="Ein Verhüllter, Aus der Tiefe unter den Frostzähnen" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Ein Verhüllter</div>
-            <div class="char-role">Aus der Tiefe unter den Frostzähnen</div>
-            <div class="char-quote">Uralt, still und auf keiner Seite. Was die Verhüllten wissen, behalten sie für sich. Noch.</div>
-          </div>
-        </div>
-
-      </div>
-      </div>
-
-      <div class="reiter-tafel reiter-tafel-gegner" id="tafel-gegner" role="tabpanel" aria-labelledby="reiter-gegner" hidden>
-      <div class="antag-grid">
-
-        <div class="antag-card reveal">
-          <img src="assets/img/sorath.jpg" alt="Sorath Arrys, Erzinquisitor des Ordens der Reinen Flamme" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Sorath Arrys</div>
-            <div class="antag-tag">Erzinquisitor des Ordens der Reinen Flamme</div>
-            <p class="antag-desc">Er nennt es Befreiung. Die Städte, die er besucht hat, nennen es anders.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="assets/img/zabor.jpg" alt="Gräfin van Zabor, Herrin des Hafenviertels" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Gräfin van Zabor</div>
-            <div class="antag-tag">Herrin des Hafenviertels</div>
-            <p class="antag-desc">Die reichste Frau von Tharvos. Man sagt, sie sei sogar mächtiger als der König selbst.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="assets/img/lysara.jpg" alt="Lysara Varanth, Kriegsfürstin von Dorngard" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Lysara Varanth</div>
-            <div class="antag-tag">Kriegsfürstin von Dorngard</div>
-            <p class="antag-desc">Sie ist Soraths rechte Hand und führt stets eine scharfe Klinge.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="assets/img/kale.jpg" alt="Kale, der Bully der Hafenratten" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Kale</div>
-            <div class="antag-tag">Der Bully der Hafenratten</div>
-            <p class="antag-desc">Laut, stark und fies... Besonders zu schwächeren Kindern.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="assets/img/harren.webp" alt="Hauptmann Harren, Hauptmann der Stadtwache" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Hauptmann Harren</div>
-            <div class="antag-tag">Hauptmann der Stadtwache</div>
-            <p class="antag-desc">Er lächelt nicht, er rechnet. Er sammelt Gesichter, bis er das Muster sieht.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="assets/img/soeldnerfuehrerin.webp" alt="Die Söldnerführerin, Söldnerführerin aus Zahrun" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Die Söldnerführerin</div>
-            <div class="antag-tag">Söldnerführerin aus Zahrun</div>
-            <p class="antag-desc">Sie verkauft ihre Klingen an jeden, der zahlt. Sie fragt nie, wofür, nur wie viel.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="assets/img/kriegsmutter.webp" alt="Die Kriegsmutter, Heerführerin aus dem tiefen Süden" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Die Kriegsmutter</div>
-            <div class="antag-tag">Heerführerin aus dem tiefen Süden</div>
-            <p class="antag-desc">Ihr Panzer ist hart wie Stein. Wo sie marschiert, folgt ihr ein ganzes Volk.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="assets/img/aldara.webp" alt="Schwester Aldara, Führt die Novizinnen des Ordens" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Schwester Aldara</div>
-            <div class="antag-tag">Führt die Novizinnen des Ordens</div>
-            <p class="antag-desc">Staunen duldet sie nicht. Freude an der Welt hält sie für den ersten Schritt zur Sünde.</p>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="antag-teaser reveal">
-        <p class="antag-hint">Mehr wird bekannt, wenn die Zeit gekommen ist.</p>
-        <p class="antag-teaser-release">Band 1 erscheint 2027</p>
-      </div>
-      </div>
-
-    </div>
-  </section>
-
   <!-- DAS SPIEL -->
   <section id="spiel">
     <div class="section-inner">
@@ -661,6 +578,7 @@
         Tharvos gibt es auch zum Spielen: ein Kartenspiel mit über 170 Karten, sieben Lagern und mehreren Kampagnen.
         Wer spielt, zieht mit den Hafenratten durch Gassen, Hafen und Rostklippen und schaltet die Figuren aus dem Buch nach und nach frei.
       </p>
+      <p class="spiel-anlass">Das Kartenspiel gibt es übrigens, weil Arndt etwas gesucht hat, das er mit unserem Sohn spielen kann.</p>
 
       <div class="spiel-bilder">
         <img class="reveal" src="assets/img/spiel-start.webp" width="1200" height="675" alt="Startbild des Kartenspiels mit Kampagne, Lendos Reise, der Pforte von Iskara und freiem Spiel" loading="lazy" data-lightbox />
@@ -699,6 +617,68 @@
       <div class="spiel-aktion">
         <a class="btn" href="koenigsrutsche/">Zur Königsrutsche</a>
         <p class="spiel-hinweis">Für Rechner und Tablet, direkt im Browser und ohne Anmeldung.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KURZE FILME: main.js setzt den Spieler beim Antippen ein -->
+  <section id="filme">
+    <div class="section-inner">
+      <span class="section-label">Kurze Filme</span>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <h2 class="section-title">Tharvos als Mikrodrama?</h2>
+
+      <p class="welt-intro reveal">Wir überlegen, die Saga auch als Serie aus kurzen Filmen zu erzählen. Drei Szenen aus dem Hörspiel gibt es schon, keine länger als eine Minute.</p>
+      <div class="szenen-block reveal">
+        <ol class="szenen" tabindex="0" aria-label="Drei Szenen aus Tharvos">
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="assets/video/szene-tuer-mit-schloss.mp4" aria-label="Film ansehen: Eine Tür mit Schloss, 51 Sekunden">
+              <img src="assets/img/szenen/szene-tuer-mit-schloss.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Szene 1</span>
+            <span class="folge-titel">Eine Tür mit Schloss</span>
+            <span class="folge-dauer">Yara weckt ihren Bruder im alten Beiboot.</span>
+            <button class="folge-knopf" type="button" data-folge1-teil="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Folge 1 hören</button>
+          </div>
+        </li>
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="assets/video/szene-unwichtig.mp4" aria-label="Film ansehen: Unwichtig, 51 Sekunden">
+              <img src="assets/img/szenen/szene-unwichtig.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Szene 2</span>
+            <span class="folge-titel">Unwichtig</span>
+            <span class="folge-dauer">Razzia in den Rostklippen. Nur ein Spalt trennt Tovi von den Wachen.</span>
+            <button class="folge-knopf" type="button" data-folge1-teil="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Weiter in Folge 1</button>
+          </div>
+        </li>
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="assets/video/szene-magiesauger.mp4" aria-label="Film ansehen: Der Magiesauger, 51 Sekunden">
+              <img src="assets/img/szenen/szene-magiesauger.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Szene 3</span>
+            <span class="folge-titel">Der Magiesauger</span>
+            <span class="folge-dauer">Etwas Fremdes watet durch die Kanäle und sucht nach Magie.</span>
+            <span class="folge-stand">Bald hier für alle.</span>
+            <a class="folge-knopf" href="#newsletter">Folge 3 als Späher hören</a>
+          </div>
+        </li>
+        </ol>
+      </div>
+      <div class="antag-teaser werkstatt-aufruf reveal">
+        <p class="antag-teaser-release">Was meint ihr?</p>
+        <p class="antag-hint">Soll es mehr davon geben? Schreibt uns gern: <a href="mailto:info@hafenratten.de?subject=Mikrodrama">info@hafenratten.de</a></p>
       </div>
     </div>
   </section>
@@ -835,7 +815,7 @@
     <img id="lb-img" src="" alt="" />
   </div>
 
-  <script src="js/main.js?v=49" defer></script>
+  <script src="js/main.js?v=51" defer></script>
 
 </body>
 </html>

@@ -61,7 +61,7 @@ onScroll();
 
 /* --- Nav: aktiver Abschnitt --- */
 const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-const sectionIds = ['hoeren', 'werkstatt', 'filme', 'figuren', 'welt', 'spiel', 'koenigsrutsche', 'buch', 'newsletter'];
+const sectionIds = ['hoeren', 'figuren', 'werkstatt', 'welt', 'spiel', 'koenigsrutsche', 'filme', 'buch', 'newsletter'];
 const sectionMap = {};
 navLinks.forEach(link => {
   const id = link.getAttribute('href').slice(1);
@@ -242,11 +242,11 @@ const STIMMEN = [
     datei: 'assets/audio/stimme-yara.mp3', dauer: '2:44' },
   { titel: EN ? 'Tsu - The Best of the Rats' : 'Tsu - Die Beste der Ratten',
     satz: EN ? 'The fastest and the quietest.' : 'Die schnellste und stillste.',
-    bild: 'assets/img/tsu.jpg',
+    bild: 'assets/img/figuren/tsu.webp',
     datei: 'assets/audio/stimme-tsu.mp3', dauer: '2:23' },
   { titel: EN ? 'Panjim Faro - The Smuggler' : 'Panjim Faro - Der Schmuggler',
     satz: EN ? 'Every harbour knows his name. None knows his cargo.' : 'Jeder Hafen kennt seinen Namen. Keiner kennt seine Ladung.',
-    bild: 'assets/img/panjim.jpg',
+    bild: 'assets/img/figuren/panjim.webp',
     datei: 'assets/audio/stimme-panjim.mp3', dauer: '2:02' },
   { titel: EN ? 'Brukk - Guardian of the Cliffs' : 'Brukk - Der Wächter der Klippen',
     satz: EN ? 'You hear him long before you see him.' : 'Man hört ihn, lange bevor man ihn sieht.',
@@ -924,37 +924,22 @@ document.querySelectorAll('.autor img').forEach((img) => {
   if (img.complete) zeigen(); else img.addEventListener('load', zeigen);
 });
 
-/* --- Figuren: drei Reiter (Helden, Verborgene Absichten, Gegner), je ein Kartenfächer --- */
-const reiterLeiste = document.querySelector('.reiter-leiste');
-if (reiterLeiste) {
-  const reiter = [...reiterLeiste.querySelectorAll('[role="tab"]')];
-  const waehle = (r, fokus) => {
-    reiter.forEach(x => {
-      const an = x === r;
-      x.setAttribute('aria-selected', String(an));
-      x.tabIndex = an ? 0 : -1;
-      document.getElementById(x.getAttribute('aria-controls')).hidden = !an;
-    });
-    if (fokus) r.focus();
-    window.dispatchEvent(new Event('resize'));   // Fächer der sichtbaren Tafel neu ausrichten
-  };
-  reiter.forEach((r, i) => {
-    r.addEventListener('click', () => waehle(r));
-    r.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); waehle(reiter[(i + 1) % reiter.length], true); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); waehle(reiter[(i - 1 + reiter.length) % reiter.length], true); }
-    });
-  });
-}
-
-/* --- Figuren als Kartenfächer: vorn die aktuelle Karte, links und rechts abgedunkelt die Nachbarn.
-       Wischen, Pfeile, Punkte, Pfeiltasten; ein Klick auf eine Nachbarkarte holt sie nach vorn --- */
+/* --- Figuren: ein Kartenfächer für alle drei Gruppen (Helden, Verborgene Absichten, Gegner).
+       Vorn die aktuelle Karte, links und rechts abgedunkelt die Nachbarn. Läuft von selbst: drei Figuren einer
+       Gruppe, dann die nächste Gruppe; die Tafel oben zeigt, welche dran ist, ihr Balken füllt sich dabei.
+       Tafeln, Wischen, Pfeile, Punkte und Pfeiltasten gehen immer, danach wartet der Lauf eine Weile --- */
 const FAECHER_T = EN
-  ? { zurueck: 'Previous character', weiter: 'Next character', karte: 'Show card' }
-  : { zurueck: 'Vorige Figur', weiter: 'Nächste Figur', karte: 'Karte zeigen' };
-document.querySelectorAll('.char-grid, .antag-grid').forEach(spur => {
+  ? { zurueck: 'Previous character', weiter: 'Next character', karte: 'Show card', halt: 'Pause the characters', lauf: 'Let the characters run' }
+  : { zurueck: 'Vorige Figur', weiter: 'Nächste Figur', karte: 'Karte zeigen', halt: 'Figuren anhalten', lauf: 'Figuren weiterlaufen lassen' };
+(() => {
+  const spur = document.querySelector('#figuren .char-grid');
+  if (!spur) return;
   const karten = [...spur.children];
-  if (karten.length < 2) return;
+  const tafeln = [...document.querySelectorAll('#figuren .gruppe')];
+  const gruppen = tafeln.map(t => karten.map((k, i) => (k.dataset.gruppe === t.dataset.gruppe ? i : -1)).filter(i => i >= 0));
+  const gruppeVon = i => gruppen.findIndex(g => g.includes(i));
+  const balken = tafeln.map(t => t.querySelector('.gruppe-lauf span'));
+
   karten.forEach(k => k.classList.remove('reveal'));
   spur.classList.add('faecher-spur');
   const faecher = el('div', 'faecher');
@@ -977,18 +962,35 @@ document.querySelectorAll('.char-grid, .antag-grid').forEach(spur => {
     b.type = 'button';
     const name = k.querySelector('.char-name, .antag-name');
     b.setAttribute('aria-label', FAECHER_T.karte + ': ' + (name ? name.textContent.trim() : i + 1));
-    b.addEventListener('click', () => zeige(i));
+    b.addEventListener('click', () => vonHand(i));
     punkte.appendChild(b);
     return b;
   });
   faecher.appendChild(punkte);
 
-  let aktiv = -1;
+  let aktiv = -1, gruppe = -1;
+  let ziel = null, zielUhr = 0;   // solange der Fächer selbst rollt, zählen die Karten dazwischen nicht
   const mitte = k => k.offsetLeft + k.offsetWidth / 2;
+  let blende = 0;
   function zeige(i, sanft = true) {
     i = (i + karten.length) % karten.length;
-    spur.scrollTo({ left: mitte(karten[i]) - spur.clientWidth / 2, behavior: sanft && !prefersReducedMotion ? 'smooth' : 'auto' });
+    const weit = aktiv >= 0 && Math.abs(i - aktiv) > 2;   // andere Gruppe: überblenden statt an vielen Karten vorbeirollen
     markiere(i);
+    const rolle = art => {
+      ziel = mitte(karten[aktiv]) - spur.clientWidth / 2;
+      clearTimeout(zielUhr);
+      zielUhr = setTimeout(() => { ziel = null; }, 1500);
+      spur.scrollTo({ left: ziel, behavior: art });
+    };
+    clearTimeout(blende);
+    if (sanft && !prefersReducedMotion && (weit || spur.classList.contains('blendet'))) {
+      ziel = -1;
+      spur.classList.add('blendet');
+      blende = setTimeout(() => { rolle('auto'); spur.classList.remove('blendet'); }, 280);
+      return;
+    }
+    spur.classList.remove('blendet');
+    rolle(sanft && !prefersReducedMotion ? 'smooth' : 'auto');
   }
   function markiere(i) {
     if (i === aktiv) return;
@@ -1001,37 +1003,128 @@ document.querySelectorAll('.char-grid, .antag-grid').forEach(spur => {
       k.querySelectorAll('[data-lightbox]').forEach(b => b.setAttribute('tabindex', abstand === 0 ? '0' : '-1'));
     });
     punktKnoepfe.forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
+    const g = gruppeVon(i);
+    if (g === gruppe) return;
+    gruppe = g;
+    tafeln.forEach((t, j) => t.setAttribute('aria-current', String(j === g)));
+    punktKnoepfe.forEach((b, j) => { b.hidden = gruppeVon(j) !== g; });
   }
-  // welche Karte steht gerade in der Mitte?
+  // Bilder, die gleich drankommen, schon laden
+  const lade = i => { const b = karten[(i + karten.length) % karten.length].querySelector('img'); if (b) b.loading = 'eager'; };
+
+  // welche Karte steht gerade in der Mitte? (nur beim Wischen von Hand)
   let rahmen = null;
   spur.addEventListener('scroll', () => {
+    if (ziel !== null) {
+      if (Math.abs(spur.scrollLeft - ziel) < 3) ziel = null;
+      return;
+    }
     if (rahmen) return;
     rahmen = requestAnimationFrame(() => {
       rahmen = null;
+      if (ziel !== null) return;
       const m = spur.scrollLeft + spur.clientWidth / 2;
       let best = 0;
       karten.forEach((k, j) => { if (Math.abs(mitte(k) - m) < Math.abs(mitte(karten[best]) - m)) best = j; });
-      markiere(best);
+      if (best !== aktiv) { markiere(best); ruhe(best); }
     });
   }, { passive: true });
 
-  zurueck.addEventListener('click', () => zeige(aktiv - 1));
-  weiter.addEventListener('click', () => zeige(aktiv + 1));
+  /* Selbstlauf */
+  const TAKT = 4000, JE_GRUPPE = 3, RUHE = 12000;
+  const naechster = gruppen.map(() => 0);   // bei welcher Figur der nächste Durchgang der Gruppe beginnt
+  let lauf = 0, start = 0, n = 0, zeit = 0, ruheBis = 0, sichtbar = false, uhr = null, angehalten = false;
+  const zeichne = () => balken.forEach((b, j) => {
+    b.style.transform = `scaleX(${j === lauf && j === gruppe && Date.now() >= ruheBis ? Math.min(1, (n * TAKT + zeit) / (JE_GRUPPE * TAKT)) : 0})`;
+  });
+  // nach einem Griff von Hand: warten, dann von dieser Figur aus weiter
+  function ruhe(i) {
+    ruheBis = Date.now() + RUHE;
+    lauf = gruppeVon(i);
+    start = gruppen[lauf].indexOf(i);
+    n = 0;
+    zeit = 0;
+    [i - 1, i + 1, i + 2].forEach(lade);
+    zeichne();
+  }
+  function vonHand(i) {
+    i = (i + karten.length) % karten.length;
+    zeige(i);
+    ruhe(i);
+  }
+  function schritt() {
+    const g = gruppen[lauf];
+    zeit = 0;
+    n += 1;
+    if (n >= JE_GRUPPE) {
+      naechster[lauf] = (start + JE_GRUPPE) % g.length;
+      lauf = (lauf + 1) % gruppen.length;
+      start = naechster[lauf];
+      n = 0;
+    }
+    zeige(gruppen[lauf][(start + n) % gruppen[lauf].length]);
+    lade(gruppen[lauf][(start + n + 1) % gruppen[lauf].length]);
+    const dann = (lauf + 1) % gruppen.length;
+    lade(gruppen[dann][naechster[dann]]);
+  }
+  const grossbild = document.getElementById('lightbox');
+  const wartet = () => document.hidden || Date.now() < ruheBis || faecher.querySelector(':focus-visible') || (grossbild && grossbild.classList.contains('open'));
+  let letzte = 0;
+  const tick = () => {
+    const jetzt = Date.now(), dt = Math.min(400, jetzt - letzte);
+    letzte = jetzt;
+    if (wartet()) return;
+    zeit += dt;
+    if (zeit >= TAKT) schritt();
+    zeichne();
+  };
+  function schalte() {
+    const an = sichtbar && !angehalten && !prefersReducedMotion;
+    if (an && !uhr) { letzte = Date.now(); uhr = setInterval(tick, 100); }
+    if (!an && uhr) { clearInterval(uhr); uhr = null; }
+  }
+  new IntersectionObserver(e => {
+    sichtbar = e[0].isIntersecting;
+    if (sichtbar) { [0, 1, 2].forEach(lade); gruppen.forEach(g => lade(g[0])); }
+    schalte();
+  }, { threshold: 0.35 }).observe(faecher);
+  if (!prefersReducedMotion) {
+    const pause = el('button', 'faecher-pause');
+    pause.type = 'button';
+    const bild = () => {
+      pause.replaceChildren(svgIcon(angehalten ? 'M8 5v14l11-7z' : 'M7 5h3.6v14H7zM13.4 5H17v14h-3.6z'));
+      pause.setAttribute('aria-label', angehalten ? FAECHER_T.lauf : FAECHER_T.halt);
+    };
+    pause.addEventListener('click', () => { angehalten = !angehalten; ruheBis = 0; bild(); schalte(); });
+    bild();
+    punkte.appendChild(pause);
+  }
+
+  zurueck.addEventListener('click', () => vonHand(aktiv - 1));
+  weiter.addEventListener('click', () => vonHand(aktiv + 1));
+  tafeln.forEach((t, g) => t.addEventListener('click', () => vonHand(gruppen[g][0])));
+  // wer wischt oder die Maus auf der vorderen Karte bewegt, liest gerade
+  const griff = () => { ziel = null; ruheBis = Math.max(ruheBis, Date.now() + RUHE); };
+  spur.addEventListener('touchstart', griff, { passive: true });
+  spur.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) griff(); }, { passive: true });
+  spur.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse' && e.target.closest('.vorne')) ruheBis = Math.max(ruheBis, Date.now() + 2500);
+  }, { passive: true });
   // Nachbarkarte anklicken holt sie nach vorn (statt das Bild groß zu öffnen)
   spur.addEventListener('click', e => {
     const k = e.target.closest('.char-card, .antag-card');
     if (!k || k.classList.contains('vorne')) return;
     e.preventDefault();
     e.stopPropagation();
-    zeige(karten.indexOf(k));
+    vonHand(karten.indexOf(k));
   }, true);
   faecher.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); zeige(aktiv - 1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); zeige(aktiv + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); vonHand(aktiv - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); vonHand(aktiv + 1); }
   });
   window.addEventListener('resize', () => zeige(aktiv, false), { passive: true });
   zeige(0, false);
-});
+})();
 
 
 /* Glutfunken: ein paar warme Funken steigen langsam im Dunkel zwischen den Tafeln auf.

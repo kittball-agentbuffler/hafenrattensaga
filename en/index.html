@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 
-  <link rel="stylesheet" href="../css/style.css?v=73" />
+  <link rel="stylesheet" href="../css/style.css?v=75" />
 
   <script type="application/ld+json">
   {
@@ -73,8 +73,8 @@
     </button>
     <ul class="nav-links">
       <li><a href="#hoeren">Listen</a></li>
-      <li><a href="#welt">World</a></li>
       <li><a href="#figuren">Characters</a></li>
+      <li><a href="#welt">World</a></li>
       <li><a href="#spiel">Games</a></li>
       <li><a href="#buch">Book</a></li>
       <li><a class="nav-spaeher" href="#newsletter">Scouts</a></li>
@@ -95,9 +95,8 @@
     <p class="untertitel" aria-hidden="true"></p>
     <div class="hero-content">
       <div class="hero-buehne">
-      <p class="hero-eyebrow">Dark Adventure Fantasy &middot; Ages 12+</p>
+      <p class="hero-eyebrow"><span class="zusammen">The Harbour Rats Saga&nbsp;&middot;</span> <span class="zusammen">Dark Adventure Fantasy&nbsp;&middot;</span> <span class="zusammen">Ages 12+</span></p>
       <img class="hero-titel" src="../assets/img/logo-hafenrattensaga.webp" width="1600" height="531" alt="Die Hafenratten Saga – The Harbour Rats Saga" fetchpriority="high" />
-      <p class="hero-name-drop">The Harbour Rats of Tharvos.</p>
       <div class="hoerprobe">
         <button class="hoerprobe-knopf" type="button" aria-pressed="false" aria-label="Play episode 1 of the audio drama, in German">
           <span class="hoerprobe-siegel">
@@ -110,21 +109,8 @@
           </span>
         </button>
       </div>
-      <a class="hero-scroll" href="#einleitung" aria-hidden="true">&#8964; Onward</a>
+      <a class="hero-scroll" href="#hoeren" aria-hidden="true">&#8964; To the audio drama</a>
       </div>
-      <!-- Flug über Tharvos: breites Kinoband direkt unter dem Startbild, spielt stumm, solange es zu sehen ist -->
-      <div class="kino-band">
-        <video class="flug-video" muted loop playsinline preload="none" poster="../assets/img/stadtflug-start.jpg" aria-label="Flight over Tharvos at dusk: from the wide harbour across the lower town, past the city wall and the villas to the black cathedral">
-            <source src="../assets/video/tharvos-stadtflug-720.mp4" type="video/mp4" media="(max-width: 899px)">
-            <source src="../assets/video/tharvos-stadtflug-1080.mp4" type="video/mp4">
-          </video>
-        <p class="kino-titel" aria-hidden="true">A flight over Tharvos</p>
-      </div>
-      <p class="hero-body hero-hook" id="einleitung">
-        Yara and Tovi arrive in Tharvos barefoot, with nothing but each other.<br>
-        What they don't suspect: Tharvos didn't wash them ashore by chance.
-      </p>
-      <a class="hero-cta" href="#hoeren">&rarr; Enter the world</a>
     </div>
   </section>
 
@@ -135,6 +121,10 @@
       <div class="ornament" aria-hidden="true"><span></span></div>
       <h2 class="section-title">The Audio Drama</h2>
 
+      <p class="hoerspiel-auftakt reveal">
+        Yara and Tovi arrive in Tharvos barefoot, with nothing but each other.<br>
+        What they don't suspect: Tharvos didn't wash them ashore by chance.
+      </p>
       <p class="welt-intro hoerspiel-intro reveal">Book 1 as an audio drama in German, with many voices, music and the sounds of the harbour. Episode 1 is free to hear right here.</p>
       <ol class="folgen reveal">
           <li class="folge-karte folge-eins">
@@ -195,6 +185,269 @@
             <a class="folge-knopf" href="#newsletter">Become a scout</a>
           </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- Flug über Tharvos: breites Kinoband unter den Folgen, spielt stumm, solange es zu sehen ist -->
+  <div class="kino-band kino-allein">
+    <video class="flug-video" muted loop playsinline preload="none" poster="../assets/img/stadtflug-start.jpg" aria-label="Flight over Tharvos at dusk: from the wide harbour across the lower town, past the city wall and the villas to the black cathedral">
+        <source src="../assets/video/tharvos-stadtflug-720.mp4" type="video/mp4" media="(max-width: 899px)">
+        <source src="../assets/video/tharvos-stadtflug-1080.mp4" type="video/mp4">
+      </video>
+    <p class="kino-titel" aria-hidden="true">A flight over Tharvos</p>
+  </div>
+
+  <!-- FIGUREN -->
+  <section id="figuren">
+    <div class="section-inner">
+      <span class="section-label">Guild archive</span>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <h2 class="section-title">The Characters</h2>
+
+      <!-- Drei Gruppen, 24 Figuren in einem Fächer: main.js schaltet von selbst weiter, die Tafeln zeigen, welche Gruppe gerade dran ist -->
+      <div class="gruppen" role="group" aria-label="Character groups">
+        <button class="gruppe" type="button" data-gruppe="helden" aria-current="true">
+          <span class="gruppe-koepfe" aria-hidden="true"><img src="../assets/img/figuren/gruppe-helden-1.webp" alt="" width="168" height="168" loading="lazy"><img src="../assets/img/figuren/gruppe-helden-2.webp" alt="" width="168" height="168" loading="lazy"><img src="../assets/img/figuren/gruppe-helden-3.webp" alt="" width="168" height="168" loading="lazy"></span>
+          <span class="gruppe-name">Our Heroes</span>
+          <span class="gruppe-lauf" aria-hidden="true"><span></span></span>
+        </button>
+        <button class="gruppe" type="button" data-gruppe="verborgene" aria-current="false">
+          <span class="gruppe-koepfe" aria-hidden="true"><img src="../assets/img/figuren/gruppe-verborgene-1.webp" alt="" width="168" height="168" loading="lazy"><img src="../assets/img/figuren/gruppe-verborgene-2.webp" alt="" width="168" height="168" loading="lazy"><img src="../assets/img/figuren/gruppe-verborgene-3.webp" alt="" width="168" height="168" loading="lazy"></span>
+          <span class="gruppe-name">Hidden Agendas</span>
+          <span class="gruppe-lauf" aria-hidden="true"><span></span></span>
+        </button>
+        <button class="gruppe" type="button" data-gruppe="gegner" aria-current="false">
+          <span class="gruppe-koepfe" aria-hidden="true"><img src="../assets/img/figuren/gruppe-gegner-1.webp" alt="" width="168" height="168" loading="lazy"><img src="../assets/img/figuren/gruppe-gegner-2.webp" alt="" width="168" height="168" loading="lazy"><img src="../assets/img/figuren/gruppe-gegner-3.webp" alt="" width="168" height="168" loading="lazy"></span>
+          <span class="gruppe-name">Foes and Villains</span>
+          <span class="gruppe-lauf" aria-hidden="true"><span></span></span>
+        </button>
+      </div>
+
+      <div class="char-grid">
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="../assets/img/tovi.jpg" alt="Tovi, a spark child" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Tovi</div>
+            <div class="char-role">A spark child</div>
+            <div class="char-quote">The voice in his head knows the answer. He still has to find it.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="../assets/img/yara.jpg" alt="Yara, harbour rat and sister" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Yara</div>
+            <div class="char-role">Harbour rat and sister</div>
+            <div class="char-quote">To her, loyalty isn't a feeling. It's a decision.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="../assets/img/grymm.jpg" alt="Grymm, trainer of the Harbour Rats" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Grymm</div>
+            <div class="char-role">Trainer of the Harbour Rats</div>
+            <div class="char-quote">Three tries. Whoever still doubts on the second won't make the third.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="../assets/img/figuren/nimara.webp" alt="Princess Nimara of Velmaris" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Princess Nimara</div>
+            <div class="char-role">Princess of Velmaris</div>
+            <div class="char-quote">Reads faster than others think. Her wheelchair doesn't hold her back. Her knowledge might.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="../assets/img/figuren/cian.webp" alt="Cian Altaki, kitchen boy from Asharu" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Cian Altaki</div>
+            <div class="char-role">Kitchen boy from Asharu</div>
+            <div class="char-quote">From the southern lands of Asharu all the way to Tharvos. The guild's cook always has a story ready.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="../assets/img/figuren/gruba.webp" alt="Gruba, mistress of the Moon Kitchen" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Gruba</div>
+            <div class="char-role">Mistress of the Moon Kitchen</div>
+            <div class="char-quote">Cooks for everyone who has nothing else. Never asks where you come from. Only whether you're hungry.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="../assets/img/figuren/vynn.webp" alt="Vynn, dark elf master thief" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Vynn</div>
+            <div class="char-role">Dark elf master thief</div>
+            <div class="char-quote">He rarely speaks, but when he does, everyone listens.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="helden">
+          <img src="../assets/img/bruppo-gobbo.jpg" alt="Bruppo, a gobbo from the Rust Cliffs" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Bruppo</div>
+            <div class="char-role">A gobbo from the Rust Cliffs</div>
+            <div class="char-quote">Has his own rules. Actually sticks to them. And somehow it works.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="../assets/img/figuren/panjim.webp" alt="Panjim Faro, smuggler captain" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Panjim Faro</div>
+            <div class="char-role">Smuggler captain</div>
+            <div class="char-quote">Everyone on the seas of Velmaris knows him. Nobody knows what he really carries.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="../assets/img/figuren/tsu.webp" alt="Tsu, the best of the rats" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Tsu</div>
+            <div class="char-role">The best of the rats</div>
+            <div class="char-quote">Says little. Watches everything. Knows more than she shows.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="../assets/img/figuren/brom.webp" alt="Brom, guild boss" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Brom</div>
+            <div class="char-role">Guild boss</div>
+            <div class="char-quote">He is the King of Thieves and head of the Harbour Rats. Nobody who has sat across from him forgets him.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="../assets/img/maren.jpg" alt="Maren, novice of the Sisters of Mercy" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Maren</div>
+            <div class="char-role">Novice of the Sisters of Mercy</div>
+            <div class="char-quote">She heals those the Order has forgotten. And asks questions better left unasked.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="../assets/img/wuelle.webp" alt="Wülle, Granny Gobbo of the Rust Cliffs" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Wülle</div>
+            <div class="char-role">Granny Gobbo of the Rust Cliffs</div>
+            <div class="char-quote">“Gobbos never see anything,” she says. Yet she always knows where to hide.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="../assets/img/kryk.webp" alt="Kryk, Dark elf, master of the workshop" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">Kryk</div>
+            <div class="char-role">Dark elf, master of the workshop</div>
+            <div class="char-quote">He has not left his workshop in years. They say he has forgotten what the sky looks like.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="../assets/img/sterndeuterin.webp" alt="The Star Diviner, Star diviner of Samur" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">The Star Diviner</div>
+            <div class="char-role">Star diviner of Samur</div>
+            <div class="char-quote">She reads in the stars what you hold in your hand. Whom she serves, she tells no one.</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal" data-gruppe="verborgene">
+          <img src="../assets/img/verhuellter.webp" alt="One of the Veiled, From deep beneath the Frost Teeth" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="char-info">
+            <div class="char-name">One of the Veiled</div>
+            <div class="char-role">From deep beneath the Frost Teeth</div>
+            <div class="char-quote">Ancient, silent and on no one’s side. What the Veiled know, they keep to themselves. For now.</div>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="../assets/img/figuren/sorath.webp" alt="Sorath Arrys, Archinquisitor of the Order of the Pure Flame" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Sorath Arrys</div>
+            <div class="antag-tag">Archinquisitor of the Order of the Pure Flame</div>
+            <p class="antag-desc">He calls it liberation. The cities he has visited call it something else.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="../assets/img/figuren/zabor.webp" alt="Countess van Zabor, mistress of the harbour quarter" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Countess van Zabor</div>
+            <div class="antag-tag">Mistress of the harbour quarter</div>
+            <p class="antag-desc">The richest woman in Tharvos. Some say she is even more powerful than the king himself.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="../assets/img/figuren/lysara.webp" alt="Lysara Varanth, warlord of Dorngard" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Lysara Varanth</div>
+            <div class="antag-tag">Warlord of Dorngard</div>
+            <p class="antag-desc">She is Sorath's right hand and always carries a sharp blade.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="../assets/img/figuren/kale.webp" alt="Kale, the bully of the Harbour Rats" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Kale</div>
+            <div class="antag-tag">The bully of the Harbour Rats</div>
+            <p class="antag-desc">Loud, strong and mean... especially to weaker kids.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="../assets/img/harren.webp" alt="Captain Harren, Captain of the City Watch" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Captain Harren</div>
+            <div class="antag-tag">Captain of the City Watch</div>
+            <p class="antag-desc">He doesn’t smile, he calculates. He collects faces until he sees the pattern.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="../assets/img/soeldnerfuehrerin.webp" alt="The Mercenary Captain, Mercenary captain from Zahrun" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">The Mercenary Captain</div>
+            <div class="antag-tag">Mercenary captain from Zahrun</div>
+            <p class="antag-desc">She sells her blades to anyone who pays. She never asks what for, only how much.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="../assets/img/kriegsmutter.webp" alt="The War Mother, Warlord from the far south" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">The War Mother</div>
+            <div class="antag-tag">Warlord from the far south</div>
+            <p class="antag-desc">Her armour is as hard as stone. Where she marches, a whole people follows.</p>
+          </div>
+        </div>
+
+        <div class="antag-card reveal" data-gruppe="gegner">
+          <img src="../assets/img/aldara.webp" alt="Sister Aldara, Leads the Order’s novices" width="900" height="1200" loading="lazy" data-lightbox />
+          <div class="antag-info">
+            <div class="antag-name">Sister Aldara</div>
+            <div class="antag-tag">Leads the Order’s novices</div>
+            <p class="antag-desc">She tolerates no wonder. Joy in the world, to her, is the first step towards sin.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="antag-teaser reveal">
+        <p class="antag-hint">More will be revealed when the time is right.</p>
+        <p class="antag-teaser-release">Book 1 coming 2027</p>
+      </div>
+
       <div class="divider-ornament" aria-hidden="true">&#9670; &#9670; &#9670;</div>
 
       <!-- Stimmen aus Tharvos: Player werden aus dem STIMMEN-Array in main.js gerendert -->
@@ -204,6 +457,10 @@
         guild archive, not an excerpt from the book. Spoken in German.</p>
         <ul class="stimmen-list" id="stimmen-list"></ul>
         <p class="stimmen-hinweis">Voices and harbour sounds were created with the help of AI.</p>
+      </div>
+      <div class="antag-teaser werkstatt-aufruf reveal">
+        <p class="antag-teaser-release">Wanted: voice actors</p>
+        <p class="antag-hint">We want to offer the audio drama spoken by people as well, and we are looking for German-speaking voices to help us. Get in touch: <a href="mailto:info@hafenratten.de?subject=Voice%20actor%20for%20the%20audio%20drama">info@hafenratten.de</a></p>
       </div>
     </div>
   </section>
@@ -235,91 +492,6 @@
           <p>Tharvos is our answer. It is full of our own ideas, and we have put our hearts into it. We imagined every place ourselves, right down to its look. Some of it began as a rather clumsy drawing, and every line has passed through our hands. Dreaming up a world is one of the most rewarding things a person can do, and we will not let automation take that away from us.</p>
           <p>That is why magic has clear limits here. What happens in Tharvos is our decision. We carry it like a lantern: it should light the way, not set the city on fire.</p>
         </div>
-        <div class="skizzen">
-          <p class="skizzen-titel">From our sketchbook</p>
-          <p class="skizzen-hinweis">Our drawing on the left, the finished picture on the right.</p>
-          <div class="skizzen-paar">
-            <img class="skizze" src="../assets/img/skizzen/bruppo-skizze.webp" alt="Pencil sketch of Bruppo, a gobbo with earrings, waving" width="960" height="720" loading="lazy" decoding="async" data-lightbox>
-            <img class="ergebnis" src="../assets/img/skizzen/bruppo-fertig.webp" alt="Bruppo as a finished character with a vest and big black eyes" width="960" height="720" loading="lazy" decoding="async" data-lightbox>
-          </div>
-          <div class="skizzen-paar">
-            <img class="skizze" src="../assets/img/skizzen/stadt-skizze.webp" alt="Pencil sketch of Tharvos: the palace on top, the cathedral and the wall below, the Rostklippen on the right" width="960" height="720" loading="lazy" decoding="async" data-lightbox>
-            <img class="ergebnis" src="../assets/img/skizzen/stadt-fertig.webp" alt="The finished city map of Tharvos" width="960" height="720" loading="lazy" decoding="async" data-lightbox>
-          </div>
-          <div class="skizzen-paar">
-            <img class="skizze" src="../assets/img/skizzen/karte-skizze.webp" alt="Pencil sketch of the world map with Tharvos, the Silbermeer and Asharu" width="960" height="720" loading="lazy" decoding="async" data-lightbox>
-            <img class="ergebnis" src="../assets/img/skizzen/karte-fertig.webp" alt="The finished world map around the Silbermeer" width="960" height="720" loading="lazy" decoding="async" data-lightbox>
-          </div>
-        </div>
-      </div>
-      <div class="antag-teaser werkstatt-aufruf reveal">
-        <p class="antag-teaser-release">Wanted: voice actors</p>
-        <p class="antag-hint">We want to offer the audio drama spoken by people as well, and we are looking for German-speaking voices to help us. Get in touch: <a href="mailto:info@hafenratten.de?subject=Voice%20actor%20for%20the%20audio%20drama">info@hafenratten.de</a></p>
-      </div>
-      <p class="welt-intro werkstatt-schluss reveal">
-        By the way, the card game exists because Arndt was looking for something to play with our son.
-      </p>
-    </div>
-  </section>
-
-  <!-- KURZE FILME: main.js setzt den Spieler beim Antippen ein -->
-  <section id="filme">
-    <div class="section-inner">
-      <span class="section-label">Short films</span>
-      <div class="ornament" aria-hidden="true"><span></span></div>
-      <h2 class="section-title">Tharvos as a micro drama?</h2>
-
-      <p class="welt-intro reveal">We are thinking about telling the saga as a series of short films, too. Three scenes from the audio drama already exist, none longer than a minute. They are in German, with German subtitles.</p>
-      <div class="szenen-block reveal">
-        <ol class="szenen" tabindex="0" aria-label="Three scenes from Tharvos">
-        <li class="szene-karte">
-          <div class="szene-bild">
-            <a class="szene-start" href="../assets/video/szene-tuer-mit-schloss.mp4" aria-label="Watch the film: Eine Tür mit Schloss, 51 seconds">
-              <img src="../assets/img/szenen/szene-tuer-mit-schloss.webp" alt="" width="720" height="1280" loading="lazy">
-              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            </a>
-          </div>
-          <div class="szene-text">
-            <span class="folge-nr">Scene 1</span>
-            <span class="folge-titel">Eine Tür mit Schloss</span>
-            <span class="folge-dauer">Yara wakes her brother in the old dinghy.</span>
-            <button class="folge-knopf" type="button" data-folge1-teil="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Hear episode 1</button>
-          </div>
-        </li>
-        <li class="szene-karte">
-          <div class="szene-bild">
-            <a class="szene-start" href="../assets/video/szene-unwichtig.mp4" aria-label="Watch the film: Unwichtig, 51 seconds">
-              <img src="../assets/img/szenen/szene-unwichtig.webp" alt="" width="720" height="1280" loading="lazy">
-              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            </a>
-          </div>
-          <div class="szene-text">
-            <span class="folge-nr">Scene 2</span>
-            <span class="folge-titel">Unwichtig</span>
-            <span class="folge-dauer">A raid in the Rust Cliffs. Only a gap stands between Tovi and the guards.</span>
-            <button class="folge-knopf" type="button" data-folge1-teil="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Continue in episode 1</button>
-          </div>
-        </li>
-        <li class="szene-karte">
-          <div class="szene-bild">
-            <a class="szene-start" href="../assets/video/szene-magiesauger.mp4" aria-label="Watch the film: Der Magiesauger, 51 seconds">
-              <img src="../assets/img/szenen/szene-magiesauger.webp" alt="" width="720" height="1280" loading="lazy">
-              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            </a>
-          </div>
-          <div class="szene-text">
-            <span class="folge-nr">Scene 3</span>
-            <span class="folge-titel">Der Magiesauger</span>
-            <span class="folge-dauer">Something strange wades through the sewers, searching for magic.</span>
-            <span class="folge-stand">Coming soon for everyone.</span>
-            <a class="folge-knopf" href="#newsletter">Hear episode 3 as a scout</a>
-          </div>
-        </li>
-        </ol>
-      </div>
-      <div class="antag-teaser werkstatt-aufruf reveal">
-        <p class="antag-teaser-release">What do you think?</p>
-        <p class="antag-hint">Would you like to see more? Write to us: <a href="mailto:info@hafenratten.de?subject=Micro%20drama">info@hafenratten.de</a></p>
       </div>
     </div>
   </section>
@@ -395,261 +567,6 @@
     </div>
   </section>
 
-  <!-- FIGUREN -->
-  <section id="figuren">
-    <div class="section-inner">
-      <span class="section-label">Guild archive</span>
-      <div class="ornament" aria-hidden="true"><span></span></div>
-      <h2 class="section-title">The Characters</h2>
-
-      <div class="reiter-leiste" role="tablist" aria-label="Character groups">
-        <button class="reiter" type="button" role="tab" id="reiter-helden" aria-controls="tafel-helden" aria-selected="true">Our Heroes</button>
-        <button class="reiter" type="button" role="tab" id="reiter-verborgene" aria-controls="tafel-verborgene" aria-selected="false" tabindex="-1">Hidden Agendas</button>
-        <button class="reiter" type="button" role="tab" id="reiter-gegner" aria-controls="tafel-gegner" aria-selected="false" tabindex="-1">Foes and Villains</button>
-      </div>
-
-      <div class="reiter-tafel reiter-tafel-helden" id="tafel-helden" role="tabpanel" aria-labelledby="reiter-helden">
-      <div class="char-grid">
-
-        <div class="char-card reveal">
-          <img src="../assets/img/tovi.jpg" alt="Tovi, a spark child" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Tovi</div>
-            <div class="char-role">A spark child</div>
-            <div class="char-quote">The voice in his head knows the answer. He still has to find it.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/yara.jpg" alt="Yara, harbour rat and sister" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Yara</div>
-            <div class="char-role">Harbour rat and sister</div>
-            <div class="char-quote">To her, loyalty isn't a feeling. It's a decision.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/grymm.jpg" alt="Grymm, trainer of the Harbour Rats" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Grymm</div>
-            <div class="char-role">Trainer of the Harbour Rats</div>
-            <div class="char-quote">Three tries. Whoever still doubts on the second won't make the third.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/nimara.png" alt="Princess Nimara of Velmaris" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Princess Nimara</div>
-            <div class="char-role">Princess of Velmaris</div>
-            <div class="char-quote">Reads faster than others think. Her wheelchair doesn't hold her back. Her knowledge might.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/cian.jpg" alt="Cian Altaki, kitchen boy from Asharu" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Cian Altaki</div>
-            <div class="char-role">Kitchen boy from Asharu</div>
-            <div class="char-quote">From the southern lands of Asharu all the way to Tharvos. The guild's cook always has a story ready.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/grooba.png" alt="Gruba, mistress of the Moon Kitchen" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Gruba</div>
-            <div class="char-role">Mistress of the Moon Kitchen</div>
-            <div class="char-quote">Cooks for everyone who has nothing else. Never asks where you come from. Only whether you're hungry.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/vynn.jpg" alt="Vynn, dark elf master thief" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Vynn</div>
-            <div class="char-role">Dark elf master thief</div>
-            <div class="char-quote">He rarely speaks, but when he does, everyone listens.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/bruppo-gobbo.jpg" alt="Bruppo, a gobbo from the Rust Cliffs" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Bruppo</div>
-            <div class="char-role">A gobbo from the Rust Cliffs</div>
-            <div class="char-quote">Has his own rules. Actually sticks to them. And somehow it works.</div>
-          </div>
-        </div>
-
-      </div><!-- /char-grid -->
-      </div>
-
-      <div class="reiter-tafel reiter-tafel-verborgene" id="tafel-verborgene" role="tabpanel" aria-labelledby="reiter-verborgene" hidden>
-      <div class="char-grid">
-
-        <div class="char-card reveal">
-          <img src="../assets/img/panjim.jpg" alt="Panjim Faro, smuggler captain" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Panjim Faro</div>
-            <div class="char-role">Smuggler captain</div>
-            <div class="char-quote">Everyone on the seas of Velmaris knows him. Nobody knows what he really carries.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/tsu.jpg" alt="Tsu, the best of the rats" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Tsu</div>
-            <div class="char-role">The best of the rats</div>
-            <div class="char-quote">Says little. Watches everything. Knows more than she shows.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/brom.png" alt="Brom, guild boss" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Brom</div>
-            <div class="char-role">Guild boss</div>
-            <div class="char-quote">He is the King of Thieves and head of the Harbour Rats. Nobody who has sat across from him forgets him.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/maren.jpg" alt="Maren, novice of the Sisters of Mercy" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Maren</div>
-            <div class="char-role">Novice of the Sisters of Mercy</div>
-            <div class="char-quote">She heals those the Order has forgotten. And asks questions better left unasked.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/wuelle.webp" alt="Wülle, Granny Gobbo of the Rust Cliffs" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Wülle</div>
-            <div class="char-role">Granny Gobbo of the Rust Cliffs</div>
-            <div class="char-quote">“Gobbos never see anything,” she says. Yet she always knows where to hide.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/kryk.webp" alt="Kryk, Dark elf, master of the workshop" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">Kryk</div>
-            <div class="char-role">Dark elf, master of the workshop</div>
-            <div class="char-quote">He has not left his workshop in years. They say he has forgotten what the sky looks like.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/sterndeuterin.webp" alt="The Star Diviner, Star diviner of Samur" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">The Star Diviner</div>
-            <div class="char-role">Star diviner of Samur</div>
-            <div class="char-quote">She reads in the stars what you hold in your hand. Whom she serves, she tells no one.</div>
-          </div>
-        </div>
-
-        <div class="char-card reveal">
-          <img src="../assets/img/verhuellter.webp" alt="One of the Veiled, From deep beneath the Frost Teeth" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="char-info">
-            <div class="char-name">One of the Veiled</div>
-            <div class="char-role">From deep beneath the Frost Teeth</div>
-            <div class="char-quote">Ancient, silent and on no one’s side. What the Veiled know, they keep to themselves. For now.</div>
-          </div>
-        </div>
-
-      </div>
-      </div>
-
-      <div class="reiter-tafel reiter-tafel-gegner" id="tafel-gegner" role="tabpanel" aria-labelledby="reiter-gegner" hidden>
-      <div class="antag-grid">
-
-        <div class="antag-card reveal">
-          <img src="../assets/img/sorath.jpg" alt="Sorath Arrys, Archinquisitor of the Order of the Pure Flame" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Sorath Arrys</div>
-            <div class="antag-tag">Archinquisitor of the Order of the Pure Flame</div>
-            <p class="antag-desc">He calls it liberation. The cities he has visited call it something else.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="../assets/img/zabor.jpg" alt="Countess van Zabor, mistress of the harbour quarter" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Countess van Zabor</div>
-            <div class="antag-tag">Mistress of the harbour quarter</div>
-            <p class="antag-desc">The richest woman in Tharvos. Some say she is even more powerful than the king himself.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="../assets/img/lysara.jpg" alt="Lysara Varanth, warlord of Dorngard" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Lysara Varanth</div>
-            <div class="antag-tag">Warlord of Dorngard</div>
-            <p class="antag-desc">She is Sorath's right hand and always carries a sharp blade.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="../assets/img/kale.jpg" alt="Kale, the bully of the Harbour Rats" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Kale</div>
-            <div class="antag-tag">The bully of the Harbour Rats</div>
-            <p class="antag-desc">Loud, strong and mean... especially to weaker kids.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="../assets/img/harren.webp" alt="Captain Harren, Captain of the City Watch" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Captain Harren</div>
-            <div class="antag-tag">Captain of the City Watch</div>
-            <p class="antag-desc">He doesn’t smile, he calculates. He collects faces until he sees the pattern.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="../assets/img/soeldnerfuehrerin.webp" alt="The Mercenary Captain, Mercenary captain from Zahrun" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">The Mercenary Captain</div>
-            <div class="antag-tag">Mercenary captain from Zahrun</div>
-            <p class="antag-desc">She sells her blades to anyone who pays. She never asks what for, only how much.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="../assets/img/kriegsmutter.webp" alt="The War Mother, Warlord from the far south" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">The War Mother</div>
-            <div class="antag-tag">Warlord from the far south</div>
-            <p class="antag-desc">Her armour is as hard as stone. Where she marches, a whole people follows.</p>
-          </div>
-        </div>
-
-        <div class="antag-card reveal">
-          <img src="../assets/img/aldara.webp" alt="Sister Aldara, Leads the Order’s novices" width="900" height="1200" loading="lazy" data-lightbox />
-          <div class="antag-info">
-            <div class="antag-name">Sister Aldara</div>
-            <div class="antag-tag">Leads the Order’s novices</div>
-            <p class="antag-desc">She tolerates no wonder. Joy in the world, to her, is the first step towards sin.</p>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="antag-teaser reveal">
-        <p class="antag-hint">More will be revealed when the time is right.</p>
-        <p class="antag-teaser-release">Book 1 coming 2027</p>
-      </div>
-      </div>
-
-    </div>
-  </section>
-
   <!-- DAS SPIEL -->
   <section id="spiel">
     <div class="section-inner">
@@ -661,6 +578,7 @@
         You can also play Tharvos: a card game with more than 170 cards, seven factions and several campaigns.
         Roam the alleys, the harbour and the Rust Cliffs with the Harbour Rats and unlock the characters from the book one by one.
       </p>
+      <p class="spiel-anlass">By the way, the card game exists because Arndt was looking for something to play with our son.</p>
 
       <div class="spiel-bilder">
         <img class="reveal" src="../assets/img/spiel-start-en.webp" width="1200" height="675" alt="Start screen of the card game with Campaign, Lendo's Journey, The Gate of Iskara and Free Play" loading="lazy" data-lightbox />
@@ -699,6 +617,68 @@
       <div class="spiel-aktion">
         <a class="btn" href="../koenigsrutsche/" hreflang="de">To the King’s Slide</a>
         <p class="spiel-hinweis">For computer and tablet, right in your browser, no sign-up. In German only.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KURZE FILME: main.js setzt den Spieler beim Antippen ein -->
+  <section id="filme">
+    <div class="section-inner">
+      <span class="section-label">Short films</span>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <h2 class="section-title">Tharvos as a micro drama?</h2>
+
+      <p class="welt-intro reveal">We are thinking about telling the saga as a series of short films, too. Three scenes from the audio drama already exist, none longer than a minute. They are in German, with German subtitles.</p>
+      <div class="szenen-block reveal">
+        <ol class="szenen" tabindex="0" aria-label="Three scenes from Tharvos">
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="../assets/video/szene-tuer-mit-schloss.mp4" aria-label="Watch the film: Eine Tür mit Schloss, 51 seconds">
+              <img src="../assets/img/szenen/szene-tuer-mit-schloss.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Scene 1</span>
+            <span class="folge-titel">Eine Tür mit Schloss</span>
+            <span class="folge-dauer">Yara wakes her brother in the old dinghy.</span>
+            <button class="folge-knopf" type="button" data-folge1-teil="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Hear episode 1</button>
+          </div>
+        </li>
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="../assets/video/szene-unwichtig.mp4" aria-label="Watch the film: Unwichtig, 51 seconds">
+              <img src="../assets/img/szenen/szene-unwichtig.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Scene 2</span>
+            <span class="folge-titel">Unwichtig</span>
+            <span class="folge-dauer">A raid in the Rust Cliffs. Only a gap stands between Tovi and the guards.</span>
+            <button class="folge-knopf" type="button" data-folge1-teil="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Continue in episode 1</button>
+          </div>
+        </li>
+        <li class="szene-karte">
+          <div class="szene-bild">
+            <a class="szene-start" href="../assets/video/szene-magiesauger.mp4" aria-label="Watch the film: Der Magiesauger, 51 seconds">
+              <img src="../assets/img/szenen/szene-magiesauger.webp" alt="" width="720" height="1280" loading="lazy">
+              <span class="szene-spiel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            </a>
+          </div>
+          <div class="szene-text">
+            <span class="folge-nr">Scene 3</span>
+            <span class="folge-titel">Der Magiesauger</span>
+            <span class="folge-dauer">Something strange wades through the sewers, searching for magic.</span>
+            <span class="folge-stand">Coming soon for everyone.</span>
+            <a class="folge-knopf" href="#newsletter">Hear episode 3 as a scout</a>
+          </div>
+        </li>
+        </ol>
+      </div>
+      <div class="antag-teaser werkstatt-aufruf reveal">
+        <p class="antag-teaser-release">What do you think?</p>
+        <p class="antag-hint">Would you like to see more? Write to us: <a href="mailto:info@hafenratten.de?subject=Micro%20drama">info@hafenratten.de</a></p>
       </div>
     </div>
   </section>
@@ -836,7 +816,7 @@
     <img id="lb-img" src="" alt="" />
   </div>
 
-  <script src="../js/main.js?v=49" defer></script>
+  <script src="../js/main.js?v=51" defer></script>
 
 </body>
 </html>
